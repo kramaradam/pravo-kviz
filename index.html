@@ -99,8 +99,16 @@ textarea{min-height:120px;resize:vertical}
 .wl{font-size:14px;padding:11px 0;border-bottom:1px solid var(--line)}.wl:last-child{border-bottom:0}
 .lb{display:flex;align-items:center;gap:10px;font-size:14px;padding:10px 0;border-bottom:1px solid var(--line)}.lb:last-child{border-bottom:0}
 .lb .t{flex:1}.lb .bar{flex:0 0 90px}.lb b{width:42px;text-align:right}
+
+html.dk{color-scheme:dark;--bg:#24221d;--card:#2f2c25;--ink:#f3efe2;--mut:#b5ae98;--line:#46412f;--brand:#fff1a8;--hink:#2a2618;--brand2:#f7d65c;--binks:#2a2618;--acc:#f7d65c;--accs:#3b3726;--ok:#6fd59c;--oks:#22382a;--bad:#ff8a7e;--bads:#45231f;--mid:#ffd27a;--mids:#433820}
+html.dk .ov{background:rgba(42,38,24,.12)}
+html.dk .mix{box-shadow:0 2px 12px rgba(0,0,0,.25)}
+html.dk .res .verdict{background:rgba(42,38,24,.1)}
+.mode{position:absolute;top:calc(18px + env(safe-area-inset-top));right:16px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.65);color:#2a2618;font-size:20px;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 6px rgba(42,38,24,.12)}
+.x.md{padding:6px 10px}
 </style>
 
+<script>try{if(localStorage.getItem("pv119_mode")==="\"dark\"")document.documentElement.classList.add("dk")}catch(e){}</script>
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -1130,13 +1138,15 @@ var $=function(id){return document.getElementById(id)};
 var app=$('app');
 function foot(html){if(html){$('foot').style.display='block';$('footin').innerHTML=html}else{$('foot').style.display='none'}}
 
+function isDk(){return document.documentElement.classList.contains('dk')}
+function toggleMode(){var d=!isDk();document.documentElement.classList.toggle('dk',d);store.set('mode',d?'dark':'light');var b=document.querySelectorAll('.mode,.md');b.forEach(function(x){x.textContent=d?'☀':'☾';x.setAttribute('aria-label',d?'Přepnout na světlý režim':'Přepnout na tmavý režim')})}
 // ---- domov ----
 var S=null;
 function home(){
   S=null;foot('');
   var cnt={},done={},tot=0,dn=0;ALL.forEach(function(q){cnt[q.L]=(cnt[q.L]||0)+1;tot++;var s=STAT[q.id];if(s&&s[1]>0){done[q.L]=(done[q.L]||0)+1;dn++}});
   var nm=Object.keys(MIST).length,po=Math.round(100*dn/tot);
-  var h='<header class="hero"><div class="eb">PV119 · MUNI FI</div><h1>Základy práva</h1>';
+  var h='<header class="hero"><button class="mode" onclick="toggleMode()" aria-label="'+(isDk()?'Přepnout na světlý režim':'Přepnout na tmavý režim')+'">'+(isDk()?'☀':'☾')+'</button><div class="eb">PV119 · MUNI FI</div><h1>Základy práva</h1>';
   h+='<div class="stats"><div><b>'+tot+'</b>otázek</div><div><b>12</b>přednášek</div><div><b>'+po+' %</b>zvládnuto</div><div><b>'+nm+'</b>k opakování</div></div>';
   h+='<div class="ov"><i style="width:'+po+'%"></i></div>';
   h+='<button class="mix" onclick="startMix()"><div>Náhodné otázky z celého předmětu<span>Mix ze všech 12 přednášek</span></div><span class="go">→</span></button></header>';
@@ -1163,7 +1173,7 @@ function startExam(){var op=shuf(ALL.filter(function(q){return q.t==='open'}));i
 function begin(list,name){S={list:list,i:0,name:name,res:[]};show()}
 function show(){
   var q=S.list[S.i];S.cur={q:q,done:false};
-  var h='<div class="top"><div class="meta"><button class="x" onclick="finish()">✕ Ukončit</button><span>'+(S.i+1)+' / '+S.list.length+'</span><span class="sc">'+(score()||'&nbsp;')+'</span></div><div class="prog"><i style="width:'+(100*S.i/S.list.length)+'%"></i></div></div>';
+  var h='<div class="top"><div class="meta"><button class="x" onclick="finish()">✕ Ukončit</button><span>'+(S.i+1)+' / '+S.list.length+(score()?' · <span class="sc">'+score()+'</span>':'')+'</span><button class="x md" onclick="toggleMode()" aria-label="Přepnout režim">'+(isDk()?'☀':'☾')+'</button></div><div class="prog"><i style="width:'+(100*S.i/S.list.length)+'%"></i></div></div>';
   h+='<div class="qcard"><div><span class="tag">'+q.L+'. přednáška</span><span class="tag">'+TYPEN[q.t]+'</span>'+(q.ex?'<span class="tag ex">zkouška '+q.ex+'</span>':'')+'</div>';
   h+='<div class="q">'+esc(q.q)+'</div><div id="body"></div><div id="fb"></div></div>';
   app.innerHTML=h;window.scrollTo(0,0);R[q.t](q);
