@@ -4,22 +4,23 @@
 <meta charset="utf-8">
 <meta name="color-scheme" content="only light">
 <meta name="supported-color-schemes" content="light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ff8a5c'/%3E%3Ctext x='32' y='47' font-size='42' font-family='Arial' font-weight='700' text-anchor='middle' fill='%233b1608'%3E§%3C/text%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>PV119 – Kvíz Základy práva</title>
 <meta name="claude:search" content="Interaktivní kvíz k předmětu Základy práva pro informatiky, rozdělený podle 12 přednášek. Uživatel vybírá přednášky a typy otázek (výběr, více správných, pravda/nepravda, doplň, přiřaď, seřaď, vyjmenuj) a dostává okamžitou zpětnou vazbu. Obsahuje zkouškový režim s 12 otevřenými otázkami a opakování chyb. Flashcards / testovačka na právo.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:only light;--bg:#ffffff;--card:#ffffff;--ink:#2e1d16;--mut:#7c6a62;--line:#fbe3d6;--brand:#ffe0cf;--hink:#5a2410;--brand2:#ff8a5c;--binks:#3b1608;--acc:#c4532a;--accs:#fff0e8;--ok:#2f8a57;--oks:#e8f6ec;--bad:#c94a3f;--bads:#fdecea;--mid:#9a6a00;--mids:#fff3d9;--r:16px}
+:root{color-scheme:only light;--bg:#ffffff;--card:#ffffff;--ink:#2e1d16;--mut:#7c6a62;--line:#fbe3d6;--brand:#ffe0cf;--hink:#5a2410;--brand2:#ff8a5c;--binks:#3b1608;--acc:#a8431f;--accs:#fff0e8;--ok:#2f8a57;--oks:#e8f6ec;--bad:#c94a3f;--bads:#fdecea;--mid:#9a6a00;--mids:#fff3d9;--r:16px}
 :root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:only light}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Hanken Grotesk",-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%;overflow-x:clip}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 button{font:inherit;cursor:pointer;color:inherit}
-.wrap{max-width:760px;margin:0 auto;padding:0 16px calc(100px + env(safe-area-inset-bottom))}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px calc(100px + env(safe-area-inset-bottom))}
 /* hlavička */
 .hero{background:var(--brand);color:var(--hink);margin:0 -16px 18px;padding:calc(26px + env(safe-area-inset-top)) 20px 22px;border-radius:0 0 28px 28px;position:relative;overflow:hidden}
-@media(min-width:792px){.hero{margin:0 0 18px;border-radius:0 0 28px 28px}}
+@media(min-width:1032px){.hero{margin:0 0 18px;border-radius:0 0 28px 28px}}
 .hero::after{content:"§";position:absolute;right:-6px;top:-38px;font-size:210px;font-weight:800;line-height:1;color:var(--hink);opacity:.07;pointer-events:none}
 .hero .eb{font-size:14px;opacity:.8;font-weight:600}
 .hero h1{font-size:38px;line-height:1.05;margin:4px 0 12px;font-weight:800;letter-spacing:-.02em}
@@ -37,7 +38,7 @@ h2{font-size:15px;font-weight:700;color:var(--mut);margin:22px 2px 10px}
 .lec .n{flex:none;width:44px;height:44px;border-radius:12px;background:var(--brand);color:var(--hink);font-weight:800;font-size:19px;display:flex;align-items:center;justify-content:center}
 .lec .t{flex:1;font-size:15px;font-weight:600;line-height:1.3}
 .lec .c{display:flex;align-items:center;gap:8px;margin-top:7px;font-size:12px;color:var(--mut);font-weight:500}
-.bar{flex:1;height:5px;border-radius:3px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--ok);border-radius:3px}
+.bar{flex:1;height:5px;border-radius:3px;background:light-dark(#f6d6c6,#2c3548);overflow:hidden}.bar i{display:block;height:100%;background:var(--ok);border-radius:3px}
 .more{display:grid;gap:8px}
 .mrow2{display:flex;align-items:center;gap:12px;width:100%;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--card);font-weight:600;text-align:left}
 .mrow2 .ic{flex:none;width:34px;height:34px;border-radius:10px;background:var(--accs);color:var(--acc);display:flex;align-items:center;justify-content:center;font-weight:800}
@@ -53,6 +54,7 @@ h2{font-size:15px;font-weight:700;color:var(--mut);margin:22px 2px 10px}
 .btn:focus-visible,.opt:focus-visible,.lec:focus-visible,.mix:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .row{display:flex;gap:8px}.row>*{flex:1}
 /* kvíz */
+.top,.qcard{max-width:760px;margin-left:auto;margin-right:auto}
 .top{position:sticky;top:0;z-index:5;background:var(--bg);padding:calc(12px + env(safe-area-inset-top)) 0 10px;margin-bottom:8px}
 .meta{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--mut);margin-bottom:8px;gap:8px;font-weight:600}
 .meta .sc{color:var(--ink)}
@@ -92,7 +94,7 @@ textarea{min-height:120px;resize:vertical}
 .foot .in{max-width:760px;margin:0 auto}.foot .btn{margin:0}
 /* výsledky */
 .res{background:var(--brand);color:var(--hink);margin:0 -16px 16px;padding:calc(28px + env(safe-area-inset-top)) 20px 24px;border-radius:0 0 28px 28px;text-align:center}
-@media(min-width:792px){.res{margin:0 0 16px}}
+@media(min-width:1032px){.res{margin:0 0 16px}}
 .res .nm{font-size:15px;opacity:.85;font-weight:600}.res .big{font-size:64px;font-weight:800;line-height:1;margin:10px 0 6px}
 .res .verdict{display:inline-block;padding:5px 12px;border-radius:99px;background:rgba(90,36,16,.08);font-size:14px;font-weight:700}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:6px 16px;margin:10px 0}
@@ -100,8 +102,13 @@ textarea{min-height:120px;resize:vertical}
 .lb{display:flex;align-items:center;gap:10px;font-size:14px;padding:10px 0;border-bottom:1px solid var(--line)}.lb:last-child{border-bottom:0}
 .lb .t{flex:1}.lb .bar{flex:0 0 90px}.lb b{width:42px;text-align:right}
 
-html.dk{color-scheme:dark;--bg:#1e1c1c;--card:#2a2727;--ink:#f5f1ef;--mut:#b1a7a3;--line:#3f3a39;--brand:#ffe0cf;--hink:#5a2410;--brand2:#ff9a70;--binks:#3b1608;--acc:#ff9a70;--accs:#3a302d;--ok:#6fd59c;--oks:#1f3328;--bad:#ff8a7e;--bads:#3f2426;--mid:#ffd27a;--mids:#3a3424}
-html.dk .ov{background:rgba(90,36,16,.12)}
+html.dk .bar{background:#2c3548}
+html.dk{color-scheme:dark;--bg:#10141c;--card:#192030;--opt:#212a3b;--ink:#f3f3f5;--mut:#a7adba;--line:#2c3548;--brand:#192030;--hink:#ffb38f;--brand2:#ff9a70;--binks:#3b1608;--acc:#ff9a70;--accs:rgba(255,154,112,.14);--ok:#6fd59c;--oks:#183327;--bad:#ff8a7e;--bads:#3d2228;--mid:#ffd27a;--mids:#3a3424}
+html.dk .ov{background:#2c3548}
+html.dk .hero{border:1px solid var(--line);border-top:0}html.dk .hero h1{color:#ffb38f}html.dk .hero .eb,html.dk .hero .stats{color:#d9dce3}
+html.dk .mix{background:var(--opt);color:var(--ink)}html.dk .lec .n{color:#ff9a70;background:var(--accs)}
+html.dk .opt,html.dk .chk,html.dk input,html.dk select,html.dk textarea{background:var(--opt)}html.dk .mode{background:var(--opt);color:#ffb38f}
+html.dk .res{border:1px solid var(--line);border-top:0}html.dk .res .big{color:#ffb38f}
 html.dk .mix{box-shadow:0 2px 12px rgba(0,0,0,.25)}
 html.dk .res .verdict{background:rgba(42,38,24,.1)}
 .mode{position:absolute;top:calc(18px + env(safe-area-inset-top));right:16px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.65);color:#5a2410;font-size:20px;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 6px rgba(42,38,24,.12)}
