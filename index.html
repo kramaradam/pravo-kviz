@@ -54,7 +54,7 @@ textarea{min-height:110px;resize:vertical}
 @media (prefers-color-scheme:dark){.fb.mid{background:#3a2c0f;color:#ffcf6e}}
 .fb b{display:block;margin-bottom:2px}.fb .e{color:var(--ink);margin-top:6px}
 .mrow{margin:10px 0}.mrow .l{font-weight:600;margin-bottom:5px;font-size:15px}
-.mrow.ok select{border-color:var(--ok);background:var(--oks)}.mrow.bad select{border-color:var(--bad);background:var(--bads)}
+.mrow.ok select,.mrow.ok select:disabled{border-color:var(--ok);background:var(--oks)}.mrow.bad select{border-color:var(--bad);background:var(--bads)}
 .mrow .cor{font-size:13px;color:var(--ok);margin-top:4px}
 .seq{min-height:52px;border:1.5px dashed var(--line);border-radius:12px;padding:8px;margin:8px 0}
 .seq .it{display:flex;gap:8px;align-items:center;padding:8px 10px;border-radius:9px;background:var(--accs);margin:4px 0;font-size:15px}
@@ -637,6 +637,408 @@ var SANKCE = [
  ['ochranné léčení','TČ – ochranné opatření'],['zabezpečovací detence','TČ – ochranné opatření'],['ochranná výchova','TČ – ochranné opatření'],['zabrání části majetku','TČ – ochranné opatření']
 ];
 
+// Vysvětlení: klíč = začátek textu otázky
+var E1 = {
+// 1
+'Která pravidla chování tvoří právo':'Právo = soubor pravidel chování, která jsou obecně závazná, státem garantovaná, vynutitelná, ve formě právních norem a odlišná od jiných systémů regulace (morálka, náboženství…). Dobrovolnost ani čistě morální závaznost právo nedefinují.',
+'Které právo je zpravidla nepsané a vnímané':'Přirozené právo je zpravidla nepsané, vyjadřuje obecně společenské přesvědčení a základní principy spravedlnosti a morálky. Pozitivní právo je naopak psané.',
+'Které právo vzniká na základě přesně':'Pozitivní právo vzniká přesně definovaným legislativním procesem, je psané, má danou platnost a účinnost a je vynutitelné státní mocí.',
+'Označ znaky práva PŘIROZENÉHO':'Přirozené: nepsané, výraz společenského přesvědčení, „nezjistitelné“ zdroje a „obecná“ platnost, základ pozitivního práva, zpravidla nevynutitelné. Psanost, přesná platnost/účinnost a vynutitelnost jsou znaky pozitivního práva.',
+'Označ znaky práva POZITIVNÍHO':'Pozitivní: vzniká legislativním procesem, psané s formálně předepsaným charakterem, přesně daná platnost a účinnost, vynutitelné státní mocí. Nepsanost a nevynutitelnost patří k přirozenému právu.',
+'Přirozené právo je zpravidla základem':'Ano – slajd: přirozené právo je zpravidla základem práva pozitivního (pozitivní právo z jeho principů vychází).',
+'Přiřaď dělení práva k popisu':'Objektivní = celý normativní systém (pravidla pro území a čas); subjektivní = konkrétní oprávnění a povinnosti osoby. Absolutní působí vůči všem (vlastnictví), relativní vůči konkrétnímu subjektu (smlouvy).',
+'Vlastnictví je typickým příkladem':'Vlastnictví působí vůči neurčitému počtu subjektů (všichni musí respektovat) a je časově, místně a osobně neomezené → právo absolutní.',
+'Smluvní vztahy jsou typickým':'Smlouva zavazuje jen konkrétní strany v určitém čase a místě → právo relativní.',
+'Subjektivní právo je konkretizovaný':'Ano. Subjektivní právo = soubor oprávnění a povinností konkrétní osoby, tedy konkretizovaný projev objektivního práva.',
+'Součástí objektivního práva je i':'Ano. Objektivní právo = obecný normativní rámec pro území a čas; jeho součástí je i způsob uplatňování norem.',
+'Relativní právo může vznikat nejen':'Ano. Relativní práva vznikají na základě obecně závazných norem, ale i právních jednání (typicky smlouvou).',
+'Která odvětví patří do práva VEŘEJNÉHO':'Veřejné právo (subjekty nerovné, jeden má zvláštní oprávnění): ústavní, trestní, správní, finanční, mezinárodní právo veřejné. Občanské, obchodní a rodinné jsou soukromé.',
+'Která odvětví patří do práva SOUKROMÉHO':'Soukromé právo (rovné postavení subjektů): občanské, obchodní, rodinné, mezinárodní právo soukromé. Pracovní právo je na pomezí.',
+'Které odvětví je podle přednášky':'Pracovní právo je podle slajdu „na pomezí“ – vztah zaměstnanec–zaměstnavatel je soukromoprávní, ale stát do něj silně zasahuje (BOZP, Inspektorát práce).',
+'V soukromém právu jsou subjekty':'Ano – rovné postavení subjektů je definiční znak soukromého práva.',
+'Seřaď strukturu právní normy':'Hypotéza (za jakých podmínek) → dispozice (jak se chovat) → sankce (co hrozí při porušení).',
+'Znaky právní normy':'Právní norma = pravidlo chování dostatečně určité, závazné, v předepsané formě a státem vynutitelné.',
+'Které jsou základní formy pramenů':'Základní formy pramenů: zákony (vč. ústavních a mezinárodních smluv), podzákonné předpisy, individuální právní akty, soudní rozhodování, právní obyčej. Učebnice ani morální kodexy prameny práva nejsou.',
+'Prameny práva se liší podle':'Prameny se liší dle právního systému: kontinentální (psané zákony) x angloamerický (důraz na soudní precedenty).',
+'Seřaď prameny práva v ČR podle':'Pyramida: nahoře Ústava a ústavní zákony, pod nimi běžné zákony a zákonná opatření, dole podzákonné předpisy (prováděcí předpisy, vyhlášky ÚSC).',
+'Seřaď legislativní proces v ČR':'Schéma: předkladatel → předseda PS (vláda se vyjádří) → Poslanecká sněmovna, 3 čtení → Senát → prezident → vyhlášení ve Sbírce zákonů.',
+'Co platí o legislativním systému':'Slajd: dělba moci, legislativní orgány vždy volené, speciální pravidla pro změny Ústavy, prováděcí předpisy dělá exekutiva, vláda/ministerstva spolupracují v připomínkových řízeních.',
+'Legislativní orgány jsou vždy':'Ano – slajd výslovně: legislativní orgány jsou vždy volené.',
+'Kdo zpravidla vytváří prováděcí':'Prováděcí předpisy (vyhlášky, nařízení) vytváří zpravidla exekutivní orgány – vláda, ministerstva.',
+'Na jaké tři složky se dělí':'Dělba státní moci: legislativa (zákonodárná), exekutiva (výkonná), judikativa (soudní).',
+'Kolik čtení probíhá v Poslanecké':'Poslanecká sněmovna projednává návrh zákona ve 3 čteních (viz schéma legislativního procesu).',
+// 2
+'Pod jakým číslem byla vyhlášena Ústava':'Ústava ČR = zákon č. 1/1993 Sb. (nahradila ústavu ze 60. let novelizovanou v r. 1990).',
+'Pod jakým číslem byla vyhlášena Listina':'Listina navazuje na Ústavu pod č. 2/1993 Sb.',
+'Právní předpisy nižší právní síly':'Ne. Ústava je základní norma státu a předpisy nižší právní síly s ní nesmí být v rozporu – nikdy.',
+'Které jsou základní zásady Ústavy':'Zásady: svrchovaný, jednotný, demokratický právní stát; co není zakázáno, je dovoleno; moc jen v mezích zákona; zdrojem moci je lid (vykonává ji nepřímo); trojí dělení moci. ČR není federace.',
+'Jak je podle Ústavy vykonávána':'Zdrojem moci je lid, ale vykonává ji nepřímo (přes volené zástupce), až na výjimky stanovené zákonem (např. referendum).',
+'Část pravomocí státu lze předat':'Ano – na základě řádně ratifikovaných mezinárodních smluv (např. vstup do EU).',
+'Kolik má Poslanecká sněmovna':'Poslanecká sněmovna má 200 poslanců, volební období 4 roky, poměrný systém.',
+'Kolik má Senát senátorů':'Senát má 81 senátorů, volební období 6 let, většinový systém, obměna vždy po 1/3.',
+'Kolik má ČR zákonodárců celkem':'200 poslanců + 81 senátorů = 281 zákonodárců (otázka ze zkoušky 2022).',
+'Volební období Poslanecké':'Poslanecká sněmovna: 4 roky.',
+'Volební období senátora':'Senátor: 6 let (každé 2 roky se volí třetina).',
+'Funkční období prezidenta':'Prezident: 5 let, přímá volba.',
+'Kolik soudců tvoří Ústavní soud':'Ústavní soud tvoří 15 soudců (slajd zmiňuje i problémy s jeho naplněním).',
+'Přiřaď orgán k jeho parametrům':'PS 4 roky/poměrný; Senát 6 let/většinový po 1/3; prezident 5 let/přímá volba; ÚS 15 soudců, mimo soudní soustavu.',
+'Jakým volebním systémem se volí Poslanecká':'Poslanecká sněmovna – poměrný volební systém.',
+'Jakým volebním systémem se volí Senát':'Senát – většinový volební systém, volí se vždy 1/3.',
+'Parlament ČR je jednokomorový':'Ne – Parlament ČR je dvoukomorový: Poslanecká sněmovna + Senát.',
+'Co ještě Ústava upravuje u legislativní':'U legislativní moci Ústava upravuje: právo volit a být volen, neslučitelnost funkcí, způsoby hlasování, kvalifikovanou většinu.',
+'Kdo patří do výkonné moci':'Výkonná moc = prezident republiky a vláda ČR. Senát a PS jsou moc zákonodárná, soudy moc soudní.',
+'Komu je vláda odpovědná':'Vláda je odpovědná Poslanecké sněmovně (princip vyslovení důvěry).',
+'Vrcholný orgán výkonné moci je':'Vláda ČR je vrcholný orgán výkonné moci; prezident má hlavně reprezentativní a politické funkce.',
+'Ministerstva lze zřizovat pouze':'Ano – ministerstva lze zřizovat pouze zákonem.',
+'Funkce prezidenta souvisí':'Funkce prezidenta souvisí především s fungováním obou komor parlamentu a se soudnictvím (např. jmenování soudců).',
+'Co jsou vrcholy soudní soustavy':'Vrcholy soudní soustavy: Nejvyšší soud a Nejvyšší správní soud. Ústavní soud stojí mimo soustavu.',
+'Co dalšího Ústava upravuje':'Ústava dále upravuje NKÚ, ČNB a územní samosprávu (obce a VÚSC) – vše s odkazem na zákony.',
+'Lidská práva lze omezit jen':'Ano – Listina: omezení lidských práv je možné jen na základě zákona.',
+'Která patří mezi ZÁKLADNÍ lidská':'Základní práva: život, nedotknutelnost osoby a soukromí, osobní svoboda, zákaz nucených prací, důstojnost, vlastnictví, nedotknutelnost obydlí a listovního tajemství, pohyb a pobyt, svoboda myšlení a vyznání. Petiční právo je politické, stávka hospodářská, presumpce neviny soudní ochrana.',
+'Která patří mezi POLITICKÁ práva':'Politická: svoboda projevu a právo na informace, petiční, shromažďovací, sdružovací, volební právo a soutěž stran, právo na občanský odpor.',
+'Která patří mezi HOSPODÁŘSKÁ':'Hospodářská, sociální, kulturní: práce a podnikání, odbory a stávka, odměna za práci, ochrana žen/mladistvých/postižených, zabezpečení v nouzi, zdraví, rodina, vzdělání, tvůrčí činnost, příznivé životní prostředí.',
+'Co patří do PRÁVA NA SOUDNÍ':'Soudní ochrana: uplatnit právo u soudu a přezkum státní moci, náhrada škody za nezákonný postup, odepření výpovědi, rovnost před soudy, zákonný soudce, o TČ rozhoduje jen soud + presumpce neviny.',
+'Práva národnostních a etnických':'Práva menšin: zákaz diskriminace menšin a právo užívání jazyka.',
+'Do které skupiny Listiny patří PETIČNÍ':'Petiční právo je politické právo (spolu se shromažďovacím, sdružovacím, volebním…).',
+'Do které skupiny Listiny patří PRÁVO NA STÁVKU':'Zakládání odborů a právo na stávku patří mezi hospodářská, sociální a kulturní práva.',
+'Do které skupiny Listiny patří PRESUMPCE':'Presumpce neviny (o TČ rozhoduje jen soud) patří do práva na soudní a jinou právní ochranu.',
+'Do které skupiny Listiny patří NEDOTKNUTELNOST':'Nedotknutelnost obydlí a listovního tajemství je základní lidské právo a svoboda.',
+'Do které skupiny Listiny patří PRÁVO NA OBČANSKÝ':'Právo na občanský odpor je poslední položka politických práv.',
+'Do které skupiny Listiny patří PRÁVO NA PŘÍZNIVÉ':'Právo na příznivé životní prostředí je v hospodářských, sociálních a kulturních právech.',
+'Listina chrání listovní tajemství':'Ano – nedotknutelnost listovního tajemství včetně elektronických zpráv.',
+'Které z těchto jsou ústavní zákony':'Další ústavní zákony: o VÚSC, o bezpečnosti ČR, o přistoupení k EU, o státních hranicích, o zániku ČSFR, mezinárodní smlouvy o lidských právech. Občanský/trestní zákoník a zákon o obcích jsou běžné zákony.',
+// 3
+'Číslo občanského zákoníku':'Občanský zákoník = zákon č. 89/2012 Sb., účinný od 1. 1. 2014.',
+'Od kdy je účinný nový občanský':'NOZ (89/2012 Sb.) je účinný od 1. 1. 2014; obchodní zákoník a zákon o rodině byly zrušeny k 31. 12. 2013.',
+'Přiřaď zákon k číslu':'89/2012 OZ, 90/2012 zákon o obchodních korporacích, 91/2012 zákon o mezinárodním právu soukromém – vše „balíček“ rekodifikace.',
+'Občanské právo je součástí':'Občanské právo je součástí soukromého práva (rovné postavení subjektů).',
+'Jaké jsou typy právnických osob':'Právnické osoby podle povahy: korporace (sdružení osob), fundace (sdružení majetku), ústav.',
+'Spolek je výrazem':'Spolek je výrazem sdružovacího práva (politické právo z Listiny).',
+'Které instituty souvisí s pozbytím':'U FO slajd uvádí nabývání a pozbytí právní osobnosti/svéprávnosti: prohlášení za mrtvého, institut nezvěstnosti, opatrovnictví.',
+'Které dvojice odpovídají dělení věcí':'Věci: movité x nemovité, hmotné x nehmotné, zuživatelné x nezuživatelné, určené individuálně x podle druhu (+ zvláštní postavení zvířat). Adresované/formální je dělení právního jednání, originární/derivativní nabytí vlastnictví.',
+'Zvířata mají v občanském':'Ano – slajd: zvláštní postavení zvířat (nejsou běžná věc).',
+'Přiřaď náležitost právního jednání':'5 náležitostí: subjekt (způsobilost k jednání), vůle (skutečná, svobodná, vážně míněná, prostá omylu), projev (určitost, srozumitelnost), shoda vůle a projevu, předmět (možnost, dovolenost).',
+'Jaká musí být VŮLE':'Vůle: skutečná, svobodná, vážně míněná, prostá omylu. Určitost a srozumitelnost jsou vlastnosti projevu, dovolenost je vlastnost předmětu.',
+'Jaký musí být PROJEV VŮLE':'Projev vůle musí být určitý a srozumitelný. Svoboda je vlastnost vůle, možnost vlastnost předmětu.',
+'Náležitost PŘEDMĚTU právního':'Předmět musí být možný a dovolený (nelze se zavázat k nemožnému nebo zakázanému).',
+'„Určitost a srozumitelnost“':'Určitost a srozumitelnost = náležitost projevu vůle.',
+'„Způsobilost k jednání“':'Způsobilost k jednání = náležitost subjektu.',
+'Kolik náležitostí právního jednání':'5: subjekt, vůle, projev vůle, shoda vůle a projevu, předmět.',
+'Které dvojice jsou dělením PRÁVNÍHO':'Právní jednání: jednostranná/vícestranná, adresovaná/neadresovaná, mezi živými/pro případ smrti, formální/neformální, výslovná/konkludentní, pojmenovaná/inominátní (+ zdánlivá, zastřená).',
+'Závěť je právní jednání':'Závěť pořizuje jen zůstavitel sám → jednostranné právní jednání.',
+'Dědická smlouva je právní':'Dědická smlouva je smlouva mezi zůstavitelem a dědicem → dvoustranné právní jednání.',
+'Obsah vlastnického práva':'Vlastník může věcí disponovat, držet ji, zničit ji; ale vlastnictví i zavazuje + sousedská práva.',
+'Jak se dělí nabytí vlastnictví':'Nabytí vlastnictví: originární (vzniká nově, např. vytvořením) x derivativní (odvozené od předchozího vlastníka, např. koupí).',
+'Vlastnictví je zřejmě nejdůležitější':'Ano – slajd: vlastnictví je zřejmě nejdůležitější a nejrozšířenější věcné právo.',
+'Která jsou věcná práva k věci cizí':'Věcná práva k věci cizí: právo stavby, věcná břemena, zástavní právo, zadržovací právo. Nájem je závazek (smlouva), ne věcné právo.',
+'Věcná břemena se dělí na':'Věcná břemena = služebnosti a reálná břemena.',
+'Nejdůležitější druhy služebností':'Nejdůležitější služebnosti: inženýrské sítě, služebnost bytu, požívací právo.',
+'Věcná práva k věci cizí jsou':'Ano – slajd: věcná práva k věci cizí jako omezení vlastnického práva.',
+'Dědické tituly jsou':'Dědické tituly: pořízení pro případ smrti (závěť, dědická smlouva) a zákonná posloupnost. Odúmrť = přechod na stát, vydědění = vyloučení.',
+'Čím může dědic omezit':'Dědic odpovídá za dluhy zůstavitele, ale může využít právo soupisu (omezí odpovědnost).',
+'Co se děje s dědictvím, když':'Princip odúmrti – dědictví bez dědiců přechází na stát.',
+'Která dvojice pojmů souvisí s vyloučením':'Dědická nezpůsobilost (ze zákona) x vydědění (rozhodnutí zůstavitele).',
+'Formy závěti':'Závěť: holografní (vlastní rukou), alografní (cizí rukou, se svědky), formou veřejné listiny (notář).',
+'Co může obsahovat závěť':'Obsah závěti: podmínky, odkaz, příkaz.',
+'O jakou maximální část pozůstalosti':'Dědickou smlouvou lze pořídit max. o 3/4 pozůstalosti; zbytek lze řešit závětí.',
+'Přiřaď dědickou třídu k dědicům':'1. manžel+děti; 2. manžel, rodiče, spolužijící; 3. sourozenci (jejich děti), spolužijící; 4. prarodiče; 5. prarodiče rodičů; 6. děti prarodičů, děti dětí sourozenců.',
+'Kolik je dědických tříd':'Zákonná posloupnost má 6 tříd; pokud nikdo není → odúmrť (stát).',
+'Ve které dědické třídě dědí RODIČE':'Rodiče dědí ve 2. třídě (spolu s manželem a spolužijícími).',
+'Ve které dědické třídě dědí SOUROZENCI':'Sourozenci (či jejich děti) dědí ve 3. třídě.',
+'Ve které dědické třídě dědí PRARODIČE':'Prarodiče dědí ve 4. třídě; prarodiče rodičů v 5.',
+'Manžel dědí jak v 1., tak':'Ano – 1. třída: manžel, děti; 2. třída: manžel, rodiče, spolužijící.',
+'Osoby spolužijící dědí ve 2. i 3.':'Ano – spolužijící osoby jsou ve 2. i 3. třídě.',
+// 4
+'Závazek je vzájemný vztah':'Závazek = vzájemný vztah věřitele a dlužníka k různému druhu plnění.',
+'Z čeho mohou vznikat závazky':'Vznik závazku: z právního jednání (smlouva), z protiprávního jednání (náhrada škody), z právních skutečností (např. bezdůvodné obohacení).',
+'Občanský zákoník rozlišuje závazky':'Ano – synallagmatické (vzájemné plnění obou stran) a nesynallagmatické.',
+'Základní princip smluvních vztahů':'Princip kontraktační volnosti – strany si smlouvu mohou svobodně uzavřít a určit obsah.',
+'Jak může být přijata nabídka':'Nabídku lze přijmout výslovně nebo konkludentně (jednáním), ale nikoli mlčky.',
+'Formy smlouvy':'Smlouva: ústní, písemná (i elektronická), nebo specifická forma (notářský zápis).',
+'Co souvisí s okamžikem platnosti':'Platnost a účinnost: odkládací a rozvazovací podmínky, účinnost vůči třetím osobám.',
+'Smlouva o smlouvě budoucí':'Smlouva o smlouvě budoucí zakládá právo na určení obsahu (budoucí) smlouvy.',
+'Specifika smluv se SPOTŘEBITELEM':'Spotřebitel: informační povinnost, zakázaná ujednání, možnost odstoupení od smlouvy.',
+'Zajištění a utvrzení závazků':'Zajištění/utvrzení: jistota, ručení, zajišťovací převod práva, smluvní pokuta, uznání. Narovnání je změna obsahu, prominutí a výpověď jsou zánik.',
+'Přiřaď změnu závazku k typu':'V subjektu: postoupení pohledávky, převzetí závazku, postoupení smlouvy. V obsahu: narovnání, splátkový kalendář.',
+'Které jsou změny závazku V SUBJEKTU':'Změny v subjektu = mění se strana: postoupení pohledávky (nový věřitel), převzetí závazku (nový dlužník), postoupení smlouvy.',
+'Zánik závazku JINAK než splněním':'Jiné způsoby zániku: započtení, odstoupení, výpověď, následná nemožnost plnění, prominutí dluhu. Postoupení a převzetí jsou změny v subjektu, ručení je zajištění.',
+'Dar lze odvolat pro nevděk':'Ano – slajd: možnost odvolání daru pro nevděk a nouzi.',
+'Darování věci zapsané do veřejného':'Ano – u věcí z veřejného seznamu (např. katastr nemovitostí) je nutná písemná forma.',
+'Vzájemný převod vlastnických práv':'Směna = vzájemný převod vlastnických práv k věcem, rozdíl lze doplatit penězi.',
+'Úplatný převod vlastnického':'Koupě = úplatný převod vlastnického práva (za kupní cenu).',
+'Speciální ujednání u kupní':'U koupě: právo zpětné koupě a předkupní právo.',
+'Smlouvy o užívání cizí věci':'Užívání cizí věci: výprosa, výpůjčka, nájem, pacht, licence, zápůjčka/úvěr. Směna a darování převádí vlastnictví.',
+'Nájem spojený s užitky':'Pacht = nájem spojený s užitky pronajaté věci (typicky zemědělská půda).',
+'Smlouva k předmětům nehmotné':'Licence – k předmětům nehmotné povahy, nejčastěji autorského práva.',
+'Zápůjčka a úvěr se týkají':'Zápůjčka a úvěr se týkají genericky určené věci (typicky peníze) – vrací se stejný druh, ne tatáž věc.',
+'Co přednáška zmiňuje u nájmu':'Nájem: movitá x nemovitá věc, byt a prostor k podnikání, nájemné a jistota, skončení (důvody, výpovědní lhůty), podnájem.',
+'Další smluvní typy z přednášky':'Další typy: schovatelské, příkaz, zprostředkování, zájezd, zasílatelské, smlouva o dílo.',
+'U smlouvy o zájezd se rozlišuje':'U zájezdu slajd rozlišuje oprávnění cestovní kanceláře x cestovní agentury.',
+'Zasílatelské smlouvy souvisí':'Zasílatelské smlouvy = mezinárodní přeprava zboží, souvislost s mezinárodním obchodem.',
+'Co přednáška uvádí u smlouvy o dílo':'Dílo: odlišení od kupní smlouvy s montáží, cena dle rozpočtu/nabídky, záruka za jakost, vady skryté x záruční, specifika stavby.',
+'Pojem „kauzální nexus“':'Kauzální nexus = příčinná souvislost mezi protiprávním jednáním a škodou → náhrada škody.',
+'Způsoby náhrady škody':'Náhrada škody: uvedením v předešlý stav nebo v penězích.',
+'Plnění z neplatné smlouvy':'Bezdůvodné obohacení = plnění z neplatné smlouvy nebo bez právního důvodu → musí se vydat.',
+// 5
+'Číslo zrušeného obchodního':'Obchodní zákoník č. 513/1991 Sb., zrušen k 31. 12. 2013.',
+'Ke kterému dni byl obchodní':'Obchodní zákoník zrušen ke dni 31. 12. 2013, nahrazen NOZ a zákonem o obchodních korporacích (90/2012).',
+'Čím byl nahrazen obchodní':'Obchodní zákoník nahradil NOZ (89/2012) a zákon č. 90/2012 Sb., o obchodních korporacích.',
+'Znaky podnikání':'Podnikání: soustavná činnost, samostatně, vlastním jménem, na vlastní odpovědnost, za účelem zisku.',
+'Podnikatelem může být jen fyzická':'Ne – podnikatelem může být fyzická i právnická osoba.',
+'Číslo živnostenského zákona':'Živnostenský zákon č. 455/1991 Sb.',
+'Které činnosti NEJSOU živností':'Negativní definice: nejsou živností činnosti podle jiných předpisů – lékaři, advokáti, notáři, architekti a inženýři, autorská činnost, bankovnictví.',
+'Podmínky provozování živnosti':'Živnost: plná svéprávnost, bezúhonnost, absence překážek; odborná způsobilost jen u některých (odpovědný zástupce).',
+'S odbornou způsobilostí u živnosti':'Pokud podnikatel nemá odbornou způsobilost, ustanoví odpovědného zástupce.',
+'Co platí o provozovně':'Provozovna: nutnost kolaudace a ohlašovací povinnost.',
+'Které živnosti patří mezi OHLAŠOVACÍ':'Ohlašovací: vázané, řemeslné, volné. Koncesované jsou zvlášť (povolovací princip).',
+'Které živnosti jsou na povolovacím':'Koncesované živnosti – povolovací princip, činnosti s vyšším rizikem či odpovědností.',
+'Přiřaď společnost k typu':'Osobní: v.o.s., k.s. Kapitálové: s.r.o., a.s.',
+'Právnické osoby – podnikatelé':'Obchodní korporace: v.o.s., k.s., s.r.o., a.s., družstva. Bytové a sociální družstvo NENÍ podnikatelem; spolek a fundace nejsou obchodní korporace.',
+'Jak ručí společníci v.o.s.':'V.o.s.: společníci ručí neomezeně, jsou statutárním orgánem.',
+'Komanditní společnost – přiřaď':'Komplementář ručí neomezeně a je statutárním orgánem; komanditista má vkladovou povinnost, ručí omezeně, na ztrátě se nepodílí.',
+'Kdo je statutárním orgánem komanditní':'Statutárním orgánem k.s. jsou komplementáři.',
+'Minimální základní kapitál s.r.o.':'S.r.o.: základní kapitál min. 1 Kč.',
+'Minimální základní kapitál a.s.':'A.s.: základní kapitál rozvržen na akcie, min. 2 mil. Kč.',
+'Jak ručí společníci s.r.o.':'Společníci s.r.o. ručí do výše nesplaceného vkladu.',
+'Statutární orgán s.r.o.':'S.r.o.: jeden nebo více jednatelů. Představenstvo je u a.s./družstva.',
+'Hlasování mimo zasedání':'Per rollam = hlasování mimo zasedání (písemně), u s.r.o. i a.s.',
+'Akciová společnost – přiřaď model':'Dualistický: představenstvo + dozorčí rada. Monistický: správní rada + statutární ředitel.',
+'Formy akcie':'Akcie: listinná x zaknihovaná; na jméno x na majitele.',
+'Akcie je':'Akcie je vlastnický cenný papír (podíl na společnosti).',
+'Menšinoví akcionáři mají':'Ano – slajd: práva menšinových akcionářů – právo na výkup.',
+'Minimální počet členů družstva':'Družstvo: min. 3 členové.',
+'Orgány družstva':'Družstvo: členská schůze, představenstvo, kontrolní komise (revizor).',
+'V družstvu má každý člen':'Ano – družstevní princip: stejné hlasovací právo bez ohledu na vklad.',
+'Dohody o omezení soutěže jsou':'Ano – dohody o omezení soutěže jsou obecně zakázány.',
+'Nekalá soutěž je upravena v OZ':'Nekalá soutěž: § 2972 a násl. OZ.',
+'Postižitelné je jednání podle':'Ano – postihuje se jednání podle konkrétních skutkových podstat i podle obecné generální klauzule.',
+'Které jsou skutkové podstaty NEKALÉ':'9 SP nekalé soutěže: klamavá reklama, klamavé označení, nebezpečí záměny, parazitování na pověsti, podplácení, zlehčování, porušení obchodního tajemství, dotěrné obtěžování, ohrožení zdraví/ŽP. Lichva, pomluva a neoprávněné podnikání jsou trestné činy.',
+'Proti nekalé soutěži se může':'Ne – oprávněn je soutěžitel i spotřebitel.',
+// 6
+'Číslo zrušeného zákona o rodině':'Zákon o rodině č. 94/1963 Sb., zrušen k 31. 12. 2013.',
+'Kde je dnes upraveno rodinné':'Rodinné právo je dnes v NOZ, část II.',
+'Podmínky uzavření manželství':'Podmínky: věk (výjimka se souhlasem soudu), svéprávnost, neexistence příbuzenství (i osvojeného), neexistence jiného manželství či partnerství.',
+'Jakými způsoby vzniká manželství':'Manželství vzniká občanským nebo církevním sňatkem (s matričním osvědčením); práva jsou totožná.',
+'Práva a povinnosti z církevního':'Ano – práva a povinnosti jsou totožné.',
+'Svazek osob stejného pohlaví':'Svazek osob stejného pohlaví = partnerství, práva obdobná.',
+'Režimy manželského majetkového':'Majetkové režimy: zákonný, smluvený, založený rozhodnutím soudu.',
+'Důvodem rozvodu je':'Rozvod: hluboký, trvalý a nenapravitelný rozvrat manželství; soudní řízení.',
+'Co se řeší při rozvodu':'Rozvod: úprava poměrů nezletilých dětí, vypořádání SJM, výživné rozvedeného manžela, tzv. nesporný rozvod.',
+'Jak vzniká mateřství':'Mateřství vzniká porodem dítěte.',
+'Manžel matky je otcem dítěte':'Domněnka: manžel matky je otcem dítěte narozeného do 300. dne po rozvodu (není-li matka znovu provdaná).',
+'Soud určí otcem muže':'Soud určí otcem muže, který s matkou souložil mezi 160. a 300. dnem před narozením.',
+'Popření otcovství – lhůty':'Popření otcovství: do 6 měsíců od zjištění rozhodných skutečností, nejpozději do 6 let věku dítěte.',
+'Souhrn práv a povinností z rodičovského':'Rodičovská odpovědnost = péče o dítě a jeho jmění, zastoupení, osobní styk.',
+'Přiřaď institut k popisu':'Osvojení = vztah jako rodič–dítě; poručenství = výkon rodičovské odpovědnosti při absenci rodičů; pěstounství = péče a běžná správa záležitostí.',
+'Co platí o osvojení':'Osvojení: se souhlasem rodičů (nebo při zbavení rodičovské odpovědnosti), péče před osvojením, nezrušitelné osvojení, zletilý jen výjimečně se souhlasem všech.',
+'Svěření dítěte do péče':'Péče po rozvodu: výlučná, střídavá, společná.',
+'Kritéria výživného na dítě':'Výživné: dítě se podílí na životní úrovni rodiče, oprávněné potřeby dítěte, možnosti rodiče (i potenciální příjmy).',
+'Vyživovací povinnost trvá':'Ano – do doby, než je dítě schopno se samostatně živit (ne podle věku).',
+'Číslo zákoníku práce':'Zákoník práce č. 262/2006 Sb.',
+'3 základní náležitosti pracovní':'Pracovní smlouva: druh práce, místo výkonu práce, den nástupu. Mzda, zkušební doba ani dovolená mezi 3 základní nepatří.',
+'Pracovní smlouva musí mít':'Ano – pracovní smlouva vyžaduje písemnou formu.',
+'Jak se stanoví mzda':'Mzda: dohodou, mzdovým výměrem nebo vnitřním předpisem.',
+'Skončení pracovního poměru – přiřaď':'Zaměstnanec dává výpověď bez důvodu, zaměstnavatel jen ze stanovených důvodů. Okamžité zrušení: zaměstnanec při neuhrazení mzdy, zaměstnavatel při závažném porušení nebo odsouzení.',
+'Co dalšího souvisí se skončením':'Se skončením PP souvisí výpovědní doba, odstupné a zákaz výpovědi.',
+'DPP – maximální rozsah':'DPP: max. 300 hodin ročně.',
+'Dohoda o pracovní činnosti (DPČ)':'DPČ: max. polovina rozsahu pracovní doby; nutno sjednat pracovní dobu a druh práce.',
+'Přiřaď dohodu k limitu':'DPP = max. 300 h/rok; DPČ = max. polovina pracovní doby.',
+'Výpovědní doba u dohod':'Dohody mimo PP: jednodušší ukončení, 15denní výpovědní doba.',
+'Novely přiblížily dohody':'Ano – nárok na dovolenou, překážky v práci apod.',
+'Dohledový orgán BOZP':'Inspektorát práce – dohled nad BOZP i nelegálním zaměstnáváním.',
+'BOZP a odpovědnostní vztahy':'BOZP: na pomezí soukromého a veřejného práva, povinnosti zaměstnavatele, odpovědnost za úrazy a nemoci z povolání, náhrada škody zaměstnancem jen omezeně.'
+};
+
+var E2 = {
+// 7
+'Číslo trestního zákoníku':'Trestní zákoník č. 40/2009 Sb. (nahradil úpravu ze 60. let).',
+'Trestní právo je odvětvím':'Trestní právo je veřejné – na jedné straně stojí stát, subjekty nejsou rovné.',
+'Základní zásady trestního práva':'Zásady: zákaz retroaktivity, teritoriality (čin na území ČR), registrace (lodě/letadla ČR), personality (občan ČR), ochrany a univerzality (vyjmenované TČ). Dispoziční zásada patří k civilnímu řízení.',
+'Trestný čin se hodnotí podle':'Ano – hodnotí se podle doby spáchání, pozdější úprava se použije jen tehdy, je-li pro pachatele příznivější.',
+'Na čem stojí trestní odpovědnost':'Zásada zákonnosti (jen čin označený zákonem) a subsidiarity trestní represe (trestní právo až jako poslední prostředek).',
+'Není-li stanoveno jinak, musí':'Ano – součást definice: pokud zákon neříká, že stačí nedbalost, musí být TČ úmyslný.',
+'Přečin = nedbalostní':'Přečiny = všechny nedbalostní + úmyslné s horní hranicí trestu odnětí svobody do 5 let.',
+'Zvlášť závažný zločin':'Zvlášť závažný zločin = úmyslný TČ s horní hranicí sazby min. 10 let.',
+'Nedbalostní trestný čin s horní':'Každý nedbalostní TČ je přečin, bez ohledu na výši sazby.',
+'Úmyslný trestný čin s horní hranicí sazby 12':'Úmyslný s horní hranicí ≥ 10 let → zvlášť závažný zločin.',
+'Úmyslný trestný čin s horní hranicí sazby 6':'Úmyslný nad 5 let, ale pod 10 let → zločin (ne zvlášť závažný).',
+'Přiřaď znak skutkové podstaty':'Subjekt = pachatel; subjektivní stránka = zavinění; objekt = chráněný zájem; objektivní stránka = způsob spáchání (jednání, následek).',
+'Objekt trestného činu je':'Objekt = chráněný zájem (život, majetek…), podle něj se dělí zvláštní část.',
+'Subjektivní stránka trestného':'Subjektivní stránka = postoj pachatele ke spáchání TČ, tedy úmysl nebo nedbalost.',
+'Regulativem u trestní':'Regulativ = společenská škodlivost (čin musí být dostatečně škodlivý).',
+'Kolik znaků skutkové podstaty':'4 znaky: subjekt, subjektivní stránka, objekt, objektivní stránka.',
+'Přiřaď formu zavinění':'Úmysl přímý = chce; nepřímý = je srozuměn. Nedbalost vědomá = ví, ale bez důvodu spoléhá; nevědomá = neví, ale měl a mohl vědět.',
+'Řidič ví, že jede':'Ví o riziku, ale bez přiměřeného důvodu spoléhá, že se nic nestane → nedbalost vědomá. (Kdyby mu to bylo jedno, šlo by o úmysl nepřímý.)',
+'Pachatel střílí na člověka':'Chce způsobit následek → úmysl přímý.',
+'Pachatel zapálí stodolu':'Následek (zranění) přímo nechce, ale je s ním srozuměn („je mu to jedno“) → úmysl nepřímý.',
+'Rodič nechá doma lék':'Vůbec ho to nenapadlo, ale měl a mohl to vědět → nedbalost nevědomá.',
+'Seřaď fáze trestného činu':'Příprava (vytváření podmínek) → pokus (bezprostředně směřuje k dokonání) → dokonaný TČ.',
+'Příprava trestného činu je trestná':'Příprava je trestná jen u zvlášť závažných zločinů a musí to být uvedeno ve skutkové podstatě.',
+'Pokus trestného činu je trestný':'Ano – pokus je trestný vždy (příprava jen u zvlášť závažných zločinů).',
+'Jak může zaniknout trestní odpovědnost za přípravu':'U přípravy i pokusu: dobrovolné upuštění od jednání, zabránění následku nebo jeho odstranění.',
+'Okolnosti vylučující PROTIPRÁVNOST':'Vylučují protiprávnost: krajní nouze, nutná obrana, svolení poškozeného, přípustné riziko, oprávněné použití zbraně. Účinná lítost, promlčení a nepříčetnost vylučují trestní odpovědnost jinak.',
+'Okolnosti vylučující TRESTNÍ':'Vylučují trestní odpovědnost: věk, nepříčetnost, okolnosti vylučující protiprávnost, účinná lítost, promlčení. Zmenšená příčetnost ani doznání odpovědnost nevylučují.',
+'Trestní sankce se dělí na':'Trestní sankce = tresty x ochranná opatření.',
+'Lze ukládat sankce snižující':'Ne – sankce jen na základě zákona a nikdy nesmí snižovat lidskou důstojnost.',
+'Doznání a lítost pachatele':'Postoj pachatele (doznání, lítost, pomoc s objasněním) je polehčující okolnost.',
+'Ziskuchtivost jako motiv':'Ziskuchtivost, nenávist, zavrženíhodná pohnutka = přitěžující.',
+'Spáchání TČ pod nátlakem':'Nátlak, tlak okolností, tíživé poměry = polehčující.',
+'Předchozí odsouzení pachatele':'Minulost pachatele: předchozí odsouzení přitěžuje, řádný život polehčuje.',
+'Spolčení a mnohost TČ':'Mnohost TČ, spolupachatelství a spolčení = přitěžující.',
+'Které jsou TRESTY (ne ochranná':'Tresty: odnětí svobody, domácí vězení, OPP, propadnutí majetku, peněžitý trest, propadnutí věci, zákaz činnosti, vyhoštění, zákaz pobytu… Ochranné léčení, detence, zabrání věci, ochranná výchova jsou ochranná opatření.',
+'Která jsou OCHRANNÁ OPATŘENÍ':'Ochranná opatření (5): ochranné léčení, zabezpečovací detence, zabrání věci, zabrání části majetku, ochranná výchova. Pozor: PROPADNUTÍ věci/majetku = trest, ZABRÁNÍ = ochranné opatření.',
+'„Propadnutí věci“ je':'Propadnutí věci je trest. (Zabrání věci je ochranné opatření.)',
+'„Zabrání věci“ je v trestním':'Zabrání věci je ochranné opatření. (Propadnutí věci je trest.)',
+'Zákaz vstupu na sportovní':'Ano – je mezi tresty (spolu se zákazem pobytu, zákazem činnosti…).',
+// 8
+'Zvláštní část trestního zákoníku začíná':'Zvláštní část = část druhá TZ, § 140 a násl., obsahuje jednotlivé skutkové podstaty.',
+'Podle čeho je strukturována zvláštní':'Podle chráněného zájmu (objektu), řazeno dle závažnosti a důležitosti.',
+'Podle původní právní úpravy byly':'Ano – dříve byly první TČ proti státu, dnes je pořadí jiné (první život a zdraví).',
+'Které trestné činy jsou dnes':'Dnes jsou první TČ proti životu a zdraví (považovány za nejzávažnější).',
+'Které TČ přímo souvisí s IT':'IT TČ: neoprávněný přístup k počítačovému systému a nosiči informací, přechovávání přístupových zařízení a hesel (obojí TČ proti majetku), porušení autorského práva a práv k databázi (hospodářský), neoprávněné nakládání s osobními údaji a porušení tajemství zpráv (proti svobodě/soukromí).',
+'Neoprávněný přístup k počítačovému':'Ano – v TZ je zařazen mezi TČ proti majetku (spolu s přechováváním přístupových zařízení a hesel).',
+'Porušení autorského práva je':'Ano – porušení autorského práva, práv souvisejících a práv k databázi je hospodářský TČ.',
+'Neoprávněné nakládání s osobními':'Ano – patří do hlavy proti svobodě a právům na ochranu osobnosti, soukromí a listovního tajemství.',
+'Zabití je ve vztahu k vraždě':'Zabití = privilegovaná (mírnější) skutková podstata kvůli omluvitelné pohnutce. Vražda má naopak kvalifikované (přísnější) podle motivace a oběti.',
+'Usmrcení z nedbalosti je typické':'Usmrcení z nedbalosti – typicky dopravní nehody a provozní činnost.',
+'U vraždy existují kvalifikované':'Kvalifikované SP vraždy podle motivace a oběti.',
+'Při podřazení pod ublížení':'Rozhoduje úmysl pachatele (chtěl způsobit těžkou újmu, nebo jen ublížit?).',
+'TČ proti ŽIVOTU A ZDRAVÍ':'Život a zdraví: vražda, zabití, vražda novorozence matkou, usmrcení z nedbalosti, účast na sebevraždě, (těžké) ublížení, mučení, neposkytnutí pomoci, šíření nakažlivé nemoci, rvačka, nedovolené přerušení těhotenství… Loupež a braní rukojmí jsou proti svobodě, týrání svěřené osoby proti rodině.',
+'TČ proti SVOBODĚ a právům':'Proti svobodě a osobnosti: obchodování s lidmi, zbavení/omezování svobody, zavlečení, loupež, braní rukojmí, vydírání, porušování domovní svobody, osobní údaje, tajemství zpráv, pomluva. Krádež a podvod jsou majetkové, nebezpečné vyhrožování je proti pořádku.',
+'TČ proti RODINĚ A DĚTEM':'Rodina a děti: dvojí manželství, opuštění dítěte, zanedbání výživy, týrání svěřené osoby, únos dítěte, ohrožování výchovy, svádění k pohlavnímu styku, podání alkoholu dítěti. Pohlavní zneužití a kuplířství jsou v sexuální oblasti.',
+'TČ proti MAJETKU':'Majetek: krádež, zpronevěra, podvody (pojistný, úvěrový, dotační), lichva, legalizace výnosů, poškození cizí věci, neoprávněný přístup k PC systému… Loupež je proti svobodě, padělání peněz a zkrácení daně hospodářské.',
+'HOSPODÁŘSKÉ trestné činy':'Hospodářské: padělání peněz, zkrácení daně, neoprávněné podnikání, poškozování spotřebitele, zneužití informace v obchodním styku, finanční zájmy EU, ochranné známky, autorské právo, padělání uměleckého díla, hazard. Lichva, krádež, zpronevěra, podvod jsou proti majetku.',
+'Trestné činy OBECNĚ NEBEZPEČNÉ':'Obecně nebezpečné: obecné ohrožení, ohrožení obecně prospěšného zařízení, ohrožení pod vlivem návykové látky, ozbrojování, drogy a jedy, šíření toxikomanie. Výtržnictví je proti pořádku, týrání zvířat proti ŽP, sabotáž proti republice.',
+'TČ proti ŽIVOTNÍMU PROSTŘEDÍ':'Životní prostředí: poškození ŽP, vodního zdroje, lesa, odpady, týrání zvířat, pytláctví, nákazy zvířat a rostlin.',
+'TČ proti ČR, cizímu státu':'Proti republice: vlastizrada, rozvracení republiky, terorismus, sabotáž, vyzvědačství, válečná zrada, služba v cizích ozbrojených silách. Genocidium je TČ proti lidskosti.',
+'TČ proti POŘÁDKU VE VĚCECH':'Pořádek ve věcech veřejných: násilí proti úřední osobě, zneužití pravomoci, úplatky, křivá výpověď, padělání veřejné listiny, nebezpečné vyhrožování a pronásledování, poplašná zpráva, výtržnictví, organizovaná skupina, trestná součinnost. Vydírání a pomluva jsou proti svobodě, lichva proti majetku.',
+'Trestná součinnost':'Trestná součinnost: podněcování, schvalování, nadržování, nepřekažení, neoznámení TČ.',
+'TČ proti LIDSKOSTI':'Proti lidskosti a míru: genocidium, propagace hnutí k potlačení práv, popírání genocidia, agrese, porušení mezinárodních sankcí, válečná krutost a plenění.',
+'TČ proti LIDSKÉ DŮSTOJNOSTI':'Sexuální oblast: znásilnění, sexuální nátlak, pohlavní zneužití, kuplířství, pornografie (ve spec. případech), dětská pornografie, nedovolené kontakty s dítětem. Svádění k pohlavnímu styku je v hlavě rodina a děti.',
+'Šíření pornografie je trestné':'Ano – slajd: šíření pornografie je trestné pouze ve speciálních případech.',
+'U omamných látek existuje':'Ano – slajd: výjimka pro konopí (v praxi se příliš neuplatňuje).',
+'Kolik hlav (skupin TČ)':'13 skupin: život a zdraví; svoboda; sexuální oblast; rodina a děti; majetek; hospodářské; obecně nebezpečné; ŽP; proti ČR; pořádek ve věcech veřejných; branná povinnost; vojenské; lidskost, mír a válečné.',
+// 9
+'Přiřaď číslo zákona (správní':'128/2000 obce, 129/2000 kraje, 500/2004 správní řád, 349/1999 ochránce práv, 106/1999 přístup k informacím, 82/1998 škoda nesprávným úředním postupem.',
+'Přiřaď zákon o přestupcích':'250/2016 = odpovědnost za přestupky a řízení o nich (obecná část); 251/2016 = některé přestupky (zvláštní část).',
+'Číslo správního řádu':'Správní řád = zákon č. 500/2004 Sb.',
+'Číslo zákona o svobodném':'Svobodný přístup k informacím = zákon č. 106/1999 Sb.',
+'Samospráva se vykonává':'Samospráva: samostatná a přenesená působnost.',
+'Pojem správního orgánu':'Správní orgán – pravomoc (co smí rozhodovat) a příslušnost (který orgán konkrétně).',
+'Organizační principy veřejné':'Principy: územní/věcný/funkční, centralizace/decentralizace, koncentrace/dekoncentrace, monokratický/kolegiální, volební/jmenovací.',
+'Principy kontroly veřejné správy':'Kontrola: preventivní, průběžná, následná.',
+'Principy DOBRÉ SPRÁVY':'Dobrá správa: soulad s právem, nestrannost, včasnost, předvídatelnost, přesvědčivost, přiměřenost, efektivnost, odpovědnost, otevřenost, vstřícnost.',
+'Principy dobré správy jsou':'Ano – slajd: spíše neformální, pojímány např. do etických kodexů.',
+'Kdo/co kontroluje veřejnou':'Kontrola veřejné správy: uvnitř správy, legislativa, soudy, NKÚ, veřejný ochránce práv, občané.',
+'Zásady SPRÁVNÍHO ŘÍZENÍ':'Správní řízení: legality, dobré víry, materiální pravdy, služby veřejnosti, rychlosti a hospodárnosti, rovnosti a nestrannosti, spolupráce, písemnosti s ústností. Dispoziční a projednací jsou zásady civilního řízení.',
+'Organizační postupy ve správním':'Pravomoc a příslušnost, podjatost, spis a protokol, jednací jazyk, doručování a úřední deska.',
+'Účastenství ve správním řízení':'Účastenství: formální x materiální způsobilost.',
+'Jak může být zahájeno správní':'Správní řízení: na žádost nebo z moci úřední.',
+'Důkazy (podklady) ve správním':'Podklady: listiny, svědecké výpovědi, znalecké posudky, ohledání.',
+'Opravné prostředky ve správním':'Správní řízení: odvolání a rozklad. Kasační stížnost je ve správním soudnictví.',
+'Nedílnou součástí rozhodnutí':'Ano – rozhodnutí má být vydáno v zákonné lhůtě a nedílnou součástí je odůvodnění.',
+'Ve správním řízení existuje ochrana':'Ano – ochrana proti nečinnosti správního orgánu.',
+'Promlčecí doby odpovědnosti':'Přestupky se promlčují za 1 rok, závažnější za 3 roky.',
+'TRESTY za přestupky':'Přestupky – tresty: napomenutí, pokuta, zákaz činnosti, propadnutí věci/náhradní hodnoty, zveřejnění rozhodnutí. Odnětí svobody, OPP a domácí vězení jsou jen trestní.',
+'OCHRANNÁ OPATŘENÍ u přestupků':'Přestupky – ochranná opatření: omezující opatření, zabrání věci nebo náhradní hodnoty.',
+'Za přestupek lze uložit trest':'Ne – za přestupek nelze uložit odnětí svobody (tresty: napomenutí, pokuta, zákaz činnosti, propadnutí, zveřejnění).',
+'Skupiny přestupků podle zákona':'Zákon 251/2016: přestupky proti pořádku ve státní správě a samosprávě, vnitřní správy, veřejnému pořádku, občanskému soužití, majetku, křivé vysvětlení, podnikání, obchodní firma, zdravotnictví…',
+'Kritérium členění zvláštní části':'Stejně jako u TZ – podle chráněného zájmu.',
+// 10
+'Peníze jsou tzv.':'Peníze = všeobecný ekvivalent, za který lze získat libovolné zboží a služby.',
+'Přiřaď zákon (finanční právo)':'6/1993 ČNB, 370/2017 platební styk, 280/2009 daňový řád, 235/2004 DPH.',
+'Funkce peněz':'Funkce peněz: transakční prostředek, účetní jednotka (měřítko cen), uchovatel hodnoty. Emisní funkce a „banka bank“ jsou funkce centrální banky.',
+'Který motiv poptávky':'Transakční motiv tvoří naprosto převažující prvek poptávky po penězích.',
+'Historicky první forma peněz':'Prvními penězi byly zbožové peníze (i drahé kovy).',
+'Peníze bez zlatého krytí':'Peníze na rozkaz – bez zlatého krytí, hodnotu zaručuje stát a je povinnost je přijímat.',
+'Bezhotovostní forma peněz':'Ano – slajd: ve 20. století vzniká bezhotovostní forma peněz.',
+'V ČR bezhotovostní platby':'Ano – slajd: v ČR bezhotovostní platby již výrazně převažují.',
+'Funkce CENTRÁLNÍ BANKY':'ČNB: emisní funkce, banka bank, měnová politika, banka státu, devizová politika.',
+'Inflace nad kolik procent':'Za problém je obecně považována inflace vyšší než 5 %.',
+'Faktory likvidity':'Likvidita = schopnost aktiva přeměnit se na peníze; faktory: rychlost a snadnost.',
+'Kam lidé ukládají hodnotu':'Při inflaci: cenné papíry, cizí měny, drahé kovy (investiční zlato), starožitnosti, nemovitosti.',
+'Platební styk – systémy':'Platební styk: systémy CERTIS a SWIFT.',
+'U platební instituce zákon':'Platební instituce: povolení k činnosti, podmínky, kontrola.',
+'Berní právo zahrnuje':'Berní právo = právo daňové a poplatkové.',
+'Daň je platba s konkrétním':'Ne – daň je bez konkrétního protiplnění (to odlišuje daň od poplatku).',
+'Daň je nevratná':'Ano – daň: povinná, zákonem určená, nevratná, bez protiplnění.',
+'Přiřaď číslo daňového zákona':'586/1992 daně z příjmů, 235/2004 DPH, 16/1993 silniční, 353/2003 spotřební, 338/1992 nemovité věci, 563/1991 účetnictví.',
+'Konstrukční prvky daně':'Prvky daně: daňový subjekt, objekt, základ, sazba, splatnost.',
+'Které daně v ČR již neexistují':'Transferové daně (např. daň z nabytí nemovitostí, dědická) v ČR již neexistují.',
+'NEPŘÍMÉ daně v ČR':'Nepřímé: DPH a spotřební daň (otázka ze zkoušky 2022 i 2024!).',
+'PŘÍMÉ daně v ČR':'Přímé: z příjmů FO, z příjmů PO, z nemovitých věcí, silniční.',
+'Speciální postupy v daňovém':'Daňové řízení: daňová kontrola, postup k odstranění pochybností, metodiky GFŘ, vyměření podle pomůcek, odvolání k Odvolacímu finančnímu ředitelství.',
+'Kdo rozhoduje o odvolání':'Odvolací finanční ředitelství.',
+// 11
+'Právo duševního vlastnictví je':'Ano – rozsáhlé odvětví na pomezí veřejného a soukromého práva.',
+'Přiřaď předpis (duševní':'121/2000 autorský zákon, 441/2003 ochranné známky, 207/2000 průmyslové vzory, 110/2019 osobní údaje, GDPR 2016/679, AI Act 2024/1689.',
+'Číslo autorského zákona':'Autorský zákon č. 121/2000 Sb.',
+'Číslo nařízení GDPR':'GDPR = Nařízení EP a Rady EU č. 2016/679 (přímo použitelné).',
+'Autorské dílo podléhá registraci':'Ne – nepodléhá registraci; rozhoduje okamžik vzniku ve vnímatelné podobě. (Registrace je u průmyslového vlastnictví.)',
+'Výjimky z ochrany autorským':'Výjimky: dílo úřední a dílo lidové kultury (autor není znám).',
+'Speciální případy autorství':'Souborné dílo, spoluautorství, anonymní a pseudonymní autorství, zákonná domněnka autorství. Autor je vždy fyzická osoba.',
+'OSOBNOSTNÍ autorská práva':'Osobnostní (4): rozhodovat o zveřejnění, uvedení autora, nedotknutelnost díla, autorský dohled. Užití a odměny jsou majetková.',
+'MAJETKOVÁ autorská práva':'Majetková (3): na užití díla, na odměnu při opětném prodeji, na odměnu při rozmnožování pro vlastní potřebu; trvají 70 let po smrti, lze licencovat.',
+'„Autorský dohled“ je právo':'Autorský dohled je osobnostní právo.',
+'„Odměna při opětném prodeji“':'Odměna při opětném prodeji je majetkové právo.',
+'Majetková autorská práva trvají':'Majetková práva trvají 70 let po smrti autora.',
+'Majetková autorská práva je možno':'Ano – majetková práva lze licencovat (osobnostní jsou nepřevoditelná).',
+'Způsoby UŽITÍ díla':'Užití (6): rozmnožení, rozšiřování, pronájem, půjčování, vystavování, sdělování veřejnosti. Citace je volné užití.',
+'Nároky na ochranu autorských':'Nároky: určení autorství, zdržení se zásahu, sdělení údajů o užití, odstranění následků, přiměřené zadostiučinění. Nejdřív u rušitele, pak soud.',
+'Volná užití a zákonné licence':'Volná užití: vlastní potřeba bez zisku, citace, propagace výstavy/prodeje, dílo ve veřejném prostoru, úřední a zpravodajská licence, školní a náboženské akce, knihovny, zdravotně postižení.',
+'Licence se dělí na':'Licence: výhradní x nevýhradní.',
+'Kdy může autor odstoupit':'Odstoupení od licence: pro nečinnost nabyvatele, pro změnu přesvědčení autora.',
+'Co platí, když v licenční':'Odměna je pojmový znak licenční smlouvy; není-li sjednána, platí odměna obvyklá.',
+'Poskytnutí oprávnění z licence':'Podlicence = poskytnutí oprávnění třetí osobě.',
+'Přiřaď typ díla k pravidlu':'Zaměstnanecké → práva vykonává zaměstnavatel; školní → licence za obvyklých podmínek; na objednávku → licence k účelu smlouvy; kolektivní → pod jménem toho, kdo dal podnět.',
+'Kdo vykonává majetková práva k zaměstnaneckému':'U zaměstnaneckého díla vykonává majetková práva zaměstnavatel.',
+'Kolektivní správci':'Kolektivní správci: OSA, DILIA (oprávnění od Ministerstva kultury).',
+'Kolektivní správce působí':'Na základě oprávnění Ministerstva kultury.',
+'Předměty PRŮMYSLOVÉHO':'Průmyslové vlastnictví: vynálezy, užitné vzory, ochranné známky, označení původu, topografie polovodičů, průmyslové vzory.',
+'Kdo vykonává správu průmyslového':'Úřad průmyslového vlastnictví.',
+'U průmyslového vlastnictví platí':'Ano – registrační princip a časové omezení.',
+'Na kolik let platí ochranná':'Ochranná známka platí 10 let, lze prodloužit.',
+'Druhy ochranných známek':'Ochranné známky: slovní, obrazové, barevné, zvukové, multimediální atd.',
+'Ochranná známka vzniká automaticky':'Ne – vzniká registrací splňující formální podmínky (u autorského díla registrace není).',
+'Ochranné známky – další pojmy':'Známky: přihlašovatel FO i PO, námitkové řízení, mezinárodní aspekty, platnost 10 let.',
+'Obsah souhlasu se zpracováním':'Souhlas: název správce, popis údajů, účel, doba, možnost a způsob odvolání.',
+'AI Act – přiřaď úroveň':'Neakceptovatelné → zakázáno; vysoké → dohled člověka; omezené → transparentnost; minimální → etické kodexy.',
+'AI Act: spam filtr':'Spam filtry, kontrola gramatiky = minimální riziko → jen doporučené etické kodexy.',
+'AI Act: chatbot spadá':'Chatboty, AI obsah ve zprávách = omezené riziko → transparentnost.',
+'AI Act: AI ve vzdělávání':'Kritická infrastruktura, vzdělávání = vysoké riziko → dohled člověka, eliminace rizik.',
+'AI Act: manipulativní nástroje':'Manipulativní nástroje, biometrika, sexuálně explicitní obsah = neakceptovatelné → zakázáno.',
+'AI Act se vztahuje i na':'Ano – aplikuje se na vše, co má vliv na občany a trhy EU, včetně poskytovatelů mimo EU.',
+'Od kdy je AI Act většinou':'AI Act (Nařízení 2024/1689) – účinnost většinou od srpna 2026.',
+// 12
+'Druhy soudnictví':'Soudnictví: občanskoprávní, trestní, správní.',
+'Prostřednictvím soudnictví':'Ano – judikatura a její závaznost.',
+'Přiřaď procesní předpis':'99/1963 OSŘ, 292/2013 zvláštní řízení soudní, 120/2001 exekuční řád, 141/1961 trestní řád, 150/2002 soudní řád správní.',
+'Číslo občanského soudního':'Občanský soudní řád = 99/1963 Sb.',
+'Číslo trestního řádu':'Trestní řád = 141/1961 Sb.',
+'Příslušnost soudu se dělí':'Příslušnost soudu: věcná (který stupeň/druh) a místní (který konkrétní soud).',
+'Zásady OBČANSKOPRÁVNÍHO':'Civilní řízení: dispoziční, volného hodnocení důkazů, jednotnosti, projednací, rovnosti účastníků, ústnosti a veřejnosti. Materiální pravda a služba veřejnosti jsou zásady správního řízení.',
+'Důkazní prostředky v občanskoprávním':'Důkazy: svědecká a účastnická výpověď, listina, znalecký posudek, ohledání na místě. Agent, sledování a předstírané převody jsou operativně pátrací prostředky trestního řízení.',
+'Pojmy z průběhu občanskoprávního':'Civilní řízení: žaloba, poplatky a osvobození, předběžné opatření a kauce, břemeno tvrzení a dokazování, koncentrace, právní moc a vykonatelnost. Vazba a dozorový státní zástupce patří k trestnímu řízení.',
+'Osvobození od soudního poplatku':'Osvobození: věcné (podle druhu věci) a osobní (podle osoby).',
+'Řízení podle zákona o zvláštních':'ZŘS: dědictví, péče o nezletilé, manželské a partnerské věci, určení otcovství, nezvěstnost a smrt, přípustnost omezení svobody.',
+'Které speciální řízení je uvedeno':'Řízení rozkazní (zjednodušené vydání rozkazu bez jednání).',
+'Způsoby výkonu rozhodnutí pro PENĚŽITÉ':'Peněžité plnění: srážky ze mzdy, přikázání pohledávky, prodej movitých/nemovitých věcí.',
+'Výkon rozhodnutí pro NEPENĚŽITÉ':'Nepeněžité plnění: ukládání pokut.',
+'V trestním řízení je jednou':'Ano – stát zastoupený orgány činnými v trestním řízení (policie, státní zastupitelství).',
+'Seřaď fáze trestního řízení':'Prověřování → přípravné řízení → řízení před soudem → odvolací → mimořádné opravné prostředky → příp. výkon trestu.',
+'Operativně pátrací prostředky':'OPP: sledování, použití agenta, předstírané převody.',
+'Pojmy z prověřování a přípravného':'Prověřování a přípravné řízení: policie, dozorový státní zástupce, operativně pátrací prostředky, neodkladný úkon, vazba a náhrady vazby, nutná obhajoba.',
+'Řízení před soudem (trestní)':'Před soudem: pravomoc a příslušnost, předběžné projednání obžaloby, hlavní líčení, dokazování, rozhodnutí o vině a trestu, opravné prostředky.',
+'Opravný prostředek proti rozhodnutí krajského':'Jen mimořádný opravný prostředek – kasační stížnost k NSS.',
+'Kdo rozhoduje ve správním soudnictví':'Specializované senáty krajských soudů.',
+'Nejčastější předměty správního':'Finanční správa, stavební právo, cizinecké právo, sociální zabezpečení.',
+'Ve správním soudnictví se zpravidla':'Ano – velmi formální povaha, zpravidla bez ústního jednání.',
+'Přiřaď právní profesi':'Advokát = komplexní právní služby, výhradně obhajoba; notář = ověřování jednání, soudní komisař; exekutor = exekuční řád, exekutorský zápis.',
+'Kdo má výhradní pozici v obhajobě':'Advokát.',
+'Kdo působí jako soudní komisař':'Notář (např. v dědickém řízení).',
+'Notář je oprávněn zastupovat':'Ano – slajd: je oprávněn, ale zpravidla se tak neděje.'
+};
+
 </script>
 <script>
 var LECT = {1:'Definice a členění práva, prameny, legislativní proces',2:'Ústava ČR, moc zákonodárná/výkonná/soudní, Listina',3:'Občanské právo – obecná část, věcná práva, dědictví',4:'Občanské právo – závazky a smlouvy',5:'Obchodní právo, živnosti, společnosti, nekalá soutěž',6:'Rodinné právo, pracovní právo',7:'Trestní právo – obecná část',8:'Trestní právo – zvláštní část',9:'Správní právo, přestupky',10:'Finanční právo, daně',11:'Duševní vlastnictví, osobní údaje, AI Act',12:'Soudnictví, právní profese'};
@@ -650,6 +1052,14 @@ Object.keys(TC_GROUPS).forEach(function(g){TC_GROUPS[g].forEach(function(tc){
 var SK=['přestupky – trest','přestupky – ochranné opatření','TČ – trest','TČ – ochranné opatření'];
 SANKCE.forEach(function(s){ALL.push({L:s[1].indexOf('přestupky')===0?9:7,t:'mc',gen:1,q:'„'+s[0]+'“ je:',c:s[1],w:SK.filter(function(x){return x!==s[1]})});});
 ALL.forEach(function(q,i){q.id=i});
+var EX={};[E1,E2].forEach(function(m){for(var k in m)EX[k]=m[k]});var EK=Object.keys(EX).sort(function(a,b){return b.length-a.length});
+ALL.forEach(function(q){if(q.t==='open')return;var k=null;for(var i=0;i<EK.length;i++){if(q.q.indexOf(EK[i])===0){k=EK[i];break}}
+  var x=k?EX[k]:'';if(q.e)x=q.e+(x&&x!==q.e?' '+x:'');
+  if(!x&&q.gen&&q.L===8)x='„'+q.q.split('„')[1].split('“')[0]+'“ je v 8. přednášce uveden v hlavě '+q.c+'.';
+  if(!x&&q.gen)x='Pozor na rozlišení: u TČ jsou tresty (např. propadnutí věci, peněžitý trest) a ochranná opatření (ochranné léčení, detence, zabrání věci, ochranná výchova); u přestupků tresty (napomenutí, pokuta, zákaz činnosti, propadnutí, zveřejnění) a ochranná opatření (omezující opatření, zabrání věci).';
+  q.x=x});
+var WHERE={};ALL.forEach(function(q){if(!q.gen&&q.t==='mc')(WHERE[q.c]=WHERE[q.c]||[]).push(q.id)});ALL.forEach(function(q){if(!q.gen&&q.t==='multi')q.c.forEach(function(t){(WHERE[t]=WHERE[t]||[]).push(q.id)})});
+
 
 // ---- úložiště ----
 var store={get:function(k,d){try{var v=localStorage.getItem('pv119_'+k);return v?JSON.parse(v):d}catch(e){return d}},set:function(k,v){try{localStorage.setItem('pv119_'+k,JSON.stringify(v))}catch(e){}}};
@@ -733,52 +1143,65 @@ function fbk(f,msg,e){var c=f>=0.999?'ok':f>0?'mid':'bad';var t=f>=0.999?'Správ
   $('fb').innerHTML='<div class="fb '+c+'"><b>'+t+'</b>'+(msg||'')+(e?'<div class="e">'+esc(e)+'</div>':'')+'</div>';}
 
 var R={};
+function hintFor(txt){var h=WHERE[txt];if(!h)return '';var cq=S.cur.q;var o=h.filter(function(x){var z=ALL[x];return x!==cq.id&&!(z.t==='multi'&&cq.t==='mc'&&z.c.indexOf(cq.c)>=0)})[0];if(o===undefined)return '';return '<div class="e">„'+esc(txt)+'“ patří jinam – je to odpověď na: <i>'+esc(ALL[o].q)+'</i></div>'}
+function retry(msg){S.cur.tries++;if(S.cur.first===null)S.cur.first=S.cur.lastF||0;$('fb').innerHTML='<div class="fb bad"><b>Ještě ne – zkus to znovu.</b>'+(msg||'')+'</div>'}
+function solved(f,msg){var q=S.cur.q;var ff=S.cur.first===null?f:S.cur.first;S.cur.done=true;
+  var c=ff>=0.999?'ok':ff>0?'mid':'bad';var t=S.cur.gave?'Řešení':ff>=0.999?'Správně!':S.cur.first!==null?'Správně (napodruhé – počítá se jako chyba)':'Částečně ('+Math.round(ff*100)+' %)';
+  $('fb').innerHTML='<div class="fb '+c+'"><b>'+t+'</b>'+(msg||'')+(q.x?'<div class="e"><b style="display:inline">Vysvětlení: </b>'+esc(q.x)+'</div>':'')+'</div>';record(ff)}
+function giveUpBtn(fn){return '<button class="btn" onclick="'+fn+'">Ukázat řešení</button>'}
+function newCur(){S.cur.tries=0;S.cur.first=null;S.cur.gave=false}
 // výběr jedné
-R.mc=function(q){var w=q.w.length>3?shuf(q.w).slice(0,3):q.w;var opts=shuf([q.c].concat(w));S.cur.opts=opts;
-  $('body').innerHTML=opts.map(function(o,i){return '<button class="opt radio" data-i="'+i+'" onclick="mcPick('+i+')"><span class="k"></span><span>'+esc(o)+'</span></button>'}).join('');foot('');}
-function mcPick(i){if(S.cur.done)return;var q=S.cur.q,o=S.cur.opts,ok=o[i]===q.c;
-  document.querySelectorAll('.opt').forEach(function(b,j){b.disabled=true;if(o[j]===q.c){b.classList.add('ok');b.querySelector('.k').textContent='✓'}else if(j===i){b.classList.add('bad');b.querySelector('.k').textContent='✕'}});
-  fbk(ok?1:0,ok?'':'Správně: '+esc(q.c),q.e);record(ok?1:0)}
+R.mc=function(q){newCur();var w=q.w.length>3?shuf(q.w).slice(0,3):q.w;var opts=shuf([q.c].concat(w));S.cur.opts=opts;
+  $('body').innerHTML=opts.map(function(o,i){return '<button class="opt radio" id="o'+i+'" onclick="mcPick('+i+')"><span class="k"></span><span>'+esc(o)+'</span></button>'}).join('');foot('');}
+function mcPick(i){if(S.cur.done)return;var q=S.cur.q,o=S.cur.opts,b=$('o'+i);
+  if(o[i]===q.c){b.classList.add('ok');b.querySelector('.k').textContent='✓';document.querySelectorAll('.opt').forEach(function(x){x.disabled=true});solved(1)}
+  else{b.classList.add('bad');b.disabled=true;b.querySelector('.k').textContent='✕';S.cur.lastF=0;retry(hintFor(o[i]));foot(giveUpBtn('mcGive()'))}}
+function mcGive(){var q=S.cur.q;S.cur.gave=true;S.cur.opts.forEach(function(o,j){var b=$('o'+j);b.disabled=true;if(o===q.c){b.classList.add('ok');b.querySelector('.k').textContent='✓'}});solved(0)}
 // více správných
-R.multi=function(q){var opts=shuf(q.c.concat(q.w));S.cur.opts=opts;S.cur.sel={};
-  $('body').innerHTML='<div class="hint">Označ všechny správné ('+q.c.length+').</div>'+opts.map(function(o,i){return '<button class="opt" data-i="'+i+'" onclick="mlTog(this,'+i+')"><span class="k"></span><span>'+esc(o)+'</span></button>'}).join('');
+R.multi=function(q){newCur();var opts=shuf(q.c.concat(q.w));S.cur.opts=opts;S.cur.sel={};
+  $('body').innerHTML='<div class="hint">Označ všechny správné ('+q.c.length+').</div>'+opts.map(function(o,i){return '<button class="opt" id="o'+i+'" onclick="mlTog('+i+')"><span class="k"></span><span>'+esc(o)+'</span></button>'}).join('');
   foot('<button class="btn p" onclick="mlCheck()">Zkontrolovat</button>');}
-function mlTog(b,i){if(S.cur.done)return;S.cur.sel[i]=!S.cur.sel[i];b.classList.toggle('sel',!!S.cur.sel[i]);b.querySelector('.k').textContent=S.cur.sel[i]?'✓':''}
-function mlCheck(){var q=S.cur.q,o=S.cur.opts,hit=0,fp=0;
-  document.querySelectorAll('.opt').forEach(function(b,j){b.disabled=true;b.classList.remove('sel');var good=q.c.indexOf(o[j])>=0,s=!!S.cur.sel[j];
-    if(good&&s){b.classList.add('ok');hit++;b.querySelector('.k').textContent='✓'}else if(!good&&s){b.classList.add('bad');fp++;b.querySelector('.k').textContent='✕'}else if(good){b.classList.add('miss');b.querySelector('.k').textContent=''}});
-  var f=Math.max(0,(hit-fp)/q.c.length);if(hit===q.c.length&&fp===0)f=1;else f=Math.min(f,0.99);
-  fbk(f,'Trefil jsi '+hit+'/'+q.c.length+(fp?', '+fp+' navíc špatně':'')+'. Čárkovaně = chybělo.',q.e);record(f)}
+function mlTog(i){if(S.cur.done)return;var b=$('o'+i);S.cur.sel[i]=!S.cur.sel[i];b.className='opt'+(S.cur.sel[i]?' sel':'');b.querySelector('.k').textContent=S.cur.sel[i]?'✓':''}
+function mlCheck(){var q=S.cur.q,o=S.cur.opts,hit=0,fp=0;o.forEach(function(x,j){var g=q.c.indexOf(x)>=0;if(S.cur.sel[j]){if(g)hit++;else fp++}});
+  if(hit===q.c.length&&fp===0){mlReveal();solved(1)}
+  else{S.cur.lastF=Math.min(.99,Math.max(0,(hit-fp)/q.c.length));retry('<div class="e">Správně označených: '+hit+' z '+q.c.length+(fp?' · špatně označených: '+fp:'')+'. Uprav výběr a zkontroluj znovu.</div>');
+    foot('<div class="row">'+giveUpBtn('mlGive()')+'<button class="btn p" onclick="mlCheck()">Zkontrolovat</button></div>')}}
+function mlReveal(){var q=S.cur.q;S.cur.opts.forEach(function(x,j){var b=$('o'+j),g=q.c.indexOf(x)>=0,s=!!S.cur.sel[j];b.disabled=true;b.className='opt'+(g&&s?' ok':!g&&s?' bad':g?' miss':'');b.querySelector('.k').textContent=g&&s?'✓':!g&&s?'✕':''})}
+function mlGive(){S.cur.gave=true;mlReveal();solved(0,'<div class="e">Čárkovaně = správné, které jsi neoznačil.</div>')}
 // pravda/nepravda
-R.tf=function(q){$('body').innerHTML='<div class="row"><button class="opt radio" onclick="tfPick(true,this)"><span class="k"></span><span>Pravda</span></button><button class="opt radio" onclick="tfPick(false,this)"><span class="k"></span><span>Nepravda</span></button></div>';foot('')}
-function tfPick(v,b){if(S.cur.done)return;var q=S.cur.q,ok=v===q.a;document.querySelectorAll('.opt').forEach(function(x){x.disabled=true});b.classList.add(ok?'ok':'bad');b.querySelector('.k').textContent=ok?'✓':'✕';
-  fbk(ok?1:0,ok?'':'Správně: '+(q.a?'Pravda':'Nepravda'),q.e);record(ok?1:0)}
+R.tf=function(q){newCur();$('body').innerHTML='<div class="row"><button class="opt radio" id="tT" onclick="tfPick(true)"><span class="k"></span><span>Pravda</span></button><button class="opt radio" id="tF" onclick="tfPick(false)"><span class="k"></span><span>Nepravda</span></button></div>';foot('')}
+function tfPick(v){if(S.cur.done)return;var q=S.cur.q,b=$(v?'tT':'tF');
+  if(v===q.a){b.classList.add('ok');b.querySelector('.k').textContent='✓';$('tT').disabled=$('tF').disabled=true;solved(1)}
+  else{b.classList.add('bad');b.disabled=true;b.querySelector('.k').textContent='✕';S.cur.lastF=0;retry('<div class="e">Zamysli se, proč to (ne)platí, a zkus druhou možnost.</div>')}}
 // doplň
-R.fill=function(q){$('body').innerHTML='<input type="text" id="fi" autocomplete="off" placeholder="Odpověď…" onkeydown="if(event.key===\'Enter\')flCheck()">';foot('<button class="btn p" onclick="flCheck()">Zkontrolovat</button>');setTimeout(function(){var e=$('fi');if(e)e.focus()},50)}
-function flCheck(){if(S.cur.done)return;var q=S.cur.q,v=norm($('fi').value),ok=q.a.some(function(a){return norm(a)===v});$('fi').disabled=true;
-  fbk(ok?1:0,ok?'':'Správně: '+esc(q.a[0]),q.e);record(ok?1:0)}
-// otevřená
-R.open=function(q){$('body').innerHTML='<div class="hint">Napiš (nebo si řekni) odpověď jako na zkoušce, pak si ji porovnej.</div><textarea id="ot" placeholder="Tvoje odpověď (nepovinné)…"></textarea>';foot('<button class="btn p" onclick="opShow()">Ukázat vzorovou odpověď</button>')}
-function opShow(){var q=S.cur.q,y=$('ot').value.trim();
-  $('body').innerHTML=(y?'<div class="yours">'+esc(y)+'</div>':'')+'<div class="hint">Zaškrtni body, které jsi věděl:</div>'+q.a.map(function(a,i){return '<label class="chk"><input type="checkbox" class="oc"><span>'+esc(a)+'</span></label>'}).join('');
-  foot('<div class="row"><button class="btn" onclick="opAll()">Věděl jsem vše</button><button class="btn p" onclick="opEval()">Vyhodnotit</button></div>')}
-function opAll(){document.querySelectorAll('.oc').forEach(function(c){c.checked=true});opEval()}
-function opEval(){var cs=document.querySelectorAll('.oc'),n=0;cs.forEach(function(c){if(c.checked)n++;c.disabled=true});var f=cs.length?n/cs.length:0;
-  fbk(f,'Věděl jsi '+n+' z '+cs.length+' bodů.');record(f)}
+R.fill=function(q){newCur();$('body').innerHTML='<input type="text" id="fi" autocomplete="off" placeholder="Odpověď…" onkeydown="if(event.key===\'Enter\')flCheck()">';foot('<button class="btn p" onclick="flCheck()">Zkontrolovat</button>');setTimeout(function(){var e=$('fi');if(e)e.focus()},50)}
+function flCheck(){if(S.cur.done)return;var q=S.cur.q,v=norm($('fi').value);if(!v)return;var ok=q.a.some(function(a){return norm(a)===v});
+  if(ok){$('fi').disabled=true;solved(1)}else{S.cur.lastF=0;retry('<div class="e">„'+esc($('fi').value)+'“ není správně.</div>');$('fi').select();foot('<div class="row">'+giveUpBtn('flGive()')+'<button class="btn p" onclick="flCheck()">Zkontrolovat</button></div>')}}
+function flGive(){S.cur.gave=true;$('fi').disabled=true;solved(0,'<div class="e">Správně: <b style="display:inline">'+esc(S.cur.q.a[0])+'</b></div>')}
 // přiřaď
-R.match=function(q){var rights=[];q.p.forEach(function(p){if(rights.indexOf(p[1])<0)rights.push(p[1])});rights=shuf(rights);
-  var lefts=shuf(q.p.map(function(p,i){return i}));S.cur.lefts=lefts;
+R.match=function(q){newCur();var rights=[];q.p.forEach(function(p){if(rights.indexOf(p[1])<0)rights.push(p[1])});rights=shuf(rights);
+  var lefts=shuf(q.p.map(function(p,i){return i}));
   $('body').innerHTML=lefts.map(function(i){return '<div class="mrow" id="mr'+i+'"><div class="l">'+esc(q.p[i][0])+'</div><select id="ms'+i+'"><option value="">— vyber —</option>'+rights.map(function(r){return '<option>'+esc(r)+'</option>'}).join('')+'</select></div>'}).join('');
   foot('<button class="btn p" onclick="maCheck()">Zkontrolovat</button>')}
-function maCheck(){var q=S.cur.q,ok=0;q.p.forEach(function(p,i){var s=$('ms'+i),good=s.value===p[1];s.disabled=true;var r=$('mr'+i);r.classList.add(good?'ok':'bad');if(good)ok++;else r.insertAdjacentHTML('beforeend','<div class="cor">✓ '+esc(p[1])+'</div>')});
-  var f=ok/q.p.length;fbk(f,ok+' z '+q.p.length+' správně.',q.e);record(f)}
+function maCheck(){var q=S.cur.q,ok=0;q.p.forEach(function(p,i){var s=$('ms'+i),r=$('mr'+i),g=s.value===p[1];r.classList.remove('ok','bad');if(g){ok++;s.disabled=true;r.classList.add('ok')}else r.classList.add('bad')});
+  if(ok===q.p.length)solved(1);else{S.cur.lastF=ok/q.p.length;retry('<div class="e">Správně '+ok+' z '+q.p.length+'. Červené oprav a zkontroluj znovu.</div>');foot('<div class="row">'+giveUpBtn('maGive()')+'<button class="btn p" onclick="maCheck()">Zkontrolovat</button></div>')}}
+function maGive(){var q=S.cur.q;S.cur.gave=true;q.p.forEach(function(p,i){var s=$('ms'+i),r=$('mr'+i);s.disabled=true;if(s.value!==p[1])r.insertAdjacentHTML('beforeend','<div class="cor">✓ '+esc(p[1])+'</div>')});solved(0)}
 // seřaď
-R.order=function(q){S.cur.pool=shuf(q.a.map(function(a,i){return i}));if(S.cur.pool.join()===q.a.map(function(a,i){return i}).join()&&q.a.length>1)S.cur.pool.reverse();S.cur.seq=[];orDraw();foot('<div class="row"><button class="btn" onclick="S.cur.seq=[];orDraw()">Znovu</button><button class="btn p" onclick="orCheck()">Zkontrolovat</button></div>')}
-function orDraw(){var q=S.cur.q;var h='<div class="hint">Klikej v pořadí od prvního.</div><div class="seq">'+(S.cur.seq.length?S.cur.seq.map(function(i,k){return '<div class="it" id="si'+k+'"><b>'+(k+1)+'.</b>'+esc(q.a[i])+'</div>'}).join(''):'<span class="small">…</span>')+'</div><div class="pool">';
+R.order=function(q){newCur();var id=q.a.map(function(a,i){return i});S.cur.pool=shuf(id);if(S.cur.pool.join()===id.join()&&id.length>1)S.cur.pool.reverse();S.cur.seq=[];orDraw();orFoot()}
+function orFoot(){foot('<div class="row">'+(S.cur.tries?giveUpBtn('orGive()'):'')+'<button class="btn" onclick="S.cur.seq=[];orDraw()">Znovu</button><button class="btn p" onclick="orCheck()">Zkontrolovat</button></div>')}
+function orDraw(mark){var q=S.cur.q;var h='<div class="hint">Klikej v pořadí od prvního.</div><div class="seq">'+(S.cur.seq.length?S.cur.seq.map(function(i,k){return '<div class="it'+(mark?(i===k?' ok':' bad'):'')+'"><b>'+(k+1)+'.</b>'+esc(q.a[i])+'</div>'}).join(''):'<span class="small">…</span>')+'</div><div class="pool">';
   S.cur.pool.forEach(function(i){if(S.cur.seq.indexOf(i)<0)h+='<button class="opt" onclick="S.cur.seq.push('+i+');orDraw()"><span>'+esc(q.a[i])+'</span></button>'});$('body').innerHTML=h+'</div>'}
-function orCheck(){if(S.cur.done)return;var q=S.cur.q;if(S.cur.seq.length<q.a.length){S.cur.pool.forEach(function(i){if(S.cur.seq.indexOf(i)<0)S.cur.seq.push(i)});orDraw()}
-  var ok=0;S.cur.seq.forEach(function(i,k){var g=i===k;if(g)ok++;var e=$('si'+k);if(e)e.classList.add(g?'ok':'bad')});
-  var f=ok===q.a.length?1:Math.min(.99,ok/q.a.length);fbk(f,f===1?'':'Správné pořadí: '+q.a.map(function(a,i){return (i+1)+'. '+esc(a)}).join(' → '));document.querySelectorAll('.pool .opt').forEach(function(b){b.disabled=true});record(f)}
+function orCheck(){if(S.cur.done)return;var q=S.cur.q;if(S.cur.seq.length<q.a.length)return;var ok=0;S.cur.seq.forEach(function(i,k){if(i===k)ok++});
+  if(ok===q.a.length){orDraw(true);solved(1)}else{S.cur.lastF=Math.min(.99,ok/q.a.length);orDraw(true);retry('<div class="e">Na správném místě: '+ok+' z '+q.a.length+'. Dej „Znovu“ a seřaď jinak.</div>');orFoot()}}
+function orGive(){var q=S.cur.q;S.cur.gave=true;S.cur.seq=q.a.map(function(a,i){return i});orDraw(true);solved(0)}
+// otevřená
+R.open=function(q){newCur();$('body').innerHTML='<div class="hint">Napiš (nebo si řekni) odpověď jako na zkoušce, pak si ji porovnej.</div><textarea id="ot" placeholder="Tvoje odpověď (nepovinné)…"></textarea>';foot('<button class="btn p" onclick="opShow()">Ukázat vzorovou odpověď</button>')}
+function opShow(){var q=S.cur.q,y=$('ot').value.trim();
+  $('body').innerHTML=(y?'<div class="yours">'+esc(y)+'</div>':'')+'<div class="hint">Zaškrtni body, které jsi věděl:</div>'+q.a.map(function(a){return '<label class="chk"><input type="checkbox" class="oc"><span>'+esc(a)+'</span></label>'}).join('');
+  foot('<div class="row"><button class="btn" onclick="opAll()">Věděl jsem vše</button><button class="btn p" onclick="opEval()">Vyhodnotit</button></div>')}
+function opAll(){document.querySelectorAll('.oc').forEach(function(c){c.checked=true});opEval()}
+function opEval(){var cs=document.querySelectorAll('.oc'),n=0;cs.forEach(function(c){if(c.checked)n++;c.disabled=true});var f=cs.length?n/cs.length:0;S.cur.done=true;
+  var c=f>=0.999?'ok':f>0?'mid':'bad';$('fb').innerHTML='<div class="fb '+c+'"><b>Věděl jsi '+n+' z '+cs.length+' bodů.</b></div>';record(f)}
 
 // ---- výsledky ----
 function finish(){if(!S)return home();var r=S.res;foot('<button class="btn p" onclick="home()">Zpět na výběr</button>');
