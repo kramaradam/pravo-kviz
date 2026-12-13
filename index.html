@@ -2,15 +2,16 @@
 <html lang="cs">
 <head>
 <meta charset="utf-8">
-<meta name="color-scheme" content="light">
+<meta name="color-scheme" content="only light">
+<meta name="supported-color-schemes" content="light">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>PV119 – Kvíz Základy práva</title>
 <meta name="claude:search" content="Interaktivní kvíz k předmětu Základy práva pro informatiky, rozdělený podle 12 přednášek. Uživatel vybírá přednášky a typy otázek (výběr, více správných, pravda/nepravda, doplň, přiřaď, seřaď, vyjmenuj) a dostává okamžitou zpětnou vazbu. Obsahuje zkouškový režim s 12 otevřenými otázkami a opakování chyb. Flashcards / testovačka na právo.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:light-dark(#ffffff,#16150f);--card:light-dark(#ffffff,#211f17);--ink:light-dark(#2a2618,#f3efe0);--mut:light-dark(#7a735d,#aaa28a);--line:light-dark(#efe8cf,#38341f);--brand:light-dark(#fff1a8,#3b351a);--hink:light-dark(#2a2618,#fff3b0);--brand2:light-dark(#f7d65c,#f2d266);--binks:light-dark(#2a2618,#1c1a10);--acc:light-dark(#9a7400,#f2d266);--accs:light-dark(#fff8d6,#2e2a17);--ok:light-dark(#2f8a57,#6fd59c);--oks:light-dark(#e8f6ec,#17301f);--bad:light-dark(#c94a3f,#ff8a7e);--bads:light-dark(#fdecea,#3b1a18);--mid:light-dark(#9a6a00,#ffcf6e);--mids:light-dark(#fff3d9,#3a2c0f);--r:16px}
-:root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:light}
+:root{color-scheme:only light;--bg:light-dark(#ffffff,#16150f);--card:light-dark(#ffffff,#211f17);--ink:light-dark(#2a2618,#f3efe0);--mut:light-dark(#7a735d,#aaa28a);--line:light-dark(#efe8cf,#38341f);--brand:light-dark(#fff1a8,#3b351a);--hink:light-dark(#2a2618,#fff3b0);--brand2:light-dark(#f7d65c,#f2d266);--binks:light-dark(#2a2618,#1c1a10);--acc:light-dark(#9a7400,#f2d266);--accs:light-dark(#fff8d6,#2e2a17);--ok:light-dark(#2f8a57,#6fd59c);--oks:light-dark(#e8f6ec,#17301f);--bad:light-dark(#c94a3f,#ff8a7e);--bads:light-dark(#fdecea,#3b1a18);--mid:light-dark(#9a6a00,#ffcf6e);--mids:light-dark(#fff3d9,#3a2c0f);--r:16px}
+:root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:only light}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Hanken Grotesk",-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%;overflow-x:clip}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
