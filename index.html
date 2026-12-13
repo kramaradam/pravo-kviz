@@ -5,72 +5,100 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>PV119 – Kvíz Základy práva</title>
 <meta name="claude:search" content="Interaktivní kvíz k předmětu Základy práva pro informatiky, rozdělený podle 12 přednášek. Uživatel vybírá přednášky a typy otázek (výběr, více správných, pravda/nepravda, doplň, přiřaď, seřaď, vyjmenuj) a dostává okamžitou zpětnou vazbu. Obsahuje zkouškový režim s 12 otevřenými otázkami a opakování chyb. Flashcards / testovačka na právo.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f6f5f1;--card:#fff;--ink:#1d1d1b;--mut:#6b6a66;--line:#e4e2dc;--acc:#2d5bd7;--accs:#e8eefc;--ok:#1f8a4c;--oks:#e3f4ea;--bad:#c2372e;--bads:#fbe7e5;--warn:#b7791f;--r:14px}
-@media (prefers-color-scheme:dark){:root{--bg:#141414;--card:#1e1e1e;--ink:#ececea;--mut:#9a9994;--line:#333;--acc:#7a9cff;--accs:#1e2a4a;--ok:#4cc27e;--oks:#163222;--bad:#ff7468;--bads:#3a1b18}}
-:root[data-theme=light]{--bg:#f6f5f1;--card:#fff;--ink:#1d1d1b;--mut:#6b6a66;--line:#e4e2dc;--acc:#2d5bd7;--accs:#e8eefc;--ok:#1f8a4c;--oks:#e3f4ea;--bad:#c2372e;--bads:#fbe7e5}
-:root[data-theme=dark]{--bg:#141414;--card:#1e1e1e;--ink:#ececea;--mut:#9a9994;--line:#333;--acc:#7a9cff;--accs:#1e2a4a;--ok:#4cc27e;--oks:#163222;--bad:#ff7468;--bads:#3a1b18}
-*{box-sizing:border-box}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
-html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-text-size-adjust:100%}
-.wrap{max-width:720px;margin:0 auto;padding:16px 14px calc(90px + env(safe-area-inset-bottom))}
-h1{font-size:22px;margin:6px 0 2px}h2{font-size:18px;margin:18px 0 8px}
-.sub{color:var(--mut);font-size:14px;margin-bottom:14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin:10px 0}
-.lec{cursor:pointer;display:flex;align-items:center;gap:10px;padding:11px 12px;border:1px solid var(--line);border-radius:12px;margin:6px 0;background:var(--card);cursor:pointer;user-select:none}
-.lec input{width:20px;height:20px;accent-color:var(--acc);flex:none}
-.lec .n{font-weight:600;min-width:26px;color:var(--acc)}
-.lec .t{flex:1;font-size:15px}
-.lec .c{font-size:12px;color:var(--mut);text-align:right;white-space:nowrap}
-.bar{height:4px;border-radius:2px;background:var(--line);margin-top:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ok)}
-button{font:inherit;cursor:pointer}
-.btn{display:block;width:100%;padding:14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:600;margin:8px 0;text-align:center}
-.btn.p{background:var(--acc);border-color:var(--acc);color:#fff}
+:root{color-scheme:light dark;--bg:light-dark(#f7f5f2,#141113);--card:light-dark(#ffffff,#1f1a1c);--ink:light-dark(#1c1719,#efe9ea);--mut:light-dark(#6f6467,#a99ea1);--line:light-dark(#e6e0de,#352d30);--brand:light-dark(#7a1f2e,#5c1622);--brand2:light-dark(#9b2c3d,#7a1f2e);--acc:light-dark(#7a1f2e,#ff8fa0);--accs:light-dark(#f6e6e8,#3a2026);--ok:light-dark(#1d7a48,#5fd394);--oks:light-dark(#e3f3ea,#17301f);--bad:light-dark(#c2372e,#ff7a6e);--bads:light-dark(#fbe6e4,#3b1a18);--mid:light-dark(#8a5a00,#ffcf6e);--mids:light-dark(#fff1d6,#3a2c0f);--r:16px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Hanken Grotesk",-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+button{font:inherit;cursor:pointer;color:inherit}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px calc(100px + env(safe-area-inset-bottom))}
+/* hlavička */
+.hero{background:var(--brand);color:#fff;margin:0 -16px 18px;padding:calc(26px + env(safe-area-inset-top)) 20px 22px;border-radius:0 0 28px 28px;position:relative;overflow:hidden}
+@media(min-width:792px){.hero{margin:0 0 18px;border-radius:0 0 28px 28px}}
+.hero::after{content:"§";position:absolute;right:-6px;top:-38px;font-size:210px;font-weight:800;line-height:1;color:#fff;opacity:.08;pointer-events:none}
+.hero .eb{font-size:14px;opacity:.8;font-weight:600}
+.hero h1{font-size:38px;line-height:1.05;margin:4px 0 12px;font-weight:800;letter-spacing:-.02em}
+.hero .stats{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;opacity:.92;margin-bottom:16px}
+.hero .stats b{display:block;font-size:24px;font-weight:800;line-height:1.1}
+.ov{height:8px;border-radius:4px;background:rgba(255,255,255,.2);overflow:hidden;margin-bottom:18px}.ov i{display:block;height:100%;background:#fff;border-radius:4px}
+.mix{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:16px 18px;border:0;border-radius:14px;background:#fff;color:var(--brand);font-weight:800;font-size:17px;text-align:left}
+.mix span{font-weight:500;font-size:13px;color:#6f6467;display:block}
+.mix .go{font-size:24px;line-height:1}
+h2{font-size:15px;font-weight:700;color:var(--mut);margin:22px 2px 10px}
+/* přednášky */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:10px}
+.lec{display:flex;align-items:center;gap:14px;padding:14px;border:1px solid var(--line);border-radius:var(--r);background:var(--card);cursor:pointer;text-align:left;width:100%;transition:transform .12s,border-color .12s}
+.lec:hover{border-color:var(--acc)}.lec:active{transform:scale(.98)}
+.lec .n{flex:none;width:44px;height:44px;border-radius:12px;background:var(--accs);color:var(--acc);font-weight:800;font-size:19px;display:flex;align-items:center;justify-content:center}
+.lec .t{flex:1;font-size:15px;font-weight:600;line-height:1.3}
+.lec .c{display:flex;align-items:center;gap:8px;margin-top:7px;font-size:12px;color:var(--mut);font-weight:500}
+.bar{flex:1;height:5px;border-radius:3px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--ok);border-radius:3px}
+.more{display:grid;gap:8px}
+.mrow2{display:flex;align-items:center;gap:12px;width:100%;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--card);font-weight:600;text-align:left}
+.mrow2 .ic{flex:none;width:34px;height:34px;border-radius:10px;background:var(--accs);color:var(--acc);display:flex;align-items:center;justify-content:center;font-weight:800}
+.mrow2 small{display:block;font-weight:500;color:var(--mut);font-size:13px}
+.mrow2:disabled{opacity:.45}
+.reset{background:none;border:0;color:var(--mut);font-size:13px;text-decoration:underline;padding:12px 2px}
+.small{font-size:13px;color:var(--mut)}
+/* tlačítka */
+.btn{display:block;width:100%;min-height:50px;padding:13px;border-radius:14px;border:1px solid var(--line);background:var(--card);font-weight:700;margin:8px 0;text-align:center}
+.btn.p{background:var(--brand2);border-color:var(--brand2);color:#fff}
 .btn.s{background:var(--accs);border-color:transparent;color:var(--acc)}
 .btn:disabled{opacity:.45}
+.btn:focus-visible,.opt:focus-visible,.lec:focus-visible,.mix:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .row{display:flex;gap:8px}.row>*{flex:1}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
-.chip{padding:7px 11px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-size:13px;cursor:pointer;user-select:none}
-.chip.on{background:var(--accs);border-color:var(--acc);color:var(--acc);font-weight:600}
-.top{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 8px;margin:-16px 0 6px}
-.prog{height:6px;border-radius:3px;background:var(--line);overflow:hidden}.prog i{display:block;height:100%;background:var(--acc);transition:width .2s}
-.meta{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mut);margin-bottom:6px;gap:8px}
-.x{border:0;background:none;color:var(--mut);font-size:14px;padding:4px 0}
-.tag{display:inline-block;font-size:12px;padding:3px 8px;border-radius:99px;background:var(--accs);color:var(--acc);margin-right:6px;font-weight:600}
-.tag.ex{background:#fff1d6;color:#8a5a00}@media (prefers-color-scheme:dark){.tag.ex{background:#3a2c0f;color:#ffcf6e}}
-.q{font-size:19px;font-weight:600;margin:10px 0 14px;line-height:1.35}
-.opt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;padding:13px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);margin:7px 0;font-size:16px}
-.opt .k{flex:none;width:22px;height:22px;border-radius:6px;border:1.5px solid var(--mut);margin-top:1px;display:flex;align-items:center;justify-content:center;font-size:14px}
+/* kvíz */
+.top{position:sticky;top:0;z-index:5;background:var(--bg);padding:calc(12px + env(safe-area-inset-top)) 0 10px;margin-bottom:8px}
+.meta{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--mut);margin-bottom:8px;gap:8px;font-weight:600}
+.meta .sc{color:var(--ink)}
+.x{border:0;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-size:13px;font-weight:600;color:var(--mut)}
+.prog{height:6px;border-radius:3px;background:var(--line);overflow:hidden}.prog i{display:block;height:100%;background:var(--acc);border-radius:3px;transition:width .25s}
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 16px 16px;margin-top:6px}
+.tag{display:inline-block;font-size:12px;padding:4px 9px;border-radius:99px;background:var(--accs);color:var(--acc);margin:0 5px 5px 0;font-weight:700}
+.tag.ex{background:var(--mids);color:var(--mid)}
+.q{font-size:21px;font-weight:700;margin:8px 0 4px;line-height:1.3;letter-spacing:-.01em}
+.hint{font-size:13px;color:var(--mut);margin:6px 0 10px}
+#body{margin-top:12px}
+.opt{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:13px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);margin:8px 0;font-size:16px;font-weight:500;transition:border-color .12s,background .12s}
+.opt:hover:not([disabled]){border-color:var(--acc)}
+.opt .k{flex:none;width:28px;height:28px;border-radius:8px;border:1.5px solid var(--line);background:var(--card);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:var(--mut)}
 .opt.radio .k{border-radius:50%}
 .opt.sel{border-color:var(--acc);background:var(--accs)}.opt.sel .k{background:var(--acc);border-color:var(--acc);color:#fff}
 .opt.ok{border-color:var(--ok);background:var(--oks)}.opt.ok .k{background:var(--ok);border-color:var(--ok);color:#fff}
 .opt.bad{border-color:var(--bad);background:var(--bads)}.opt.bad .k{background:var(--bad);border-color:var(--bad);color:#fff}
 .opt.miss{border-color:var(--ok);border-style:dashed}
 .opt[disabled]{cursor:default}
-input[type=text],textarea,select{width:100%;font:inherit;font-size:16px;padding:12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
-textarea{min-height:110px;resize:vertical}
-.fb{border-radius:12px;padding:12px 14px;margin:12px 0;font-size:15px}
-.fb.ok{background:var(--oks);color:var(--ok)}.fb.bad{background:var(--bads);color:var(--bad)}.fb.mid{background:#fff1d6;color:#8a5a00}
-@media (prefers-color-scheme:dark){.fb.mid{background:#3a2c0f;color:#ffcf6e}}
-.fb b{display:block;margin-bottom:2px}.fb .e{color:var(--ink);margin-top:6px}
-.mrow{margin:10px 0}.mrow .l{font-weight:600;margin-bottom:5px;font-size:15px}
-.mrow.ok select,.mrow.ok select:disabled{border-color:var(--ok);background:var(--oks)}.mrow.bad select{border-color:var(--bad);background:var(--bads)}
-.mrow .cor{font-size:13px;color:var(--ok);margin-top:4px}
-.seq{min-height:52px;border:1.5px dashed var(--line);border-radius:12px;padding:8px;margin:8px 0}
-.seq .it{display:flex;gap:8px;align-items:center;padding:8px 10px;border-radius:9px;background:var(--accs);margin:4px 0;font-size:15px}
+input[type=text],textarea,select{width:100%;font:inherit;font-size:16px;padding:13px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--acc)}
+textarea{min-height:120px;resize:vertical}
+.fb{border-radius:16px;padding:14px 16px;margin:14px 0;font-size:15px;border:1px solid transparent}
+.fb.ok{background:var(--oks);color:var(--ok)}.fb.bad{background:var(--bads);color:var(--bad)}.fb.mid{background:var(--mids);color:var(--mid)}
+.fb b{display:block;margin-bottom:2px;font-size:16px}.fb .e{color:var(--ink);margin-top:8px;line-height:1.5}
+.mrow{margin:12px 0}.mrow .l{font-weight:700;margin-bottom:6px;font-size:15px}
+.mrow.ok select{border-color:var(--ok);background:var(--oks)}.mrow.bad select{border-color:var(--bad);background:var(--bads)}
+.mrow .cor{font-size:13px;color:var(--ok);margin-top:4px;font-weight:600}
+.seq{min-height:56px;border:1.5px dashed var(--line);border-radius:14px;padding:8px;margin:8px 0}
+.seq .it{display:flex;gap:8px;align-items:center;padding:9px 11px;border-radius:10px;background:var(--accs);margin:4px 0;font-size:15px;font-weight:500}
 .seq .it b{color:var(--acc)}.seq .it.ok{background:var(--oks)}.seq .it.bad{background:var(--bads)}
-.pool .opt{padding:10px 12px}
-.chk{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:10px;border:1px solid var(--line);margin:6px 0;cursor:pointer;background:var(--card)}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:11px 12px;border-radius:12px;border:1px solid var(--line);margin:6px 0;cursor:pointer;background:var(--bg)}
 .chk input{width:20px;height:20px;flex:none;margin-top:1px;accent-color:var(--ok)}
-.yours{white-space:pre-wrap;font-size:14px;color:var(--mut);border-left:3px solid var(--line);padding:4px 10px;margin:8px 0}
-.foot{position:fixed;left:0;right:0;bottom:0;background:linear-gradient(transparent,var(--bg) 30%);padding:18px 14px calc(12px + env(safe-area-inset-bottom))}
-.foot .in{max-width:720px;margin:0 auto}
-.foot .btn{margin:0}
-.big{font-size:44px;font-weight:700;margin:4px 0}
-.small{font-size:13px;color:var(--mut)}
-.wl{font-size:14px;padding:9px 0;border-bottom:1px solid var(--line)}
-.hint{font-size:13px;color:var(--mut);margin:-6px 0 10px}
+.yours{white-space:pre-wrap;font-size:14px;color:var(--mut);border-left:3px solid var(--acc);padding:4px 10px;margin:8px 0}
+.foot{position:fixed;left:0;right:0;bottom:0;background:linear-gradient(transparent,var(--bg) 28%);padding:20px 16px calc(12px + env(safe-area-inset-bottom));z-index:6}
+.foot .in{max-width:760px;margin:0 auto}.foot .btn{margin:0}
+/* výsledky */
+.res{background:var(--brand);color:#fff;margin:0 -16px 16px;padding:calc(28px + env(safe-area-inset-top)) 20px 24px;border-radius:0 0 28px 28px;text-align:center}
+@media(min-width:792px){.res{margin:0 0 16px}}
+.res .nm{font-size:15px;opacity:.85;font-weight:600}.res .big{font-size:64px;font-weight:800;line-height:1;margin:10px 0 6px}
+.res .verdict{display:inline-block;padding:5px 12px;border-radius:99px;background:rgba(255,255,255,.18);font-size:14px;font-weight:700}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:6px 16px;margin:10px 0}
+.wl{font-size:14px;padding:11px 0;border-bottom:1px solid var(--line)}.wl:last-child{border-bottom:0}
+.lb{display:flex;align-items:center;gap:10px;font-size:14px;padding:10px 0;border-bottom:1px solid var(--line)}.lb:last-child{border-bottom:0}
+.lb .t{flex:1}.lb .bar{flex:0 0 90px}.lb b{width:42px;text-align:right}
 </style>
+
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -1090,7 +1118,10 @@ function syncLabel(){var e=document.getElementById('sync');if(e)e.textContent=SY
 
 
 // ---- util ----
-function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function rnd(n){try{var u=new Uint32Array(1);crypto.getRandomValues(u);return u[0]%n}catch(e){return Math.floor(Math.random()*n)}}
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=rnd(i+1);var t=a[i];a[i]=a[j];a[j]=t}return a}
+function qshuf(list){var a=shuf(list);var near=function(x,y){return x&&y&&x.L===y.L&&Math.abs(x.id-y.id)<=3&&!x.gen&&!y.gen};
+  for(var i=1;i<a.length;i++){if(near(a[i-1],a[i])){for(var j=i+1;j<a.length;j++){if(!near(a[i-1],a[j])&&!near(a[j],a[i+1])){var t=a[i];a[i]=a[j];a[j]=t;break}}}}return a}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function norm(s){return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/sb\.?/g,'').replace(/[§\s.,\-–]/g,'').replace(/kc$/,'')}
 var $=function(id){return document.getElementById(id)};
@@ -1101,25 +1132,27 @@ function foot(html){if(html){$('foot').style.display='block';$('footin').innerHT
 var S=null;
 function home(){
   S=null;foot('');
-  var cnt={},done={};ALL.forEach(function(q){cnt[q.L]=(cnt[q.L]||0)+1;var s=STAT[q.id];if(s&&s[1]>0)done[q.L]=(done[q.L]||0)+1});
-  var nm=Object.keys(MIST).length;
-  var h='<h1>PV119 – Základy práva</h1><div class="sub">Klikni na přednášku a jede kvíz. Data jen ze slajdů.</div>';
-  h+='<button class="btn p" onclick="startMix()">🎲 Náhodné otázky z celého předmětu</button>';
+  var cnt={},done={},tot=0,dn=0;ALL.forEach(function(q){cnt[q.L]=(cnt[q.L]||0)+1;tot++;var s=STAT[q.id];if(s&&s[1]>0){done[q.L]=(done[q.L]||0)+1;dn++}});
+  var nm=Object.keys(MIST).length,po=Math.round(100*dn/tot);
+  var h='<header class="hero"><div class="eb">PV119 · MUNI FI</div><h1>Základy práva</h1>';
+  h+='<div class="stats"><div><b>'+tot+'</b>otázek</div><div><b>12</b>přednášek</div><div><b>'+po+' %</b>zvládnuto</div><div><b>'+nm+'</b>k opakování</div></div>';
+  h+='<div class="ov"><i style="width:'+po+'%"></i></div>';
+  h+='<button class="mix" onclick="startMix()"><div>Náhodné otázky z celého předmětu<span>Mix ze všech 12 přednášek</span></div><span class="go">→</span></button></header>';
+  h+='<h2>Přednášky</h2><div class="grid">';
   for(var l=1;l<=12;l++){var p=Math.round(100*(done[l]||0)/cnt[l]);
-    h+='<div class="lec" onclick="startLec('+l+')"><span class="n">'+l+'.</span><span class="t">'+LECT[l]+'<div class="bar"><i style="width:'+p+'%"></i></div></span><span class="c">'+cnt[l]+' ot.<br>'+p+' %</span></div>'}
-  h+='<h2>Další</h2>';
-  h+='<button class="btn s" onclick="startPast()">⭐ Otázky z minulých zkoušek ('+ALL.filter(function(q){return q.ex}).length+')</button>';
-  h+='<button class="btn s" onclick="startExam()">📝 Zkouška nanečisto – 12 otevřených otázek</button>';
-  h+='<button class="btn s" '+(nm?'':'disabled')+' onclick="startMist()">🔁 Opakovat chyby ('+nm+')</button>';
-  h+='<button class="btn" onclick="if(confirmReset())home()">Vymazat statistiky</button>';
-  h+='<div class="small" id="sync" style="margin-top:10px;font-weight:600"></div>';
+    h+='<button class="lec" onclick="startLec('+l+')"><span class="n">'+l+'</span><span class="t">'+LECT[l]+'<span class="c"><span class="bar"><i style="width:'+p+'%"></i></span>'+p+' % · '+cnt[l]+' ot.</span></span></button>'}
+  h+='</div><h2>Další režimy</h2><div class="more">';
+  h+='<button class="mrow2" onclick="startPast()"><span class="ic">Z</span><span>Otázky z minulých zkoušek<small>'+ALL.filter(function(q){return q.ex}).length+' otázek z let 2022 a 2024</small></span></button>';
+  h+='<button class="mrow2" onclick="startExam()"><span class="ic">12</span><span>Zkouška nanečisto<small>12 otevřených otázek, hranice 60 %</small></span></button>';
+  h+='<button class="mrow2" '+(nm?'':'disabled')+' onclick="startMist()"><span class="ic">↻</span><span>Opakovat chyby<small>'+(nm?nm+' otázek, které ti nešly':'Zatím žádné chyby')+'</small></span></button>';
+  h+='</div><div class="small" id="sync" style="margin-top:14px;font-weight:600"></div><button class="reset" onclick="if(confirmReset())home()">Vymazat statistiky</button>';
   app.innerHTML=h;syncLabel();window.scrollTo(0,0);
 }
 function confirmReset(){var el=event.target;if(el.dataset.c){MIST={};STAT={};store.set('mist',MIST);store.set('stat',STAT);touch();return true}el.dataset.c=1;el.textContent='Klikni znovu pro potvrzení';return false}
-function startLec(l){begin(shuf(ALL.filter(function(q){return q.L===l})),l+'. '+LECT[l])}
-function startMix(){begin(shuf(ALL),'Náhodné otázky – celý předmět')}
-function startPast(){begin(shuf(ALL.filter(function(q){return q.ex})),'Minulé zkoušky')}
-function startMist(){begin(shuf(ALL.filter(function(q){return MIST[q.id]})),'Opakování chyb')}
+function startLec(l){begin(qshuf(ALL.filter(function(q){return q.L===l})),l+'. '+LECT[l])}
+function startMix(){begin(qshuf(ALL),'Náhodné otázky – celý předmět')}
+function startPast(){begin(qshuf(ALL.filter(function(q){return q.ex})),'Minulé zkoušky')}
+function startMist(){begin(qshuf(ALL.filter(function(q){return MIST[q.id]})),'Opakování chyb')}
 function startExam(){var op=shuf(ALL.filter(function(q){return q.t==='open'}));if(!op.length)op=shuf(ALL.filter(function(q){return q.t==='open'}));
   var used={},out=[];op.forEach(function(q){if(out.length<12&&!used[q.L]){used[q.L]=1;out.push(q)}});op.forEach(function(q){if(out.length<12&&out.indexOf(q)<0)out.push(q)});
   begin(out,'Zkouškový režim')}
@@ -1128,9 +1161,9 @@ function startExam(){var op=shuf(ALL.filter(function(q){return q.t==='open'}));i
 function begin(list,name){S={list:list,i:0,name:name,res:[]};show()}
 function show(){
   var q=S.list[S.i];S.cur={q:q,done:false};
-  var h='<div class="top"><div class="meta"><button class="x" onclick="finish()">✕ Ukončit</button><span>'+(S.i+1)+' / '+S.list.length+'</span><span>'+score()+'</span></div><div class="prog"><i style="width:'+(100*S.i/S.list.length)+'%"></i></div></div>';
-  h+='<div><span class="tag">'+q.L+'. přednáška</span><span class="tag">'+TYPEN[q.t]+'</span>'+(q.ex?'<span class="tag ex">zkouška '+q.ex+'</span>':'')+'</div>';
-  h+='<div class="q">'+esc(q.q)+'</div><div id="body"></div><div id="fb"></div>';
+  var h='<div class="top"><div class="meta"><button class="x" onclick="finish()">✕ Ukončit</button><span>'+(S.i+1)+' / '+S.list.length+'</span><span class="sc">'+(score()||'&nbsp;')+'</span></div><div class="prog"><i style="width:'+(100*S.i/S.list.length)+'%"></i></div></div>';
+  h+='<div class="qcard"><div><span class="tag">'+q.L+'. přednáška</span><span class="tag">'+TYPEN[q.t]+'</span>'+(q.ex?'<span class="tag ex">zkouška '+q.ex+'</span>':'')+'</div>';
+  h+='<div class="q">'+esc(q.q)+'</div><div id="body"></div><div id="fb"></div></div>';
   app.innerHTML=h;window.scrollTo(0,0);R[q.t](q);
 }
 function score(){if(!S.res.length)return '';var s=0;S.res.forEach(function(r){s+=r.f});return Math.round(100*s/S.res.length)+' %'}
@@ -1152,7 +1185,7 @@ function giveUpBtn(fn){return '<button class="btn" onclick="'+fn+'">Ukázat ře�
 function newCur(){S.cur.tries=0;S.cur.first=null;S.cur.gave=false}
 // výběr jedné
 R.mc=function(q){newCur();var w=q.w.length>3?shuf(q.w).slice(0,3):q.w;var opts=shuf([q.c].concat(w));S.cur.opts=opts;
-  $('body').innerHTML=opts.map(function(o,i){return '<button class="opt radio" id="o'+i+'" onclick="mcPick('+i+')"><span class="k"></span><span>'+esc(o)+'</span></button>'}).join('');foot('');}
+  $('body').innerHTML=opts.map(function(o,i){return '<button class="opt radio" id="o'+i+'" onclick="mcPick('+i+')"><span class="k">'+'ABCD'[i]+'</span><span>'+esc(o)+'</span></button>'}).join('');foot('');}
 function mcPick(i){if(S.cur.done)return;var q=S.cur.q,o=S.cur.opts,b=$('o'+i);
   if(o[i]===q.c){b.classList.add('ok');b.querySelector('.k').textContent='✓';document.querySelectorAll('.opt').forEach(function(x){x.disabled=true});solved(1)}
   else{b.classList.add('bad');b.disabled=true;b.querySelector('.k').textContent='✕';S.cur.lastF=0;retry(hintFor(o[i]));foot(giveUpBtn('mcGive()'))}}
@@ -1207,10 +1240,10 @@ function opEval(){var cs=document.querySelectorAll('.oc'),n=0;cs.forEach(functio
 function finish(){if(!S)return home();var r=S.res;foot('<button class="btn p" onclick="home()">Zpět na výběr</button>');
   if(!r.length)return home();
   var s=0,by={};r.forEach(function(x){s+=x.f;var b=by[x.q.L]=by[x.q.L]||[0,0];b[0]++;b[1]+=x.f});var pct=Math.round(100*s/r.length);
-  var h='<h1>'+esc(S.name)+'</h1><div class="card" style="text-align:center"><div class="big" style="color:'+(pct>=60?'var(--ok)':'var(--bad)')+'">'+pct+' %</div><div class="small">'+r.length+' otázek · hranice zkoušky 60 %</div></div>';
-  h+='<h2>Podle přednášek</h2><div class="card">';Object.keys(by).sort(function(a,b){return a-b}).forEach(function(l){var p=Math.round(100*by[l][1]/by[l][0]);h+='<div class="wl"><b>'+l+'.</b> '+esc(LECT[l])+' — <b>'+p+' %</b> ('+by[l][0]+')</div>'});h+='</div>';
+  var h='<div class="res"><div class="nm">'+esc(S.name)+'</div><div class="big">'+pct+' %</div><span class="verdict">'+(pct>=60?'Nad hranicí zkoušky (60 %)':'Pod hranicí zkoušky (60 %)')+' · '+r.length+' otázek</span></div>';
+  h+='<h2>Podle přednášek</h2><div class="card">';Object.keys(by).sort(function(a,b){return a-b}).forEach(function(l){var p=Math.round(100*by[l][1]/by[l][0]);h+='<div class="lb"><span class="t"><b style="width:auto;color:var(--acc)">'+l+'.</b> '+esc(LECT[l])+'</span><span class="bar"><i style="width:'+p+'%;background:'+(p>=60?'var(--ok)':'var(--bad)')+'"></i></span><b>'+p+' %</b></div>'});h+='</div>';
   var bad=r.filter(function(x){return x.f<0.999});
-  if(bad.length){h+='<button class="btn s" onclick="begin(shuf(S.res.filter(function(x){return x.f<0.999}).map(function(x){return x.q})),\'Opakování chyb z kola\')">🔁 Zopakovat chybné z tohoto kola ('+bad.length+')</button>';
+  if(bad.length){h+='<button class="btn s" onclick="begin(qshuf(S.res.filter(function(x){return x.f<0.999}).map(function(x){return x.q})),\'Opakování chyb z kola\')">Zopakovat chybné z tohoto kola ('+bad.length+')</button>';
     h+='<h2>Chybné / neúplné</h2><div class="card">'+bad.map(function(x){return '<div class="wl"><span class="tag">'+x.q.L+'.</span>'+esc(x.q.q)+'<div class="small">'+esc(ans(x.q))+'</div></div>'}).join('')+'</div>'}
   app.innerHTML=h;window.scrollTo(0,0);S=null}
 function ans(q){if(q.t==='mc')return q.c;if(q.t==='multi')return q.c.join(' · ');if(q.t==='tf')return q.a?'Pravda':'Nepravda';if(q.t==='fill')return q.a[0];if(q.t==='open')return q.a.join(' · ');if(q.t==='match')return q.p.map(function(p){return p[0]+' → '+p[1]}).join(' · ');if(q.t==='order')return q.a.join(' → ');return ''}
