@@ -1,30 +1,35 @@
 <!DOCTYPE html>
-<html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="cs"><head><script>try{if(localStorage.getItem("pv119_mode")==="\"dark\"")document.documentElement.classList.add("dk");if(localStorage.getItem("pv119_hdr")==="0")document.documentElement.classList.add("nohdr")}catch(e){}</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Strom práva PV119</title>
 <meta name="claude:search" content="Interaktivní myšlenková mapa celého předmětu Základy práva (PV119) ve tvaru stromu: uzly spojené čarami, které se rozbalují kliknutím, s posouváním a zoomem. Členění podle skutečné struktury práva, listy jsou fakta na zkoušku, otázky ze starých zkoušek jsou zvýrazněné hvězdičkou. Pojmová mapa, mind map.">
-<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700&family=Red+Hat+Text:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f4f6fb,#070f26);--panel:light-dark(#fff,#0e1a3a);--ink:light-dark(#10183a,#e7ecf8);--mute:light-dark(#5b6585,#9aa6c6);--line:light-dark(#c9d0e2,#2a3966);--hot:#e0115f}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:#fffaf6;--panel:#ffffff;--ink:#2e1d16;--mute:#7c6a62;--line:#f1d3c3;--hot:#e0a21b;--hd:#ffe0cf;--hink:#5a2410;--btn:#ff8a5c;--bink:#3b1608;--bs:#d9653a;--b2:#ffffff}
+html.dk{color-scheme:dark;--bg:#141518;--panel:#1d1f23;--ink:#f3f3f5;--mute:#a7a9b0;--line:#30333a;--hot:#ffc94d;--hd:#1d1f23;--hink:#ffb38f;--btn:#ff9a70;--bink:#3b1608;--bs:#c96a44;--b2:#25272c}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Red Hat Text",system-ui,sans-serif;overflow:hidden;display:flex;flex-direction:column}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Hanken Grotesk",system-ui,sans-serif;overflow:hidden;display:flex;flex-direction:column}
 button,input{font:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <style>
-header{background:#0b1f4b;color:#fff;padding:12px 14px 10px;flex:none}
-header h1{font:700 26px/1.05 "Red Hat Display",system-ui,sans-serif;margin:0}
-header p{margin:4px 0 0;font-size:14px;color:#c9d3ee}
+header{background:var(--hd);color:var(--hink);padding:12px 14px 12px;flex:none;border-bottom:1px solid var(--line);position:relative}
+header h1{font:800 26px/1.05 "Hanken Grotesk",system-ui,sans-serif;margin:0;letter-spacing:-.01em}
+header p{margin:4px 0 0;font-size:14px;color:var(--hink);opacity:.8}
 .bar{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.bar input{flex:1 1 150px;height:44px;padding:0 12px;border:0;border-radius:8px;font-size:16px;background:#fff;color:#10183a}
-.bar button{height:44px;padding:0 12px;border:1px solid #2c4382;border-radius:8px;background:#13306e;color:#fff;cursor:pointer}
-.bar button[aria-pressed=true]{background:var(--hot);border-color:var(--hot)}
-button:focus-visible,input:focus-visible{outline:2px solid #ff5c98;outline-offset:2px}
+.bar input{flex:1 1 150px;height:44px;padding:0 12px;border:1.5px solid var(--line);border-radius:12px;font-size:16px;background:var(--b2);color:var(--ink)}
+.bar button,.hb{height:44px;padding:0 12px;border:0;border-radius:12px;background:var(--b2);color:var(--ink);cursor:pointer;font-weight:700;box-shadow:0 3px 0 var(--line)}
+.bar button:active,.hb:active{transform:translateY(3px);box-shadow:none}
+.bar button[aria-pressed=true]{background:var(--btn);color:var(--bink);box-shadow:0 3px 0 var(--bs)}
+.top-r{float:right;display:flex;gap:6px}
+.hb{height:38px;padding:0 12px;font-size:14px;text-decoration:none;display:inline-flex;align-items:center}
+#showhdr{display:none;position:fixed;top:calc(10px + env(safe-area-inset-top));right:12px;z-index:5;height:42px;padding:0 14px;border:0;border-radius:21px;background:var(--btn);color:var(--bink);font-weight:800;box-shadow:0 3px 0 var(--bs);cursor:pointer}
+html.nohdr header{display:none}html.nohdr #showhdr{display:block}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--btn);outline-offset:2px}
 </style>
 <header>
-<h1>Strom práva<a href="./" style="float:right;font:600 14px sans-serif;color:#fff;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);border-radius:8px;padding:8px 12px;text-decoration:none">← Kvíz</a></h1>
-<p>Klikni na uzel = rozbalí se další větev. Táhni a zoomuj (dva prsty / kolečko). <span style="color:#ff7aa8">★</span> = bylo na staré zkoušce, P5 = přednáška.</p>
+<h1>Strom práva<span class="top-r"><button class="hb" id="mode" aria-label="Přepnout režim">☾</button><button class="hb" id="hidehdr" aria-label="Skrýt menu">▲ Skrýt</button><a class="hb" href="./">← Kvíz</a></span></h1>
+<p>Klikni na uzel = rozbalí se další větev. Táhni a zoomuj (dva prsty / kolečko). <span style="color:var(--hot)">★</span> = bylo na staré zkoušce, P5 = přednáška.</p>
 <div class="bar">
 <input type="search" id="q" placeholder="Hledat pojem…" aria-label="Hledat v mapě">
 <button id="only" aria-pressed="false">★ jen zkouškové</button>
@@ -37,18 +42,19 @@ button:focus-visible,input:focus-visible{outline:2px solid #ff5c98;outline-offse
 .lk{fill:none;stroke-width:1.6;opacity:.55}
 .nd{cursor:pointer}
 .nd rect{stroke-width:1.2}
-.nd text{font:500 14px "Red Hat Text",system-ui,sans-serif;fill:var(--ink)}
-.nd.lvl0 text,.nd.lvl1 text{font:700 16px "Red Hat Display",system-ui,sans-serif}
+.nd text{font:500 14px "Hanken Grotesk",system-ui,sans-serif;fill:var(--ink)}
+.nd.lvl0 text,.nd.lvl1 text{font:700 16px "Hanken Grotesk",system-ui,sans-serif}
 .nd.leaf text{font-weight:400}
 .nd .tg{font-size:11px;fill:var(--mute);font-weight:500}
 .nd .st{fill:var(--hot)}
 .nd.ex rect{stroke:var(--hot)!important;stroke-width:2.2}
-.nd.hit rect{fill:#ffe066!important}
-.nd.hit text{fill:#10183a}
-.bd{font:700 12px "Red Hat Text",sans-serif;fill:#fff}
+.nd.hit rect{fill:#fff1a8!important}
+.nd.hit text{fill:#2e1d16}
+.bd{font:700 12px "Hanken Grotesk",sans-serif;fill:#fff}
 .new{animation:fi .35s ease-out}
 @keyframes fi{from{opacity:0}to{opacity:1}}
 </style>
+<button id="showhdr" aria-label="Zobrazit menu">▼ Menu</button>
 <svg id="map" role="img" aria-label="Myšlenková mapa práva"><g id="vp"><g id="links"></g><g id="nodes"></g></g></svg>
 <script type="text/plain" id="src">
 Co je právo #P1
@@ -285,7 +291,13 @@ Jak se právo vymáhá: soudnictví #P12
 <script src="https://cdn.jsdelivr.net/npm/d3-flextree@2.1.2/build/d3-flextree.min.js"></script>
 <script>
 {
-const COL=['#4f5bd5','#8e44ad','#00897b','#1e78d2','#e0601a','#8d6e63'];
+const H=document.documentElement,mb=document.getElementById('mode');const setM=()=>{mb.textContent=H.classList.contains('dk')?'☀':'☾'};setM();
+mb.onclick=()=>{const d=!H.classList.contains('dk');H.classList.toggle('dk',d);try{localStorage.setItem('pv119_mode',JSON.stringify(d?'dark':'light'))}catch(e){}setM()};
+const hh=v=>{H.classList.toggle('nohdr',!v);try{localStorage.setItem('pv119_hdr',v?'1':'0')}catch(e){}window.dispatchEvent(new Event('resize'))};
+document.getElementById('hidehdr').onclick=()=>hh(false);document.getElementById('showhdr').onclick=()=>hh(true);
+}
+{
+const COL=['#ff8a5c','#e0a21b','#2a9d8f','#5b8def','#c2410c','#9b6bd6'];
 const lines=document.getElementById('src').textContent.split('\n').filter(l=>l.trim());
 let uid=0;
 const root={t:'Právo',kids:[],lv:0,id:uid++,open:true,ex:false,tags:[]};
@@ -306,7 +318,7 @@ const hasEx=n=>n.ex||n.inEx||n.kids.some(hasEx);
 walk(root,n=>n.hx=hasEx(n));
 
 const cv=document.createElement('canvas').getContext('2d');
-const FT='"Red Hat Text",system-ui,sans-serif',FD='"Red Hat Display",system-ui,sans-serif';
+const FT='"Hanken Grotesk",system-ui,sans-serif',FD='"Hanken Grotesk",system-ui,sans-serif';
 function fontFor(n){return n.lv<=1?'700 16px '+FD:(n.kids.length?'500 14px '+FT:'400 14px '+FT)}
 function measure(n){
   cv.font=fontFor(n);
@@ -346,7 +358,7 @@ function render(anchor){
   document.getElementById('links').innerHTML=lk;
   let nd='';
   for(const d of nodes){
-    const n=d.data,x=d.y,y=d.x-n.h/2,c=n.lv===0?'#0b1f4b':n.col;
+    const n=d.data,x=d.y,y=d.x-n.h/2,c=n.lv===0?'#ff8a5c':n.col;
     const isLeaf=!n.kids.length,hit=q&&n.t.toLowerCase().includes(q);
     const cls=`nd lvl${Math.min(n.lv,2)}${isLeaf?' leaf':''}${n.ex?' ex':''}${hit?' hit':''}${seen.has(n.id)?'':' new'}`;
     let tx='';n.L.forEach((s,i)=>{
@@ -357,8 +369,8 @@ function render(anchor){
     if(n.kids.length){const k=onlyEx?n.kids.filter(z=>z.hx).length:n.kids.length;
       bd=n.open?`<circle cx="${n.w-10}" cy="${n.h/2}" r="8" fill="${c}"/><text class="bd" x="${n.w-10}" y="${n.h/2+4}" text-anchor="middle">−</text>`
       :`<circle cx="${n.w-10}" cy="${n.h/2}" r="9" fill="${c}"/><text class="bd" x="${n.w-10}" y="${n.h/2+4}" text-anchor="middle">${k}</text>`}
-    const f=n.lv===0?'#0b1f4b':n.lv===1?fill(c):isLeaf?'var(--panel)':fill(c);
-    nd+=`<g class="${cls}" data-id="${n.id}" transform="translate(${x},${y})"><rect width="${n.w}" height="${n.h}" rx="${isLeaf?6:10}" fill="${f}" stroke="${c}"/>${n.lv===0?tx.replace(/<text /g,'<text style="fill:#fff" '):tx}${bd}</g>`;
+    const f=n.lv===0?'#ff8a5c':n.lv===1?fill(c):isLeaf?'var(--panel)':fill(c);
+    nd+=`<g class="${cls}" data-id="${n.id}" transform="translate(${x},${y})"><rect width="${n.w}" height="${n.h}" rx="${isLeaf?6:10}" fill="${f}" stroke="${c}"/>${n.lv===0?tx.replace(/<text /g,'<text style="fill:#3b1608" '):tx}${bd}</g>`;
     seen.add(n.id);
   }
   document.getElementById('nodes').innerHTML=nd;
@@ -398,7 +410,7 @@ document.getElementById('q').addEventListener('input',e=>{clearTimeout(qt);qt=se
   walk(root,n=>n.open=false);root.open=true;
   if(q.length>=2)walk(root,n=>{if(n.t.toLowerCase().includes(q)){let p=n.par;while(p){p.open=true;p=p.par}}});
   render();fit();},250)});
-(document.fonts?document.fonts.ready:Promise.resolve()).then(startView);
+(document.fonts?Promise.all(['700 16px "Hanken Grotesk"','500 14px "Hanken Grotesk"','400 14px "Hanken Grotesk"'].map(f=>document.fonts.load(f).catch(()=>{}))).then(()=>document.fonts.ready):Promise.resolve()).then(startView);
 addEventListener('resize',()=>{});
 }
 </script>
