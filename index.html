@@ -32,7 +32,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 h2{font-size:15px;font-weight:700;color:var(--mut);margin:22px 2px 10px}
 /* přednášky */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:10px}
-.lec{display:flex;align-items:center;gap:14px;padding:14px;border:1px solid var(--line);border-radius:var(--r);background:var(--card);cursor:pointer;text-align:left;width:100%;transition:transform .12s,border-color .12s}
+.lec{-webkit-tap-highlight-color:transparent;display:flex;align-items:center;gap:14px;padding:14px;border:1px solid var(--line);border-radius:var(--r);background:var(--card);cursor:pointer;text-align:left;width:100%;transition:transform .12s,border-color .12s}
 .lec:hover{border-color:var(--acc)}.lec:active{transform:scale(.98)}
 .lec .n{flex:none;width:44px;height:44px;border-radius:12px;background:var(--brand);color:var(--hink);font-weight:800;font-size:19px;display:flex;align-items:center;justify-content:center}
 .lec .t{flex:1;font-size:15px;font-weight:600;line-height:1.3}
@@ -64,7 +64,7 @@ h2{font-size:15px;font-weight:700;color:var(--mut);margin:22px 2px 10px}
 .q{font-size:21px;font-weight:700;margin:8px 0 4px;line-height:1.3;letter-spacing:-.01em}
 .hint{font-size:13px;color:var(--mut);margin:6px 0 10px}
 #body{margin-top:12px}
-.opt{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:13px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);margin:8px 0;font-size:16px;font-weight:500;transition:border-color .12s,background .12s}
+.opt{-webkit-tap-highlight-color:transparent;touch-action:manipulation;display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:13px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);margin:8px 0;font-size:16px;font-weight:500;transition:border-color .12s,background .12s}
 .opt:hover:not([disabled]){border-color:var(--acc)}
 .opt .k{flex:none;width:28px;height:28px;border-radius:8px;border:1.5px solid var(--line);background:var(--card);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:var(--mut)}
 .opt.radio .k{border-radius:50%}
@@ -1150,6 +1150,7 @@ function home(){
   h+='<div class="stats"><div><b>'+tot+'</b>otázek</div><div><b>12</b>přednášek</div><div><b>'+po+' %</b>zvládnuto</div><div><b>'+nm+'</b>k opakování</div></div>';
   h+='<div class="ov"><i style="width:'+po+'%"></i></div>';
   h+='<button class="mix" onclick="startMix()"><div>Náhodné otázky z celého předmětu<span>Mix ze všech 12 přednášek</span></div><span class="go">→</span></button></header>';
+  var run=store.get('run',null);if(run&&run.i<run.ids.length)h+='<button class="mrow2" style="margin-bottom:4px;border-color:var(--brand2)" onclick="resume()"><span class="ic">▶</span><span>Pokračovat: '+esc(run.name)+'<small>Otázka '+(run.i+1)+' z '+run.ids.length+'</small></span></button>';
   h+='<h2>Přednášky</h2><div class="grid">';
   for(var l=1;l<=12;l++){var p=Math.round(100*(done[l]||0)/cnt[l]);
     h+='<button class="lec" onclick="startLec('+l+')"><span class="n">'+l+'</span><span class="t">'+LECT[l]+'<span class="c"><span class="bar"><i style="width:'+p+'%"></i></span>'+p+' % · '+cnt[l]+' ot.</span></span></button>'}
@@ -1170,10 +1171,15 @@ function startExam(){var op=shuf(ALL.filter(function(q){return q.t==='open'}));i
   begin(out,'Zkouškový režim')}
 
 // ---- běh ----
-function begin(list,name){S={list:list,i:0,name:name,res:[]};show()}
+function begin(list,name){S={list:list,i:0,name:name,res:[]};saveRun();show()}
+function saveRun(){if(!S){store.set('run',null);return}store.set('run',{ids:S.list.map(function(q){return q.id}),i:S.i,name:S.name,res:S.res.map(function(r){return [r.q.id,r.f]})})}
+function resume(){var r=store.get('run',null);if(!r)return;S={list:r.ids.map(function(i){return ALL[i]}).filter(Boolean),i:r.i,name:r.name,res:r.res.filter(function(x){return ALL[x[0]]}).map(function(x){return {q:ALL[x[0]],f:x[1]}})};if(S.i>=S.list.length){finish();return}show()}
+function skip(){if(!S||S.cur.done)return;var q=S.list.splice(S.i,1)[0];S.list.push(q);saveRun();show()}
+function buzz(){try{if(navigator.vibrate)navigator.vibrate(35)}catch(e){}}
+function toFb(){setTimeout(function(){var e=$('fb');if(e&&e.firstChild)e.scrollIntoView({block:'nearest',behavior:'smooth'})},30)}
 function show(){
   var q=S.list[S.i];S.cur={q:q,done:false};
-  var h='<div class="top"><div class="meta"><button class="x" onclick="finish()">✕ Ukončit</button><span>'+(S.i+1)+' / '+S.list.length+(score()?' · <span class="sc">'+score()+'</span>':'')+'</span><button class="x md" onclick="toggleMode()" aria-label="Přepnout režim">'+(isDk()?'☀':'☾')+'</button></div><div class="prog"><i style="width:'+(100*S.i/S.list.length)+'%"></i></div></div>';
+  var h='<div class="top"><div class="meta"><button class="x" onclick="finish()">✕ Ukončit</button><span>'+(S.i+1)+' / '+S.list.length+(score()?' · <span class="sc">'+score()+'</span>':'')+'</span><span style="display:flex;gap:6px">'+(S.i+1<S.list.length?'<button class="x" id="skp" onclick="skip()" aria-label="Přeskočit otázku">Přeskočit</button>':'')+'<button class="x md" onclick="toggleMode()" aria-label="Přepnout režim">'+(isDk()?'☀':'☾')+'</button></span></div><div class="prog"><i style="width:'+(100*S.i/S.list.length)+'%"></i></div></div>';
   h+='<div class="qcard"><div><span class="tag">'+q.L+'. přednáška</span><span class="tag">'+TYPEN[q.t]+'</span>'+(q.ex?'<span class="tag ex">zkouška '+q.ex+'</span>':'')+'</div>';
   h+='<div class="q">'+esc(q.q)+'</div><div id="body"></div><div id="fb"></div></div>';
   app.innerHTML=h;window.scrollTo(0,0);R[q.t](q);
@@ -1182,14 +1188,15 @@ function score(){if(!S.res.length)return '';var s=0;S.res.forEach(function(r){s+
 function record(f){var q=S.cur.q;S.cur.done=true;S.res.push({q:q,f:f});
   var st=STAT[q.id]||[0,0];st[0]++;if(f>=0.999)st[1]++;STAT[q.id]=st;store.set('stat',STAT);
   if(f>=0.999)delete MIST[q.id];else MIST[q.id]=1;store.set('mist',MIST);touch();
-  foot('<button class="btn p" onclick="next()">'+(S.i+1<S.list.length?'Další →':'Výsledky')+'</button>');}
-function next(){S.i++;if(S.i>=S.list.length)finish();else show()}
+  saveRun();var sk=$('skp');if(sk)sk.style.visibility='hidden';
+  foot('<button class="btn p" id="nx" onclick="next()">'+(S.i+1<S.list.length?'Další otázka →':'Zobrazit výsledky')+'</button>');toFb()}
+function next(){S.i++;saveRun();if(S.i>=S.list.length)finish();else show()}
 function fbk(f,msg,e){var c=f>=0.999?'ok':f>0?'mid':'bad';var t=f>=0.999?'Správně!':f>0?'Částečně ('+Math.round(f*100)+' %)':'Špatně';
   $('fb').innerHTML='<div class="fb '+c+'"><b>'+t+'</b>'+(msg||'')+(e?'<div class="e">'+esc(e)+'</div>':'')+'</div>';}
 
 var R={};
 function hintFor(txt){var h=WHERE[txt];if(!h)return '';var cq=S.cur.q;var o=h.filter(function(x){var z=ALL[x];return x!==cq.id&&!(z.t==='multi'&&cq.t==='mc'&&z.c.indexOf(cq.c)>=0)})[0];if(o===undefined)return '';return '<div class="e">„'+esc(txt)+'“ patří jinam – je to odpověď na: <i>'+esc(ALL[o].q)+'</i></div>'}
-function retry(msg){S.cur.tries++;if(S.cur.first===null)S.cur.first=S.cur.lastF||0;$('fb').innerHTML='<div class="fb bad"><b>Ještě ne – zkus to znovu.</b>'+(msg||'')+'</div>'}
+function retry(msg){buzz();toFb();S.cur.tries++;if(S.cur.first===null)S.cur.first=S.cur.lastF||0;$('fb').innerHTML='<div class="fb bad"><b>Ještě ne – zkus to znovu.</b>'+(msg||'')+'</div>'}
 function solved(f,msg){var q=S.cur.q;var ff=S.cur.first===null?f:S.cur.first;S.cur.done=true;
   var c=ff>=0.999?'ok':ff>0?'mid':'bad';var t=S.cur.gave?'Řešení':ff>=0.999?'Správně!':S.cur.first!==null?'Správně (napodruhé – počítá se jako chyba)':'Částečně ('+Math.round(ff*100)+' %)';
   $('fb').innerHTML='<div class="fb '+c+'"><b>'+t+'</b>'+(msg||'')+(q.x?'<div class="e"><b style="display:inline">Vysvětlení: </b>'+esc(q.x)+'</div>':'')+'</div>';record(ff)}
@@ -1207,7 +1214,7 @@ R.multi=function(q){newCur();var opts=shuf(q.c.concat(q.w));S.cur.opts=opts;S.cu
   $('body').innerHTML='<div class="hint">Označ všechny správné ('+q.c.length+').</div>'+opts.map(function(o,i){return '<button class="opt" id="o'+i+'" onclick="mlTog('+i+')"><span class="k"></span><span>'+esc(o)+'</span></button>'}).join('');
   foot('<button class="btn p" onclick="mlCheck()">Zkontrolovat</button>');}
 function mlTog(i){if(S.cur.done)return;var b=$('o'+i);S.cur.sel[i]=!S.cur.sel[i];b.className='opt'+(S.cur.sel[i]?' sel':'');b.querySelector('.k').textContent=S.cur.sel[i]?'✓':''}
-function mlCheck(){var q=S.cur.q,o=S.cur.opts,hit=0,fp=0;o.forEach(function(x,j){var g=q.c.indexOf(x)>=0;if(S.cur.sel[j]){if(g)hit++;else fp++}});
+function mlCheck(){var q=S.cur.q,o=S.cur.opts,hit=0,fp=0;if(!Object.keys(S.cur.sel).some(function(k){return S.cur.sel[k]})){$('fb').innerHTML='<div class="fb mid"><b>Nejdřív něco označ.</b></div>';toFb();return}o.forEach(function(x,j){var g=q.c.indexOf(x)>=0;if(S.cur.sel[j]){if(g)hit++;else fp++}});
   if(hit===q.c.length&&fp===0){mlReveal();solved(1)}
   else{S.cur.lastF=Math.min(.99,Math.max(0,(hit-fp)/q.c.length));retry('<div class="e">Správně označených: '+hit+' z '+q.c.length+(fp?' · špatně označených: '+fp:'')+'. Uprav výběr a zkontroluj znovu.</div>');
     foot('<div class="row">'+giveUpBtn('mlGive()')+'<button class="btn p" onclick="mlCheck()">Zkontrolovat</button></div>')}}
@@ -1234,7 +1241,7 @@ function maGive(){var q=S.cur.q;S.cur.gave=true;q.p.forEach(function(p,i){var s=
 // seřaď
 R.order=function(q){newCur();var id=q.a.map(function(a,i){return i});S.cur.pool=shuf(id);if(S.cur.pool.join()===id.join()&&id.length>1)S.cur.pool.reverse();S.cur.seq=[];orDraw();orFoot()}
 function orFoot(){foot('<div class="row">'+(S.cur.tries?giveUpBtn('orGive()'):'')+'<button class="btn" onclick="S.cur.seq=[];orDraw()">Znovu</button><button class="btn p" onclick="orCheck()">Zkontrolovat</button></div>')}
-function orDraw(mark){var q=S.cur.q;var h='<div class="hint">Klikej v pořadí od prvního.</div><div class="seq">'+(S.cur.seq.length?S.cur.seq.map(function(i,k){return '<div class="it'+(mark?(i===k?' ok':' bad'):'')+'"><b>'+(k+1)+'.</b>'+esc(q.a[i])+'</div>'}).join(''):'<span class="small">…</span>')+'</div><div class="pool">';
+function orDraw(mark){var q=S.cur.q;var h='<div class="hint">Klikej v pořadí od prvního. Klepnutím na zařazenou položku ji vrátíš.</div><div class="seq">'+(S.cur.seq.length?S.cur.seq.map(function(i,k){return '<div class="it'+(mark?(i===k?' ok':' bad'):'')+'"'+(mark||S.cur.done?'':' onclick="S.cur.seq.splice('+k+',1);orDraw()" style="cursor:pointer"')+'><b>'+(k+1)+'.</b><span style="flex:1">'+esc(q.a[i])+'</span>'+(mark||S.cur.done?'':'<span style="color:var(--mut);font-size:13px">✕</span>')+'</div>'}).join(''):'<span class="small">…</span>')+'</div><div class="pool">';
   S.cur.pool.forEach(function(i){if(S.cur.seq.indexOf(i)<0)h+='<button class="opt" onclick="S.cur.seq.push('+i+');orDraw()"><span>'+esc(q.a[i])+'</span></button>'});$('body').innerHTML=h+'</div>'}
 function orCheck(){if(S.cur.done)return;var q=S.cur.q;if(S.cur.seq.length<q.a.length)return;var ok=0;S.cur.seq.forEach(function(i,k){if(i===k)ok++});
   if(ok===q.a.length){orDraw(true);solved(1)}else{S.cur.lastF=Math.min(.99,ok/q.a.length);orDraw(true);retry('<div class="e">Na správném místě: '+ok+' z '+q.a.length+'. Dej „Znovu“ a seřaď jinak.</div>');orFoot()}}
@@ -1243,13 +1250,19 @@ function orGive(){var q=S.cur.q;S.cur.gave=true;S.cur.seq=q.a.map(function(a,i){
 R.open=function(q){newCur();$('body').innerHTML='<div class="hint">Napiš (nebo si řekni) odpověď jako na zkoušce, pak si ji porovnej.</div><textarea id="ot" placeholder="Tvoje odpověď (nepovinné)…"></textarea>';foot('<button class="btn p" onclick="opShow()">Ukázat vzorovou odpověď</button>')}
 function opShow(){var q=S.cur.q,y=$('ot').value.trim();
   $('body').innerHTML=(y?'<div class="yours">'+esc(y)+'</div>':'')+'<div class="hint">Zaškrtni body, které jsi věděl:</div>'+q.a.map(function(a){return '<label class="chk"><input type="checkbox" class="oc"><span>'+esc(a)+'</span></label>'}).join('');
-  foot('<div class="row"><button class="btn" onclick="opAll()">Věděl jsem vše</button><button class="btn p" onclick="opEval()">Vyhodnotit</button></div>')}
+  foot('<div class="row"><button class="btn" onclick="opAll()">Věděl jsem vše</button><button class="btn p" onclick="opEval()">Vyhodnotit</button></div>');toFb()}
 function opAll(){document.querySelectorAll('.oc').forEach(function(c){c.checked=true});opEval()}
 function opEval(){var cs=document.querySelectorAll('.oc'),n=0;cs.forEach(function(c){if(c.checked)n++;c.disabled=true});var f=cs.length?n/cs.length:0;S.cur.done=true;
   var c=f>=0.999?'ok':f>0?'mid':'bad';$('fb').innerHTML='<div class="fb '+c+'"><b>Věděl jsi '+n+' z '+cs.length+' bodů.</b></div>';record(f)}
 
+document.addEventListener('keydown',function(ev){if(!S||!S.cur||ev.ctrlKey||ev.metaKey||ev.altKey)return;var t=ev.target.tagName,typing=t==='TEXTAREA'||t==='INPUT'||t==='SELECT',q=S.cur.q,k=ev.key;
+  if(k==='Enter'&&!ev.shiftKey){if(S.cur.done){if(t==='TEXTAREA')return;ev.preventDefault();next();return}if(typing)return;var p=document.querySelector('.foot .btn.p');if(p){ev.preventDefault();p.click()}return}
+  if(typing||S.cur.done)return;var idx='1234567890'.indexOf(k);if(idx<0&&/^[a-d]$/i.test(k)&&q.t==='mc')idx='abcd'.indexOf(k.toLowerCase());if(idx<0)return;
+  if(q.t==='mc'&&S.cur.opts[idx]!==undefined){var b=$('o'+idx);if(b&&!b.disabled)mcPick(idx)}
+  else if(q.t==='multi'&&S.cur.opts[idx]!==undefined)mlTog(idx);
+  else if(q.t==='tf'&&idx<2){var b2=$(idx===0?'tT':'tF');if(b2&&!b2.disabled)tfPick(idx===0)}});
 // ---- výsledky ----
-function finish(){if(!S)return home();var r=S.res;foot('<button class="btn p" onclick="home()">Zpět na výběr</button>');
+function finish(){if(!S)return home();var r=S.res;store.set('run',null);foot('<button class="btn p" onclick="home()">Zpět na výběr</button>');
   if(!r.length)return home();
   var s=0,by={};r.forEach(function(x){s+=x.f;var b=by[x.q.L]=by[x.q.L]||[0,0];b[0]++;b[1]+=x.f});var pct=Math.round(100*s/r.length);
   var h='<div class="res"><div class="nm">'+esc(S.name)+'</div><div class="big">'+pct+' %</div><span class="verdict">'+(pct>=60?'Nad hranicí zkoušky (60 %)':'Pod hranicí zkoušky (60 %)')+' · '+r.length+' otázek</span></div>';
