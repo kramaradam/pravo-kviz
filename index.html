@@ -150,6 +150,10 @@ html.dk .foot.ok .btn.p{color:#0f2a1c;box-shadow:0 4px 0 #3d9a68}html.dk .foot.b
 .tile small{display:block;font-size:12px;font-weight:800;color:var(--mut);margin-bottom:4px}.tile b{font-size:24px;font-weight:800}
 #cf{position:fixed;inset:0;pointer-events:none;z-index:20}
 .sound{font-size:13px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--accs);padding:5px;border-radius:16px;margin:18px 0 0}
+.seg button{border:0;background:transparent;border-radius:12px;padding:10px 8px;font-weight:800;font-size:15px;color:var(--mut)}
+.seg button small{display:block;font-weight:600;font-size:12px;margin-top:2px}
+.seg button.on{background:var(--card);color:var(--ink);box-shadow:0 2px 0 var(--line)}
 </style>
 
 <script>try{if(localStorage.getItem("pv119_mode")==="\"dark\"")document.documentElement.classList.add("dk")}catch(e){}</script>
@@ -1134,6 +1138,8 @@ Object.keys(TC_GROUPS).forEach(function(g){TC_GROUPS[g].forEach(function(tc){
 var SK=['přestupky – trest','přestupky – ochranné opatření','TČ – trest','TČ – ochranné opatření'];
 SANKCE.forEach(function(s){ALL.push({L:s[1].indexOf('přestupky')===0?9:7,t:'mc',gen:1,q:'„'+s[0]+'“ je:',c:s[1],w:SK.filter(function(x){return x!==s[1]})});});
 ALL.forEach(function(q,i){q.id=i});
+var CORE=[0, 2, 3, 4, 9, 15, 16, 17, 22, 24, 25, 28, 29, 34, 41, 44, 45, 46, 47, 53, 58, 59, 66, 70, 76, 77, 78, 91, 94, 98, 99, 100, 101, 102, 103, 108, 112, 115, 120, 121, 127, 132, 139, 140, 141, 146, 150, 151, 152, 153, 155, 156, 158, 164, 166, 174, 181, 182, 187, 188, 191, 192, 193, 194, 195, 196, 200, 202, 207, 210, 220, 224, 229, 230, 231, 232, 237, 238, 241, 246, 253, 254, 257, 258, 262, 271, 272, 275, 276, 277, 281, 283, 284, 289, 290, 291, 292, 293, 294, 295, 297, 302, 303, 316, 318, 319, 320, 324, 328, 329, 330, 331, 333, 339, 342, 343, 347, 348, 355, 360, 366, 370, 374, 376, 379, 381, 382, 383, 384, 385, 386, 387, 390, 392, 393, 395, 401, 402, 409, 410, 411, 415, 416, 418, 419, 420, 421, 422, 430, 431, 433, 435, 436, 437, 438, 439, 440, 441, 442, 443, 446, 447, 449, 454, 459, 461, 467, 468, 469, 476, 482, 484, 485, 486, 491, 492, 493, 495, 497, 501, 505, 506];CORE.forEach(function(i){if(ALL[i])ALL[i].core=1});
+function BANK(){return G.full?ALL:ALL.filter(function(q){return q.core})}
 var EX={};[E1,E2].forEach(function(m){for(var k in m)EX[k]=m[k]});var EK=Object.keys(EX).sort(function(a,b){return b.length-a.length});
 ALL.forEach(function(q){if(q.t==='open')return;var k=null;for(var i=0;i<EK.length;i++){if(q.q.indexOf(EK[i])===0){k=EK[i];break}}
   var x=k?EX[k]:'';if(q.e)x=q.e+(x&&x!==q.e?' '+x:'');
@@ -1205,13 +1211,14 @@ function ring(p,sz){sz=sz||38;var r=sz/2-4,o=sz/2,c=2*Math.PI*r;return '<svg cla
 function confetti(){var cv=document.createElement('canvas');cv.id='cf';document.body.appendChild(cv);var W=cv.width=innerWidth,H=cv.height=innerHeight,x=cv.getContext('2d');
   var cols=['#ff8a5c','#ffd27a','#6fd59c','#7ab8ff','#ff8a7e','#c9a0ff'],P=[];for(var i=0;i<140;i++)P.push({x:W/2+(Math.random()-.5)*W*.4,y:H*.35,vx:(Math.random()-.5)*14,vy:-Math.random()*14-4,r:Math.random()*6+4,c:cols[i%6],a:Math.random()*6,s:(Math.random()-.5)*.3});
   var t=0;(function f(){x.clearRect(0,0,W,H);P.forEach(function(p){p.vy+=.35;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.a+=p.s;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r/2,-p.r/3,p.r,p.r*.66);x.restore()});if(++t<150)requestAnimationFrame(f);else cv.remove()})()}
-function mastery(l){var n=0,d=0;ALL.forEach(function(q){if(q.L!==l)return;n++;var s=STAT[q.id];if(s&&s[1]>0)d++});return n?d/n:0}
+function setFull(v){G.full=v;store.set('g',G);touch();home()}
+function mastery(l){var n=0,d=0;BANK().forEach(function(q){if(q.L!==l)return;n++;var s=STAT[q.id];if(s&&s[1]>0)d++});return n?d/n:0}
 function starsFor(m){var k=m>=.9?3:m>=.6?2:m>=.25?1:0;var h='<span class="stars">';for(var i=0;i<3;i++)h+=IC.star(i<k);return h+'</span>'}
 // ---- domov ----
 var S=null;
 function home(){
   S=null;foot('');
-  var cnt={},done={},tot=0,dn=0;ALL.forEach(function(q){cnt[q.L]=(cnt[q.L]||0)+1;tot++;var s=STAT[q.id];if(s&&s[1]>0){done[q.L]=(done[q.L]||0)+1;dn++}});
+  var B=BANK();var cnt={},done={},tot=0,dn=0;B.forEach(function(q){cnt[q.L]=(cnt[q.L]||0)+1;tot++;var s=STAT[q.id];if(s&&s[1]>0){done[q.L]=(done[q.L]||0)+1;dn++}});
   var nm=Object.keys(MIST).length,po=Math.round(100*dn/tot);
   var h='<header class="hero"><button class="mode" onclick="toggleMode()" aria-label="'+(isDk()?'Přepnout na světlý režim':'Přepnout na tmavý režim')+'">'+(isDk()?'☀':'☾')+'</button><div class="eb">PV119 · MUNI FI</div><h1>Základy práva</h1>';
   var tx=G.days[today()]||0,sk=streak();
@@ -1220,6 +1227,7 @@ function home(){
   h+='<div class="ov"><i style="width:'+po+'%"></i></div>';
   h+='<button class="mix" onclick="startMix()"><div>Náhodné otázky z celého předmětu<span>Mix ze všech 12 přednášek</span></div><span class="go">→</span></button></header>';
   var run=store.get('run',null);if(run&&run.i<run.ids.length)h+='<button class="mrow2" style="margin-bottom:4px;border-color:var(--brand2)" onclick="resume()"><span class="ic">▶</span><span>Pokračovat: '+esc(run.name)+'<small>Otázka '+(run.i+1)+' z '+run.ids.length+'</small></span></button>';
+  h+='<div class="seg"><button class="'+(G.full?'':'on')+'" onclick="setFull(0)">Základy<small>'+ALL.filter(function(q){return q.core}).length+' klíčových otázek</small></button><button class="'+(G.full?'on':'')+'" onclick="setFull(1)">Vše<small>'+ALL.length+' otázek, i detaily</small></button></div>';
   h+='<h2>Přednášky</h2><div class="grid">';
   for(var l=1;l<=12;l++){var p=Math.round(100*(done[l]||0)/cnt[l]);
     h+='<button class="lec" onclick="startLec('+l+')"><span class="n">'+l+'</span><span class="t">'+LECT[l]+'<span class="c"><span class="bar"><i style="width:'+p+'%"></i></span>'+p+' % · '+cnt[l]+' ot.'+starsFor(mastery(l))+'</span></span></button>'}
@@ -1231,11 +1239,11 @@ function home(){
   app.innerHTML=h;syncLabel();window.scrollTo(0,0);
 }
 function confirmReset(){var el=event.target;if(el.dataset.c){MIST={};STAT={};store.set('mist',MIST);store.set('stat',STAT);touch();return true}el.dataset.c=1;el.textContent='Klikni znovu pro potvrzení';return false}
-function startLec(l){begin(qshuf(ALL.filter(function(q){return q.L===l})),l+'. '+LECT[l])}
-function startMix(){begin(qshuf(ALL),'Náhodné otázky – celý předmět')}
+function startLec(l){begin(qshuf(BANK().filter(function(q){return q.L===l})),l+'. '+LECT[l])}
+function startMix(){begin(qshuf(BANK()),'Náhodné otázky – celý předmět')}
 function startPast(){begin(qshuf(ALL.filter(function(q){return q.ex})),'Minulé zkoušky')}
 function startMist(){begin(qshuf(ALL.filter(function(q){return MIST[q.id]})),'Opakování chyb')}
-function startExam(){var op=shuf(ALL.filter(function(q){return q.t==='open'}));if(!op.length)op=shuf(ALL.filter(function(q){return q.t==='open'}));
+function startExam(){var op=shuf(BANK().filter(function(q){return q.t==='open'}));if(!op.length)op=shuf(ALL.filter(function(q){return q.t==='open'}));
   var used={},out=[];op.forEach(function(q){if(out.length<12&&!used[q.L]){used[q.L]=1;out.push(q)}});op.forEach(function(q){if(out.length<12&&out.indexOf(q)<0)out.push(q)});
   begin(out,'Zkouškový režim')}
 
