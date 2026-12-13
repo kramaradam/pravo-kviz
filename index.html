@@ -1232,6 +1232,7 @@ function home(){
   for(var l=1;l<=12;l++){var p=Math.round(100*(done[l]||0)/cnt[l]);
     h+='<button class="lec" onclick="startLec('+l+')"><span class="n">'+l+'</span><span class="t">'+LECT[l]+'<span class="c"><span class="bar"><i style="width:'+p+'%"></i></span>'+p+' % · '+cnt[l]+' ot.'+starsFor(mastery(l))+'</span></span></button>'}
   h+='</div><h2>Další režimy</h2><div class="more">';
+  h+='<a class="mrow2" href="strom.html" style="text-decoration:none;color:inherit"><span class="ic">⋔</span><span>Strom práva – pojmová mapa<small>celý předmět jako jeden strom, rozbaluj větve</small></span></a>';
   h+='<button class="mrow2" onclick="startPast()"><span class="ic">Z</span><span>Otázky z minulých zkoušek<small>'+ALL.filter(function(q){return q.ex}).length+' otázek z let 2022 a 2024</small></span></button>';
   h+='<button class="mrow2" onclick="startExam()"><span class="ic">12</span><span>Zkouška nanečisto<small>12 otevřených otázek, hranice 60 %</small></span></button>';
   h+='<button class="mrow2" '+(nm?'':'disabled')+' onclick="startMist()"><span class="ic">↻</span><span>Opakovat chyby<small>'+(nm?nm+' otázek, které ti nešly':'Zatím žádné chyby')+'</small></span></button>';

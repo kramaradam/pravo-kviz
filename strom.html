@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Strom práva PV119</title>
+<meta name="claude:search" content="Interaktivní myšlenková mapa celého předmětu Základy práva (PV119) ve tvaru stromu: uzly spojené čarami, které se rozbalují kliknutím, s posouváním a zoomem. Členění podle skutečné struktury práva, listy jsou fakta na zkoušku, otázky ze starých zkoušek jsou zvýrazněné hvězdičkou. Pojmová mapa, mind map.">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700&family=Red+Hat+Text:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f6fb,#070f26);--panel:light-dark(#fff,#0e1a3a);--ink:light-dark(#10183a,#e7ecf8);--mute:light-dark(#5b6585,#9aa6c6);--line:light-dark(#c9d0e2,#2a3966);--hot:#e0115f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Red Hat Text",system-ui,sans-serif;overflow:hidden;display:flex;flex-direction:column}
+button,input{font:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:#0b1f4b;color:#fff;padding:12px 14px 10px;flex:none}
+header h1{font:700 26px/1.05 "Red Hat Display",system-ui,sans-serif;margin:0}
+header p{margin:4px 0 0;font-size:14px;color:#c9d3ee}
+.bar{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.bar input{flex:1 1 150px;height:44px;padding:0 12px;border:0;border-radius:8px;font-size:16px;background:#fff;color:#10183a}
+.bar button{height:44px;padding:0 12px;border:1px solid #2c4382;border-radius:8px;background:#13306e;color:#fff;cursor:pointer}
+.bar button[aria-pressed=true]{background:var(--hot);border-color:var(--hot)}
+button:focus-visible,input:focus-visible{outline:2px solid #ff5c98;outline-offset:2px}
+</style>
+<header>
+<h1>Strom práva<a href="./" style="float:right;font:600 14px sans-serif;color:#fff;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);border-radius:8px;padding:8px 12px;text-decoration:none">← Kvíz</a></h1>
+<p>Klikni na uzel = rozbalí se další větev. Táhni a zoomuj (dva prsty / kolečko). <span style="color:#ff7aa8">★</span> = bylo na staré zkoušce, P5 = přednáška.</p>
+<div class="bar">
+<input type="search" id="q" placeholder="Hledat pojem…" aria-label="Hledat v mapě">
+<button id="only" aria-pressed="false">★ jen zkouškové</button>
+<button id="all">Rozbalit vše</button>
+<button id="reset">Začít znovu</button>
+</div>
+</header>
+<style>
+#map{flex:1;width:100%;display:block;touch-action:none;cursor:grab}
+.lk{fill:none;stroke-width:1.6;opacity:.55}
+.nd{cursor:pointer}
+.nd rect{stroke-width:1.2}
+.nd text{font:500 14px "Red Hat Text",system-ui,sans-serif;fill:var(--ink)}
+.nd.lvl0 text,.nd.lvl1 text{font:700 16px "Red Hat Display",system-ui,sans-serif}
+.nd.leaf text{font-weight:400}
+.nd .tg{font-size:11px;fill:var(--mute);font-weight:500}
+.nd .st{fill:var(--hot)}
+.nd.ex rect{stroke:var(--hot)!important;stroke-width:2.2}
+.nd.hit rect{fill:#ffe066!important}
+.nd.hit text{fill:#10183a}
+.bd{font:700 12px "Red Hat Text",sans-serif;fill:#fff}
+.new{animation:fi .35s ease-out}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+</style>
+<svg id="map" role="img" aria-label="Myšlenková mapa práva"><g id="vp"><g id="links"></g><g id="nodes"></g></g></svg>
+<script type="text/plain" id="src">
+Co je právo #P1
+  Definice: soubor pravidel chování, která jsou
+    obecně závazná
+    státem garantovaná a vynutitelná
+    ve formě právních norem
+    odlišná od jiných systémů regulace (morálka, zvyk)
+  Právní norma
+    pravidlo chování: dostatečně určité, závazné, v předepsané formě, státem vynutitelné
+    struktura: hypotéza – dispozice – sankce
+  Dvojice, jak se právo dělí
+    ★Přirozené × pozitivní
+      přirozené: nepsané, principy spravedlnosti a morálky, nezjistitelné zdroje, obecná platnost, nevynutitelné, základ pozitivního
+      pozitivní: psané, vzniklé legislativním procesem, přesně daná platnost a účinnost, vynutitelné státem
+    Objektivní × subjektivní
+      objektivní: soubor pravidel pro určité území a čas (právní řád)
+      subjektivní: oprávnění a povinnosti konkrétní osoby (konkretizace objektivního)
+    Absolutní × relativní
+      absolutní: působí vůči všem (neurčitému počtu subjektů), např. vlastnictví
+      relativní: vůči konkrétnímu subjektu, např. smlouva
+    ★Soukromé × veřejné
+      soukromé = subjekty v rovném postavení: občanské, obchodní, rodinné, mezinárodní právo soukromé (pracovní na pomezí)
+      veřejné = jedna strana (stát) nadřazená: ústavní, trestní, správní, finanční, mezinárodní právo veřejné
+Odkud se právo bere #P1
+  Prameny práva (kde jsou normy)
+    psané × nepsané; materiální × formální
+    kontinentální systém (psané zákony) × angloamerický (precedenty)
+    formy: zákony (i ústavní a mezinárodní smlouvy), podzákonné předpisy, individuální právní akty, soudní rozhodování, právní obyčej
+  Hierarchie v ČR (pyramida, vyšší má přednost)
+    1. Ústava a ústavní zákony
+    2. běžné zákony a zákonná opatření (Senátu)
+    3. podzákonné předpisy: nařízení vlády, vyhlášky ministerstev, vyhlášky územních samosprávných celků
+  Legislativní proces (jak vzniká zákon)
+    zachovává dělbu moci; zákonodárné orgány jsou vždy volené; prováděcí předpisy dělá exekutiva; pro změnu Ústavy zvláštní pravidla
+    předkladatel → předseda PS → vláda (stanovisko) → Poslanecká sněmovna (3 čtení) → Senát → prezident → vyhlášení ve Sbírce zákonů
+Stát a jeho moc: ústavní právo #P2
+  Ústava ČR (č. 1/1993 Sb.)
+    základní norma státu, nižší předpisy s ní nesmí být v rozporu
+    zásady: svrchovaný, jednotný, demokratický právní stát; respekt k lidským právům
+    každý smí činit, co zákon nezakazuje; stát smí jen to, co mu zákon dovoluje
+    zdrojem moci je lid (vykonává ji nepřímo), trojí dělení moci, část pravomocí lze předat mezinárodním institucím
+  Tři moci
+    ★Zákonodárná: Parlament ČR (dvoukomorový), částečně i územní samospráva
+      Poslanecká sněmovna: 200 poslanců, 4 roky, poměrný systém
+      Senát: 81 senátorů, 6 let, většinový systém, volí se vždy třetina
+      celkem 281 zákonodárců
+    Výkonná
+      prezident: 5 let, přímá volba; reprezentace, vztah k parlamentu a soudům
+      vláda: vrcholný orgán výkonné moci, odpovědná PS (vyslovení důvěry), ministerstva jen zákonem, vydává prováděcí předpisy
+    Soudní (nezávislá)
+      Ústavní soud: mimo soustavu soudů, 15 soudců, posuzuje ústavnost předpisů
+      Nejvyšší soud a Nejvyšší správní soud = vrcholy soustavy
+      obecné soudy
+  Další v Ústavě: NKÚ, Česká národní banka, územní samospráva (obce, kraje)
+  Listina základních práv a svobod (č. 2/1993 Sb.)
+    rovnost, zákaz diskriminace, omezit práva jde jen zákonem
+    základní práva: život, nedotknutelnost osoby a soukromí, zákaz mučení, osobní svoboda, zákaz nucených prací, čest a jméno, vlastnit majetek, nedotknutelnost obydlí a listovního tajemství, pohyb a pobyt, svoboda myšlení a vyznání
+    politická: projev a informace, petiční, shromažďovací, sdružovací, volební, právo na odpor
+    menšiny: zákaz diskriminace, užívání jazyka
+    hospodářská, sociální, kulturní: práce a podnikání, odbory a stávka, odměna, ochrana zdraví, rodiny, vzdělání, životní prostředí
+    soudní ochrana: přístup k soudu, náhrada škody od státu, odepření výpovědi, zákonný soudce, presumpce neviny
+  Další ústavní zákony: o krajích (VÚSC), o bezpečnosti ČR, o přistoupení k EU, o státních hranicích, o zániku ČSFR
+Soukromé právo: vztahy rovných
+  Občanské právo – základy #P3
+    občanský zákoník č. 89/2012 Sb. (účinný od 1. 1. 2014); navazuje 90/2012 o obchodních korporacích a 91/2012 o mezinárodním právu soukromém
+    Kdo jedná: subjekty
+      fyzická osoba (člověk): právní osobnost, svéprávnost; nezvěstnost, prohlášení za mrtvého, opatrovnictví
+      právnická osoba: účelové sdružení osob nebo majetku; korporace, fundace, ústav; spolek
+    O čem: věci (objekt, ne subjekt)
+      movité × nemovité; hmotné × nehmotné; zuživatelné × nezuživatelné; určené individuálně × druhově; zvláštní postavení zvířat
+    ★Právní jednání: náležitosti
+      subjekt (způsobilost jednat)
+      vůle (skutečná, svobodná, vážná, bez omylu)
+      projev vůle (určitý, srozumitelný)
+      shoda vůle a projevu
+      předmět (možný a dovolený)
+      druhy: jednostranné × vícestranné, formální × neformální, výslovné × konkludentní, mezi živými × pro případ smrti, pojmenované × inominátní
+    Věcná práva
+      vlastnictví: držet, disponovat, zničit + vlastnictví zavazuje (sousedská práva); nabytí originární × derivativní; spoluvlastnictví
+      k cizí věci: právo stavby, věcná břemena (služebnosti, reálná břemena), zástavní právo, zadržovací právo
+    Dědění
+      univerzální sukcese: dědic přebírá všechna práva i dluhy (může žádat soupis)
+      ★Dědické tituly
+        závěť (jednostranná; holografní, alografní, veřejná listina)
+        dědická smlouva (dvoustranná, jen veřejná listina, max. 3/4 pozůstalosti)
+        zákonná posloupnost
+      třídy: 1. manžel + děti; 2. manžel, rodiče, spolužijící; 3. sourozenci, spolužijící; 4. prarodiče; 5. prarodiče rodičů; 6. děti prarodičů, prasynovci a praneteře
+      nikdo nedědí → odúmrť (stát); dědická nezpůsobilost × vydědění
+  Závazky a smlouvy #P4
+    závazek = vztah věřitele a dlužníka k plnění
+    ★Vznik závazku: z právního jednání (smlouva), z protiprávního jednání (škoda), z jiných právních skutečností (bezdůvodné obohacení)
+    Smlouva: smluvní volnost; nabídka + přijetí (i konkludentně, ne mlčky); forma ústní, písemná, notářský zápis; smlouva o smlouvě budoucí
+    Spotřebitel: informační povinnost, zakázaná ujednání, odstoupení
+    Zajištění: jistota, ručení, zajišťovací převod práva, smluvní pokuta, uznání dluhu
+    ★Změny závazků
+      v subjektu: postoupení pohledávky, převzetí dluhu, postoupení smlouvy
+      v obsahu: narovnání, splátkový kalendář
+    Zánik: splněním; započtením, odstoupením, výpovědí, nemožností plnění, prominutím dluhu
+    Typy smluv
+      převod vlastnictví: darování, koupě, směna
+      užívání cizí věci: výprosa, výpůjčka, nájem, pacht, licence, zápůjčka a úvěr
+      služby: úschova, příkaz, zprostředkování, zájezd, zasílatelství, smlouva o dílo
+    Mimo smlouvu: náhrada škody (příčinná souvislost, uvedením v předešlý stav nebo penězi), bezdůvodné obohacení
+  Obchodní právo #P5
+    dřív obchodní zákoník 513/1991, od 2014 NOZ + zákon o obchodních korporacích 90/2012
+    Podnikání: soustavná samostatná činnost vlastním jménem, na vlastní odpovědnost, za účelem zisku; FO i PO; potřeba oprávnění, zápis v rejstříku, obchodní firma, sídlo
+    ★Živnosti (zákon 455/1991)
+      ohlašovací: řemeslné, vázané, volné
+      koncesované (povolení, vyšší riziko)
+      podmínky: svéprávnost, bezúhonnost; odpovědný zástupce; živností nejsou např. lékař, advokát, notář, autor, banka
+    Obchodní korporace
+      ★osobní společnosti: veřejná obchodní společnost (všichni ručí neomezeně), komanditní společnost (komplementáři neomezeně, komanditisté do vkladu)
+      kapitálové: s.r.o. (kapitál min. 1 Kč, ručí do nesplaceného vkladu, jednatel, valná hromada), a.s. (min. 2 mil. Kč, akcie; dualistický systém = představenstvo + dozorčí rada, monistický = správní rada + statutární ředitel)
+      družstvo: min. 3 členové, každý stejný hlas
+    Hospodářská soutěž: dohody omezující soutěž jsou zakázány
+    Nekalá soutěž (v OZ): klamavá reklama, klamavé označení, nebezpečí záměny, parazitování na pověsti, podplácení, zlehčování, porušení obchodního tajemství, dotěrné obtěžování, ohrožení zdraví a ŽP; bránit se lze svépomocí nebo u soudu
+  Rodinné právo #P6
+    dnes v OZ (dřív zákon o rodině 94/1963)
+    Manželství
+      ★Podmínky uzavření: věk (výjimka se souhlasem soudu), svéprávnost, nejsou příbuzní, nejsou v jiném manželství nebo partnerství
+      vzniká občansky nebo církevně; stejnopohlavní pár = partnerství
+      majetek: společné jmění manželů; zákonný, smluvený nebo soudem určený režim; vzájemná vyživovací povinnost
+      zánik: smrt nebo prohlášení za mrtvého; rozvod (hluboký, trvalý a nenapravitelný rozvrat; i nesporný rozvod)
+    Rodiče a děti
+      matka = ta, která porodila
+      otcovství: domněnka manžela (do 300. dne po rozvodu), souhlas s umělým oplodněním, souhlasné prohlášení, určení soudem; popření do 6 měsíců, max. do 6 let dítěte
+      rodičovská odpovědnost; osvojení, poručenství, pěstounství
+      po rozvodu: péče výlučná, střídavá, společná; výživné podle potřeb dítěte a možností rodiče
+  Pracovní právo (na pomezí soukromého a veřejného) #P6
+    zákoník práce 262/2006; zaměstnanec × zaměstnavatel; rovné zacházení; odbory a kolektivní smlouva
+    Pracovní poměr
+      pracovní smlouva, písemně, na dobu určitou nebo neurčitou
+      ★3 náležitosti: druh práce, místo výkonu práce, den nástupu
+      mzda dohodou, mzdovým výměrem nebo vnitřním předpisem; zkušební doba
+      skončení: dohoda, výpověď (zaměstnanec bez důvodu, zaměstnavatel jen z důvodů), okamžité zrušení, uplynutí doby
+    Dohody mimo pracovní poměr: DPP max. 300 h ročně; DPČ max. polovina pracovní doby; výpověď 15 dní
+    BOZP: Inspektorát práce, odpovědnost za úrazy a nemoci z povolání; zaměstnanec hradí škodu jen omezeně
+  Duševní vlastnictví (na pomezí) #P11
+    Autorské právo (zákon 121/2000)
+      dílo = výsledek tvůrčí činnosti v objektivně vnímatelné podobě; bez registrace; nechráněno: úřední dílo, lidová tvorba
+      autor jen fyzická osoba; spoluautorství, souborné dílo, anonym a pseudonym
+      osobnostní práva: zveřejnění, uvedení autorství, nedotknutelnost díla, autorský dohled
+      majetková práva: užití díla, odměny; trvají 70 let po smrti autora; dají se licencovat
+      ★Užití díla: rozmnožování, rozšiřování, pronájem, půjčování, vystavování, sdělování veřejnosti
+      ★Volná užití a zákonné licence: pro vlastní potřebu bez zisku, citace, propagace výstavy nebo prodeje, dílo na veřejném prostranství, úřední a zpravodajská licence, školní a náboženské akce, knihovny, zdravotně postižení
+      licenční smlouva: výhradní × nevýhradní, odměna, podlicence
+      zvláštní díla: zaměstnanecké (práva vykonává zaměstnavatel), školní, na objednávku, kolektivní; kolektivní správci OSA, DILIA
+      ochrana: určení autorství, zdržení se zásahu, odstranění následků, přiměřené zadostiučinění
+    Průmyslové vlastnictví (registrace, časově omezené, Úřad průmyslového vlastnictví)
+      vynálezy, užitné vzory, průmyslové vzory, ochranné známky (10 let, lze prodloužit), označení původu, topografie polovodičů
+    Osobní údaje (GDPR + zákon 110/2019)
+      osobní údaj = identifikuje člověka; zpracování se souhlasem nebo ze zákona
+      souhlas obsahuje: správce, údaje, účel, dobu, jak souhlas odvolat
+Veřejné právo: stát nad tebou
+  Trestní právo #P7 #P8
+    trestní zákoník 40/2009; chrání tzv. chráněné zájmy; stát × pachatel
+    Zásady: zákaz retroaktivity (výjimka, když je to pro pachatele lepší), teritoriality, registrace, personality, ochrany a univerzality; subsidiarita trestní represe
+    Trestný čin
+      ★Definice: protiprávní čin, který zákon označuje za trestný a který vykazuje znaky uvedené v zákoně (bez výslovného jiného ustanovení musí být úmyslný)
+      přečin = nedbalostní + úmyslné do 5 let; zločin = ostatní; zvlášť závažný zločin = horní hranice min. 10 let
+      skutková podstata: objekt (chráněný zájem), objektivní stránka (jednání, následek, příčinná souvislost), subjekt (pachatel), subjektivní stránka (zavinění)
+      ★Zavinění
+        úmysl přímý (chtěl) × nepřímý (byl srozuměn)
+        nedbalost vědomá (spoléhal bez důvodu) × nevědomá (nevěděl, ale měl a mohl vědět)
+      stadia: příprava (jen u zvlášť závažných zločinů) → pokus (vždy trestný) → dokonání
+    Co vylučuje trestní odpovědnost
+      věk (15 let), nepříčetnost
+      krajní nouze, nutná obrana, svolení poškozeného, přípustné riziko, oprávněné použití zbraně
+      účinná lítost, promlčení (některé činy jsou nepromlčitelné)
+    Sankce
+      ukládá se jen podle zákona, přiměřeně; polehčující a přitěžující okolnosti
+      tresty: odnětí svobody (i podmíněné), domácí vězení, obecně prospěšné práce, propadnutí majetku, peněžitý trest, propadnutí věci, zákaz činnosti, zákaz pobytu, zákaz vstupu na akce, vyhoštění, ztráta titulů a hodnosti
+      ochranná opatření: ochranné léčení, zabezpečovací detence, zabrání věci, ochranná výchova
+    Zvláštní část: hlavy podle chráněného zájmu
+      proti životu a zdraví: vražda, zabití, usmrcení z nedbalosti, (těžké) ublížení na zdraví, neposkytnutí pomoci, rvačka
+      proti svobodě a soukromí: obchodování s lidmi, loupež, vydírání, porušování domovní svobody, pomluva
+      proti lidské důstojnosti v sexuální oblasti, proti rodině a dětem (zanedbání výživy, týrání svěřené osoby)
+      proti majetku: krádež, zpronevěra, podvod, lichva, poškození cizí věci
+      ★hospodářské: padělání peněz, zkrácení daně, neodvedení daně, neoprávněné podnikání, poškozování spotřebitele, zneužití informace v obchodním styku, pletichy u veřejné zakázky, porušení autorského práva, porušení práv k ochranné známce
+      obecně nebezpečné (obecné ohrožení, drogy), proti životnímu prostředí, proti ČR (vlastizrada, terorismus, sabotáž), proti pořádku ve věcech veřejných (úplatek, zneužití pravomoci, nebezpečné vyhrožování a pronásledování, výtržnictví), proti lidskosti a válečné
+      ★IT trestné činy: neoprávněný přístup k počítačovému systému a nosiči informací, opatření a přechovávání přístupového zařízení a hesla, porušení autorského práva a práv k databázi, neoprávněné nakládání s osobními údaji, porušení tajemství dopravovaných zpráv, (počítačový) podvod
+  Správní právo #P9
+    vztahy občan × veřejná správa; veřejná správa = státní správa + samospráva (samostatná a přenesená působnost)
+    hlavní zákony: o obcích a krajích, správní řád 500/2004, o veřejném ochránci práv, o svobodném přístupu k informacím 106/1999, o přestupcích 250/2016 a 251/2016
+    organizační principy: územní/věcný/funkční, centralizace × decentralizace, koncentrace × dekoncentrace, monokratický × kolegiální, volební × jmenovací
+    principy dobré správy: zákonnost, nestrannost, včasnost, předvídatelnost, přesvědčivost, přiměřenost, efektivnost, odpovědnost, otevřenost, vstřícnost
+    kontrola správy: uvnitř správy, parlamentem, soudy, NKÚ, ombudsman, občany (106/1999)
+    Správní řízení
+      zásady: zákonnost, dobrá víra, materiální pravda, služba veřejnosti, rychlost a hospodárnost, rovnost a nestrannost, spolupráce, písemnost
+      průběh: zahájení na žádost nebo z moci úřední → podklady a důkazy → (ústní jednání) → seznámení s podklady → rozhodnutí s odůvodněním → odvolání nebo rozklad; ochrana proti nečinnosti
+    Přestupky
+      přestupek = společensky škodlivý protiprávní čin se znaky v zákoně, není-li trestným činem
+      zavinění, okolnosti vylučující odpovědnost jako u TČ; promlčení 1 rok nebo 3 roky
+      ★Tresty: napomenutí, pokuta, zákaz činnosti, propadnutí věci nebo náhradní hodnoty, zveřejnění rozhodnutí o přestupku
+      ochranná opatření: omezující opatření, zabrání věci
+      ★Příklady přestupků: proti veřejnému pořádku, proti občanskému soužití, proti majetku, na úseku podnikání, křivé vysvětlení, na úseku zdravotnictví
+  Finanční právo #P10
+    Peníze
+      3 funkce: prostředek směny, účetní jednotka (míra cen), uchovatel hodnoty
+      motivy poptávky: transakční, spekulační, opatrnostní
+      vývoj: zbožové → drahé kovy → bankovky → peníze na rozkaz → bezhotovostní
+      inflace (problém nad 5 %); likvidita = jak rychle a snadno jde aktivum na peníze
+    ČNB: emisní funkce, banka bank, měnová politika, banka státu, devizová politika
+    platební styk: zákon 370/2017, platební instituce, CERTIS a SWIFT
+    Daně (berní právo)
+      daň = povinná, zákonem určená, nevratná, bez protiplnění; poplatek = za službu veřejné správy
+      prvky: subjekt, objekt, základ, sazba, splatnost
+      přímé: z příjmů FO, z příjmů PO, z nemovitých věcí, silniční
+      ★Nepřímé: DPH, spotřební daně
+      daňový řád 280/2009: daňová kontrola, vyměření podle pomůcek, odvolání k Odvolacímu finančnímu ředitelství
+Jak se právo vymáhá: soudnictví #P12
+  procesní právo; civilní, trestní, správní soudnictví; judikatura
+  zákony: občanský soudní řád 99/1963, o zvláštních řízeních soudních 292/2013, exekuční řád, trestní řád 141/1961, soudní řád správní 150/2002
+  Občanskoprávní řízení
+    sporné × nesporné; účastníci, zastoupení; věcná a místní příslušnost; vyloučení soudce
+    zásady: dispoziční, projednací, volného hodnocení důkazů, jednotnosti, rovnosti, ústnosti a veřejnosti
+    průběh: žaloba → soudní poplatek → (předběžné opatření) → jednání → rozhodnutí → odvolání → právní moc a vykonatelnost
+    ★Důkazní prostředky: svědecká výpověď, účastnická výpověď, listina, znalecký posudek, ohledání na místě
+    zvláštní řízení: rozkazní; dědictví, péče o nezletilé, manželské věci, určení otcovství, nezvěstnost
+    ★Výkon rozhodnutí (exekuce)
+      peněžité plnění: srážky ze mzdy, přikázání pohledávky, prodej movitých a nemovitých věcí
+      nepeněžité plnění: ukládání pokut
+  Trestní řízení
+    stát zastupují orgány činné v trestním řízení (policie, státní zastupitelství)
+    fáze: prověřování → přípravné řízení → řízení před soudem (hlavní líčení) → odvolání → mimořádné opravné prostředky → výkon trestu
+    vazba, nutná obhajoba, operativní prostředky (sledování, agent)
+  Správní soudnictví
+    přezkum pravomocných rozhodnutí správy, nečinnost, volební věci
+    krajské soudy (bez ústního jednání), pak jen kasační stížnost k NSS
+  Právní profese: advokát (komplexní služby, výhradně obhajoba), notář (ověřování, soudní komisař), exekutor
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/d3-flextree@2.1.2/build/d3-flextree.min.js"></script>
+<script>
+{
+const COL=['#4f5bd5','#8e44ad','#00897b','#1e78d2','#e0601a','#8d6e63'];
+const lines=document.getElementById('src').textContent.split('\n').filter(l=>l.trim());
+let uid=0;
+const root={t:'Právo',kids:[],lv:0,id:uid++,open:true,ex:false,tags:[]};
+const stack=[{lv:-1,n:root}];
+for(const l of lines){
+  const lv=(l.match(/^ */)[0].length)/2;let t=l.trim();
+  const tags=[...t.matchAll(/#(P\d+)/g)].map(m=>m[1]);t=t.replace(/\s*#P\d+/g,'');
+  const ex=t.startsWith('★');if(ex)t=t.slice(1);
+  while(stack.at(-1).lv>=lv)stack.pop();
+  const par=stack.at(-1).n;
+  const n={t,ex,tags,kids:[],par,lv:lv+1,id:uid++,open:false,inEx:!!(par.ex||par.inEx)};
+  n.col=lv===0?COL[par.kids.length%COL.length]:par.col;
+  par.kids.push(n);stack.push({lv,n});
+}
+const walk=(n,f)=>{f(n);n.kids.forEach(k=>walk(k,f))};
+walk(root,n=>{});
+const hasEx=n=>n.ex||n.inEx||n.kids.some(hasEx);
+walk(root,n=>n.hx=hasEx(n));
+
+const cv=document.createElement('canvas').getContext('2d');
+const FT='"Red Hat Text",system-ui,sans-serif',FD='"Red Hat Display",system-ui,sans-serif';
+function fontFor(n){return n.lv<=1?'700 16px '+FD:(n.kids.length?'500 14px '+FT:'400 14px '+FT)}
+function measure(n){
+  cv.font=fontFor(n);
+  const max=n.lv===0?140:n.lv===1?230:n.kids.length?250:300;
+  const words=((n.ex?'★ ':'')+n.t).split(' ');const out=[];let cur='';
+  for(const w of words){const tr=cur?cur+' '+w:w;if(cv.measureText(tr).width>max&&cur){out.push(cur);cur=w}else cur=tr}
+  out.push(cur);
+  n.L=out;const lh=n.lv<=1?20:18;n.lh=lh;
+  const tw=Math.max(...out.map(x=>cv.measureText(x).width));
+  const tagW=n.tags.length?n.tags.join(' ').length*7+10:0;
+  n.w=Math.ceil(Math.max(tw,tagW))+28+(n.kids.length?24:0);
+  n.h=out.length*lh+(n.tags.length?16:0)+16;
+}
+let onlyEx=false,q='';
+const svg=d3.select('#map'),vp=d3.select('#vp');
+const zoom=d3.zoom().scaleExtent([.15,2.5]).on('zoom',e=>vp.attr('transform',e.transform));
+svg.call(zoom).on('dblclick.zoom',null);
+const kidsOf=n=>n.open?(onlyEx?n.kids.filter(k=>k.hx):n.kids):[];
+let pos=new Map();
+function layout(){
+  walk(root,measure);
+  const L=d3.flextree({nodeSize:n=>[n.data.h+12,n.data.w+70],children:d=>{const k=kidsOf(d);return k.length?k:null}});
+  const t=L.hierarchy(root);L(t);return t;
+}
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fill=c=>`color-mix(in srgb, ${c} 14%, var(--panel))`;
+let seen=new Set();
+function render(anchor){
+  const t=layout();const nodes=t.descendants();
+  const before=anchor&&pos.get(anchor.id);
+  pos=new Map(nodes.map(d=>[d.data.id,{x:d.y,y:d.x}]));
+  let lk='';
+  for(const d of nodes)if(d.parent){
+    const p=d.parent,x1=p.y+p.data.w,y1=p.x,x2=d.y,y2=d.x,m=(x1+x2)/2;
+    lk+=`<path class="lk" stroke="${d.data.col}" d="M${x1},${y1}C${m},${y1} ${m},${y2} ${x2},${y2}"/>`;
+  }
+  document.getElementById('links').innerHTML=lk;
+  let nd='';
+  for(const d of nodes){
+    const n=d.data,x=d.y,y=d.x-n.h/2,c=n.lv===0?'#0b1f4b':n.col;
+    const isLeaf=!n.kids.length,hit=q&&n.t.toLowerCase().includes(q);
+    const cls=`nd lvl${Math.min(n.lv,2)}${isLeaf?' leaf':''}${n.ex?' ex':''}${hit?' hit':''}${seen.has(n.id)?'':' new'}`;
+    let tx='';n.L.forEach((s,i)=>{
+      const st=i===0&&n.ex;const body=st?s.slice(2):s;
+      tx+=`<text x="14" y="${8+n.lh*(i+1)-4}">${st?'<tspan class="st">★ </tspan>':''}${esc(body)}</text>`});
+    if(n.tags.length)tx+=`<text class="tg" x="14" y="${n.h-9}">${n.tags.join(' · ')}</text>`;
+    let bd='';
+    if(n.kids.length){const k=onlyEx?n.kids.filter(z=>z.hx).length:n.kids.length;
+      bd=n.open?`<circle cx="${n.w-10}" cy="${n.h/2}" r="8" fill="${c}"/><text class="bd" x="${n.w-10}" y="${n.h/2+4}" text-anchor="middle">−</text>`
+      :`<circle cx="${n.w-10}" cy="${n.h/2}" r="9" fill="${c}"/><text class="bd" x="${n.w-10}" y="${n.h/2+4}" text-anchor="middle">${k}</text>`}
+    const f=n.lv===0?'#0b1f4b':n.lv===1?fill(c):isLeaf?'var(--panel)':fill(c);
+    nd+=`<g class="${cls}" data-id="${n.id}" transform="translate(${x},${y})"><rect width="${n.w}" height="${n.h}" rx="${isLeaf?6:10}" fill="${f}" stroke="${c}"/>${n.lv===0?tx.replace(/<text /g,'<text style="fill:#fff" '):tx}${bd}</g>`;
+    seen.add(n.id);
+  }
+  document.getElementById('nodes').innerHTML=nd;
+  if(anchor&&anchor.open){const now=pos.get(anchor.id),k=d3.zoomTransform(svg.node()).k,H=svg.node().clientHeight;
+    svg.transition().duration(350).call(zoom.transform,d3.zoomIdentity.translate((svg.node().clientWidth<700?120-(now.x+anchor.w)*k:16-now.x*k),H/2-now.y*k).scale(k));}
+  else if(before){const now=pos.get(anchor.id);
+    svg.transition().duration(300).call(zoom.translateBy,(before.x-now.x),(before.y-now.y));}
+}
+const byId=new Map();walk(root,n=>byId.set(n.id,n));
+document.getElementById('nodes').addEventListener('click',e=>{
+  const g=e.target.closest('.nd');if(!g)return;const n=byId.get(+g.dataset.id);
+  if(!n.kids.length)return;n.open=!n.open;
+  if(!n.open)walk(n,k=>{if(k!==n)k.open=false});
+  render(n);
+});
+function fit(dur=400){
+  const b=document.getElementById('vp').getBBox(),W=svg.node().clientWidth,H=svg.node().clientHeight;
+  if(!b.width)return;
+  const k=Math.min(1.1,Math.max(.15,Math.min((W-30)/b.width,(H-30)/b.height)));
+  const t=d3.zoomIdentity.translate((W-b.width*k)/2-b.x*k,(H-b.height*k)/2-b.y*k).scale(k);
+  svg.transition().duration(dur).call(zoom.transform,t);
+}
+function startView(){
+  walk(root,n=>n.open=false);root.open=true;render();
+  const W=svg.node().clientWidth,H=svg.node().clientHeight,b=document.getElementById('vp').getBBox();
+  const k=Math.min(1,Math.max(.4,(H-30)/b.height));
+  svg.call(zoom.transform,d3.zoomIdentity.translate(16-b.x*k,(H-b.height*k)/2-b.y*k).scale(k));
+}
+const ob=document.getElementById('only');
+ob.addEventListener('click',()=>{onlyEx=!onlyEx;ob.setAttribute('aria-pressed',onlyEx);
+  walk(root,n=>n.open=onlyEx?n.hx&&n.kids.length>0:false);root.open=true;render();fit();});
+document.getElementById('all').addEventListener('click',()=>{walk(root,n=>n.open=true);render();fit();});
+document.getElementById('reset').addEventListener('click',()=>{onlyEx=false;ob.setAttribute('aria-pressed',false);q='';document.getElementById('q').value='';startView();});
+let qt;
+document.getElementById('q').addEventListener('input',e=>{clearTimeout(qt);qt=setTimeout(()=>{
+  q=e.target.value.trim().toLowerCase();
+  walk(root,n=>n.open=false);root.open=true;
+  if(q.length>=2)walk(root,n=>{if(n.t.toLowerCase().includes(q)){let p=n.par;while(p){p.open=true;p=p.par}}});
+  render();fit();},250)});
+(document.fonts?document.fonts.ready:Promise.resolve()).then(startView);
+addEventListener('resize',()=>{});
+}
+</script>
+</body></html>
