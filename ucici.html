@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PV119 učící kvíz</title>
+<title>PV119 učící kvíz – styl zkoušky</title>
 <meta name="claude:search" content="Učící kvíz na zkoušku Základy práva (PV119): každou kartičku nejdřív ukáže s odpovědí a místem ve stromu práva, potom z ní zkouší, dokud ji neumíš. Otázky ze starých zkoušek jdou první. Flashcards, opakování s rozestupy, drill.">
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -54,266 +54,19 @@ button:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
 </style>
 <main><div class="w" id="app"><div class="card">Načítám…</div></div></main>
 <div class="btns"><div class="w" id="bt"></div></div>
-<script type="text/plain" id="src">
-Co je právo #P1
-  Definice: soubor pravidel chování, která jsou
-    obecně závazná
-    státem garantovaná a vynutitelná
-    ve formě právních norem
-    odlišná od jiných systémů regulace (morálka, zvyk)
-  Právní norma
-    pravidlo chování: dostatečně určité, závazné, v předepsané formě, státem vynutitelné
-    struktura: hypotéza – dispozice – sankce
-  Dvojice, jak se právo dělí
-    ★Přirozené × pozitivní
-      přirozené: nepsané, principy spravedlnosti a morálky, nezjistitelné zdroje, obecná platnost, nevynutitelné, základ pozitivního
-      pozitivní: psané, vzniklé legislativním procesem, přesně daná platnost a účinnost, vynutitelné státem
-    Objektivní × subjektivní
-      objektivní: soubor pravidel pro určité území a čas (právní řád)
-      subjektivní: oprávnění a povinnosti konkrétní osoby (konkretizace objektivního)
-    Absolutní × relativní
-      absolutní: působí vůči všem (neurčitému počtu subjektů), např. vlastnictví
-      relativní: vůči konkrétnímu subjektu, např. smlouva
-    ★Soukromé × veřejné
-      soukromé = subjekty v rovném postavení: občanské, obchodní, rodinné, mezinárodní právo soukromé (pracovní na pomezí)
-      veřejné = jedna strana (stát) nadřazená: ústavní, trestní, správní, finanční, mezinárodní právo veřejné
-Odkud se právo bere #P1
-  Prameny práva (kde jsou normy)
-    psané × nepsané; materiální × formální
-    kontinentální systém (psané zákony) × angloamerický (precedenty)
-    formy: zákony (i ústavní a mezinárodní smlouvy), podzákonné předpisy, individuální právní akty, soudní rozhodování, právní obyčej
-  Hierarchie v ČR (pyramida, vyšší má přednost)
-    1. Ústava a ústavní zákony
-    2. běžné zákony a zákonná opatření (Senátu)
-    3. podzákonné předpisy: nařízení vlády, vyhlášky ministerstev, vyhlášky územních samosprávných celků
-  Legislativní proces (jak vzniká zákon)
-    zachovává dělbu moci; zákonodárné orgány jsou vždy volené; prováděcí předpisy dělá exekutiva; pro změnu Ústavy zvláštní pravidla
-    předkladatel → předseda PS → vláda (stanovisko) → Poslanecká sněmovna (3 čtení) → Senát → prezident → vyhlášení ve Sbírce zákonů
-Stát a jeho moc: ústavní právo #P2
-  Ústava ČR (č. 1/1993 Sb.)
-    základní norma státu, nižší předpisy s ní nesmí být v rozporu
-    zásady: svrchovaný, jednotný, demokratický právní stát; respekt k lidským právům
-    každý smí činit, co zákon nezakazuje; stát smí jen to, co mu zákon dovoluje
-    zdrojem moci je lid (vykonává ji nepřímo), trojí dělení moci, část pravomocí lze předat mezinárodním institucím
-  Tři moci
-    ★Zákonodárná: Parlament ČR (dvoukomorový), částečně i územní samospráva
-      Poslanecká sněmovna: 200 poslanců, 4 roky, poměrný systém
-      Senát: 81 senátorů, 6 let, většinový systém, volí se vždy třetina
-      celkem 281 zákonodárců
-    Výkonná
-      prezident: 5 let, přímá volba; reprezentace, vztah k parlamentu a soudům
-      vláda: vrcholný orgán výkonné moci, odpovědná PS (vyslovení důvěry), ministerstva jen zákonem, vydává prováděcí předpisy
-    Soudní (nezávislá)
-      Ústavní soud: mimo soustavu soudů, 15 soudců, posuzuje ústavnost předpisů
-      Nejvyšší soud a Nejvyšší správní soud = vrcholy soustavy
-      obecné soudy
-  Další v Ústavě: NKÚ, Česká národní banka, územní samospráva (obce, kraje)
-  Listina základních práv a svobod (č. 2/1993 Sb.)
-    rovnost, zákaz diskriminace, omezit práva jde jen zákonem
-    základní práva: život, nedotknutelnost osoby a soukromí, zákaz mučení, osobní svoboda, zákaz nucených prací, čest a jméno, vlastnit majetek, nedotknutelnost obydlí a listovního tajemství, pohyb a pobyt, svoboda myšlení a vyznání
-    politická: projev a informace, petiční, shromažďovací, sdružovací, volební, právo na odpor
-    menšiny: zákaz diskriminace, užívání jazyka
-    hospodářská, sociální, kulturní: práce a podnikání, odbory a stávka, odměna, ochrana zdraví, rodiny, vzdělání, životní prostředí
-    soudní ochrana: přístup k soudu, náhrada škody od státu, odepření výpovědi, zákonný soudce, presumpce neviny
-  Další ústavní zákony: o krajích (VÚSC), o bezpečnosti ČR, o přistoupení k EU, o státních hranicích, o zániku ČSFR
-Soukromé právo: vztahy rovných
-  Občanské právo – základy #P3
-    občanský zákoník č. 89/2012 Sb. (účinný od 1. 1. 2014); navazuje 90/2012 o obchodních korporacích a 91/2012 o mezinárodním právu soukromém
-    Kdo jedná: subjekty
-      fyzická osoba (člověk): právní osobnost, svéprávnost; nezvěstnost, prohlášení za mrtvého, opatrovnictví
-      právnická osoba: účelové sdružení osob nebo majetku; korporace, fundace, ústav; spolek
-    O čem: věci (objekt, ne subjekt)
-      movité × nemovité; hmotné × nehmotné; zuživatelné × nezuživatelné; určené individuálně × druhově; zvláštní postavení zvířat
-    ★Právní jednání: náležitosti
-      subjekt (způsobilost jednat)
-      vůle (skutečná, svobodná, vážná, bez omylu)
-      projev vůle (určitý, srozumitelný)
-      shoda vůle a projevu
-      předmět (možný a dovolený)
-      druhy: jednostranné × vícestranné, formální × neformální, výslovné × konkludentní, mezi živými × pro případ smrti, pojmenované × inominátní
-    Věcná práva
-      vlastnictví: držet, disponovat, zničit + vlastnictví zavazuje (sousedská práva); nabytí originární × derivativní; spoluvlastnictví
-      k cizí věci: právo stavby, věcná břemena (služebnosti, reálná břemena), zástavní právo, zadržovací právo
-    Dědění
-      univerzální sukcese: dědic přebírá všechna práva i dluhy (může žádat soupis)
-      ★Dědické tituly
-        závěť (jednostranná; holografní, alografní, veřejná listina)
-        dědická smlouva (dvoustranná, jen veřejná listina, max. 3/4 pozůstalosti)
-        zákonná posloupnost
-      třídy: 1. manžel + děti; 2. manžel, rodiče, spolužijící; 3. sourozenci, spolužijící; 4. prarodiče; 5. prarodiče rodičů; 6. děti prarodičů, prasynovci a praneteře
-      nikdo nedědí → odúmrť (stát); dědická nezpůsobilost × vydědění
-  Závazky a smlouvy #P4
-    závazek = vztah věřitele a dlužníka k plnění
-    ★Vznik závazku: z právního jednání (smlouva), z protiprávního jednání (škoda), z jiných právních skutečností (bezdůvodné obohacení)
-    Smlouva: smluvní volnost; nabídka + přijetí (i konkludentně, ne mlčky); forma ústní, písemná, notářský zápis; smlouva o smlouvě budoucí
-    Spotřebitel: informační povinnost, zakázaná ujednání, odstoupení
-    Zajištění: jistota, ručení, zajišťovací převod práva, smluvní pokuta, uznání dluhu
-    ★Změny závazků
-      v subjektu: postoupení pohledávky, převzetí dluhu, postoupení smlouvy
-      v obsahu: narovnání, splátkový kalendář
-    Zánik: splněním; započtením, odstoupením, výpovědí, nemožností plnění, prominutím dluhu
-    Typy smluv
-      převod vlastnictví: darování, koupě, směna
-      užívání cizí věci: výprosa, výpůjčka, nájem, pacht, licence, zápůjčka a úvěr
-      služby: úschova, příkaz, zprostředkování, zájezd, zasílatelství, smlouva o dílo
-    Mimo smlouvu: náhrada škody (příčinná souvislost, uvedením v předešlý stav nebo penězi), bezdůvodné obohacení
-  Obchodní právo #P5
-    dřív obchodní zákoník 513/1991, od 2014 NOZ + zákon o obchodních korporacích 90/2012
-    Podnikání: soustavná samostatná činnost vlastním jménem, na vlastní odpovědnost, za účelem zisku; FO i PO; potřeba oprávnění, zápis v rejstříku, obchodní firma, sídlo
-    ★Živnosti (zákon 455/1991)
-      ohlašovací: řemeslné, vázané, volné
-      koncesované (povolení, vyšší riziko)
-      podmínky: svéprávnost, bezúhonnost; odpovědný zástupce; živností nejsou např. lékař, advokát, notář, autor, banka
-    Obchodní korporace
-      ★osobní společnosti: veřejná obchodní společnost (všichni ručí neomezeně), komanditní společnost (komplementáři neomezeně, komanditisté do vkladu)
-      kapitálové: s.r.o. (kapitál min. 1 Kč, ručí do nesplaceného vkladu, jednatel, valná hromada), a.s. (min. 2 mil. Kč, akcie; dualistický systém = představenstvo + dozorčí rada, monistický = správní rada + statutární ředitel)
-      družstvo: min. 3 členové, každý stejný hlas
-    Hospodářská soutěž: dohody omezující soutěž jsou zakázány
-    Nekalá soutěž (v OZ): klamavá reklama, klamavé označení, nebezpečí záměny, parazitování na pověsti, podplácení, zlehčování, porušení obchodního tajemství, dotěrné obtěžování, ohrožení zdraví a ŽP; bránit se lze svépomocí nebo u soudu
-  Rodinné právo #P6
-    dnes v OZ (dřív zákon o rodině 94/1963)
-    Manželství
-      ★Podmínky uzavření: věk (výjimka se souhlasem soudu), svéprávnost, nejsou příbuzní, nejsou v jiném manželství nebo partnerství
-      vzniká občansky nebo církevně; stejnopohlavní pár = partnerství
-      majetek: společné jmění manželů; zákonný, smluvený nebo soudem určený režim; vzájemná vyživovací povinnost
-      zánik: smrt nebo prohlášení za mrtvého; rozvod (hluboký, trvalý a nenapravitelný rozvrat; i nesporný rozvod)
-    Rodiče a děti
-      matka = ta, která porodila
-      otcovství: domněnka manžela (do 300. dne po rozvodu), souhlas s umělým oplodněním, souhlasné prohlášení, určení soudem; popření do 6 měsíců, max. do 6 let dítěte
-      rodičovská odpovědnost; osvojení, poručenství, pěstounství
-      po rozvodu: péče výlučná, střídavá, společná; výživné podle potřeb dítěte a možností rodiče
-  Pracovní právo (na pomezí soukromého a veřejného) #P6
-    zákoník práce 262/2006; zaměstnanec × zaměstnavatel; rovné zacházení; odbory a kolektivní smlouva
-    Pracovní poměr
-      pracovní smlouva, písemně, na dobu určitou nebo neurčitou
-      ★3 náležitosti: druh práce, místo výkonu práce, den nástupu
-      mzda dohodou, mzdovým výměrem nebo vnitřním předpisem; zkušební doba
-      skončení: dohoda, výpověď (zaměstnanec bez důvodu, zaměstnavatel jen z důvodů), okamžité zrušení, uplynutí doby
-    Dohody mimo pracovní poměr: DPP max. 300 h ročně; DPČ max. polovina pracovní doby; výpověď 15 dní
-    BOZP: Inspektorát práce, odpovědnost za úrazy a nemoci z povolání; zaměstnanec hradí škodu jen omezeně
-  Duševní vlastnictví (na pomezí) #P11
-    Autorské právo (zákon 121/2000)
-      dílo = výsledek tvůrčí činnosti v objektivně vnímatelné podobě; bez registrace; nechráněno: úřední dílo, lidová tvorba
-      autor jen fyzická osoba; spoluautorství, souborné dílo, anonym a pseudonym
-      osobnostní práva: zveřejnění, uvedení autorství, nedotknutelnost díla, autorský dohled
-      majetková práva: užití díla, odměny; trvají 70 let po smrti autora; dají se licencovat
-      ★Užití díla: rozmnožování, rozšiřování, pronájem, půjčování, vystavování, sdělování veřejnosti
-      ★Volná užití a zákonné licence: pro vlastní potřebu bez zisku, citace, propagace výstavy nebo prodeje, dílo na veřejném prostranství, úřední a zpravodajská licence, školní a náboženské akce, knihovny, zdravotně postižení
-      licenční smlouva: výhradní × nevýhradní, odměna, podlicence
-      zvláštní díla: zaměstnanecké (práva vykonává zaměstnavatel), školní, na objednávku, kolektivní; kolektivní správci OSA, DILIA
-      ochrana: určení autorství, zdržení se zásahu, odstranění následků, přiměřené zadostiučinění
-    Průmyslové vlastnictví (registrace, časově omezené, Úřad průmyslového vlastnictví)
-      vynálezy, užitné vzory, průmyslové vzory, ochranné známky (10 let, lze prodloužit), označení původu, topografie polovodičů
-    Osobní údaje (GDPR + zákon 110/2019)
-      osobní údaj = identifikuje člověka; zpracování se souhlasem nebo ze zákona
-      souhlas obsahuje: správce, údaje, účel, dobu, jak souhlas odvolat
-Veřejné právo: stát nad tebou
-  Trestní právo #P7 #P8
-    trestní zákoník 40/2009; chrání tzv. chráněné zájmy; stát × pachatel
-    Zásady: zákaz retroaktivity (výjimka, když je to pro pachatele lepší), teritoriality, registrace, personality, ochrany a univerzality; subsidiarita trestní represe
-    Trestný čin
-      ★Definice: protiprávní čin, který zákon označuje za trestný a který vykazuje znaky uvedené v zákoně (bez výslovného jiného ustanovení musí být úmyslný)
-      přečin = nedbalostní + úmyslné do 5 let; zločin = ostatní; zvlášť závažný zločin = horní hranice min. 10 let
-      skutková podstata: objekt (chráněný zájem), objektivní stránka (jednání, následek, příčinná souvislost), subjekt (pachatel), subjektivní stránka (zavinění)
-      ★Zavinění
-        úmysl přímý (chtěl) × nepřímý (byl srozuměn)
-        nedbalost vědomá (spoléhal bez důvodu) × nevědomá (nevěděl, ale měl a mohl vědět)
-      stadia: příprava (jen u zvlášť závažných zločinů) → pokus (vždy trestný) → dokonání
-    Co vylučuje trestní odpovědnost
-      věk (15 let), nepříčetnost
-      krajní nouze, nutná obrana, svolení poškozeného, přípustné riziko, oprávněné použití zbraně
-      účinná lítost, promlčení (některé činy jsou nepromlčitelné)
-    Sankce
-      ukládá se jen podle zákona, přiměřeně; polehčující a přitěžující okolnosti
-      tresty: odnětí svobody (i podmíněné), domácí vězení, obecně prospěšné práce, propadnutí majetku, peněžitý trest, propadnutí věci, zákaz činnosti, zákaz pobytu, zákaz vstupu na akce, vyhoštění, ztráta titulů a hodnosti
-      ochranná opatření: ochranné léčení, zabezpečovací detence, zabrání věci, ochranná výchova
-    Zvláštní část: hlavy podle chráněného zájmu
-      proti životu a zdraví: vražda, zabití, usmrcení z nedbalosti, (těžké) ublížení na zdraví, neposkytnutí pomoci, rvačka
-      proti svobodě a soukromí: obchodování s lidmi, loupež, vydírání, porušování domovní svobody, pomluva
-      proti lidské důstojnosti v sexuální oblasti, proti rodině a dětem (zanedbání výživy, týrání svěřené osoby)
-      proti majetku: krádež, zpronevěra, podvod, lichva, poškození cizí věci
-      ★hospodářské: padělání peněz, zkrácení daně, neodvedení daně, neoprávněné podnikání, poškozování spotřebitele, zneužití informace v obchodním styku, pletichy u veřejné zakázky, porušení autorského práva, porušení práv k ochranné známce
-      obecně nebezpečné (obecné ohrožení, drogy), proti životnímu prostředí, proti ČR (vlastizrada, terorismus, sabotáž), proti pořádku ve věcech veřejných (úplatek, zneužití pravomoci, nebezpečné vyhrožování a pronásledování, výtržnictví), proti lidskosti a válečné
-      ★IT trestné činy: neoprávněný přístup k počítačovému systému a nosiči informací, opatření a přechovávání přístupového zařízení a hesla, porušení autorského práva a práv k databázi, neoprávněné nakládání s osobními údaji, porušení tajemství dopravovaných zpráv, (počítačový) podvod
-  Správní právo #P9
-    vztahy občan × veřejná správa; veřejná správa = státní správa + samospráva (samostatná a přenesená působnost)
-    hlavní zákony: o obcích a krajích, správní řád 500/2004, o veřejném ochránci práv, o svobodném přístupu k informacím 106/1999, o přestupcích 250/2016 a 251/2016
-    organizační principy: územní/věcný/funkční, centralizace × decentralizace, koncentrace × dekoncentrace, monokratický × kolegiální, volební × jmenovací
-    principy dobré správy: zákonnost, nestrannost, včasnost, předvídatelnost, přesvědčivost, přiměřenost, efektivnost, odpovědnost, otevřenost, vstřícnost
-    kontrola správy: uvnitř správy, parlamentem, soudy, NKÚ, ombudsman, občany (106/1999)
-    Správní řízení
-      zásady: zákonnost, dobrá víra, materiální pravda, služba veřejnosti, rychlost a hospodárnost, rovnost a nestrannost, spolupráce, písemnost
-      průběh: zahájení na žádost nebo z moci úřední → podklady a důkazy → (ústní jednání) → seznámení s podklady → rozhodnutí s odůvodněním → odvolání nebo rozklad; ochrana proti nečinnosti
-    Přestupky
-      přestupek = společensky škodlivý protiprávní čin se znaky v zákoně, není-li trestným činem
-      zavinění, okolnosti vylučující odpovědnost jako u TČ; promlčení 1 rok nebo 3 roky
-      ★Tresty: napomenutí, pokuta, zákaz činnosti, propadnutí věci nebo náhradní hodnoty, zveřejnění rozhodnutí o přestupku
-      ochranná opatření: omezující opatření, zabrání věci
-      ★Příklady přestupků: proti veřejnému pořádku, proti občanskému soužití, proti majetku, na úseku podnikání, křivé vysvětlení, na úseku zdravotnictví
-  Finanční právo #P10
-    Peníze
-      3 funkce: prostředek směny, účetní jednotka (míra cen), uchovatel hodnoty
-      motivy poptávky: transakční, spekulační, opatrnostní
-      vývoj: zbožové → drahé kovy → bankovky → peníze na rozkaz → bezhotovostní
-      inflace (problém nad 5 %); likvidita = jak rychle a snadno jde aktivum na peníze
-    ČNB: emisní funkce, banka bank, měnová politika, banka státu, devizová politika
-    platební styk: zákon 370/2017, platební instituce, CERTIS a SWIFT
-    Daně (berní právo)
-      daň = povinná, zákonem určená, nevratná, bez protiplnění; poplatek = za službu veřejné správy
-      prvky: subjekt, objekt, základ, sazba, splatnost
-      přímé: z příjmů FO, z příjmů PO, z nemovitých věcí, silniční
-      ★Nepřímé: DPH, spotřební daně
-      daňový řád 280/2009: daňová kontrola, vyměření podle pomůcek, odvolání k Odvolacímu finančnímu ředitelství
-Jak se právo vymáhá: soudnictví #P12
-  procesní právo; civilní, trestní, správní soudnictví; judikatura
-  zákony: občanský soudní řád 99/1963, o zvláštních řízeních soudních 292/2013, exekuční řád, trestní řád 141/1961, soudní řád správní 150/2002
-  Občanskoprávní řízení
-    sporné × nesporné; účastníci, zastoupení; věcná a místní příslušnost; vyloučení soudce
-    zásady: dispoziční, projednací, volného hodnocení důkazů, jednotnosti, rovnosti, ústnosti a veřejnosti
-    průběh: žaloba → soudní poplatek → (předběžné opatření) → jednání → rozhodnutí → odvolání → právní moc a vykonatelnost
-    ★Důkazní prostředky: svědecká výpověď, účastnická výpověď, listina, znalecký posudek, ohledání na místě
-    zvláštní řízení: rozkazní; dědictví, péče o nezletilé, manželské věci, určení otcovství, nezvěstnost
-    ★Výkon rozhodnutí (exekuce)
-      peněžité plnění: srážky ze mzdy, přikázání pohledávky, prodej movitých a nemovitých věcí
-      nepeněžité plnění: ukládání pokut
-  Trestní řízení
-    stát zastupují orgány činné v trestním řízení (policie, státní zastupitelství)
-    fáze: prověřování → přípravné řízení → řízení před soudem (hlavní líčení) → odvolání → mimořádné opravné prostředky → výkon trestu
-    vazba, nutná obhajoba, operativní prostředky (sledování, agent)
-  Správní soudnictví
-    přezkum pravomocných rozhodnutí správy, nečinnost, volební věci
-    krajské soudy (bez ústního jednání), pak jen kasační stížnost k NSS
-  Právní profese: advokát (komplexní služby, výhradně obhajoba), notář (ověřování, soudní komisař), exekutor
-</script>
+<script type="application/json" id="src">[{"L": 1, "q": "Vysvětli rozdíl mezi pozitivním a přirozeným právem.", "a": ["přirozené: zpravidla nepsané, výraz obecně společenského přesvědčení", "přirozené: základní principy spravedlnosti a morálky, „nezjistitelné“ zdroje, „obecná“ platnost", "přirozené: zpravidla základ práva pozitivního, zpravidla nevynutitelné", "pozitivní: vzniká přesně definovaným legislativním procesem", "pozitivní: psané, normy mají formálně předepsaný charakter", "pozitivní: přesně daná platnost a účinnost, vynutitelné státní mocí"], "ex": "2024", "st": 0}, {"L": 1, "q": "Jmenuj 3 příklady práva veřejného a 3 příklady práva soukromého.", "a": ["veřejné: ústavní, trestní, správní, finanční, mezinárodní právo veřejné", "soukromé: občanské, obchodní, rodinné, mezinárodní právo soukromé", "(pracovní právo – na pomezí)"], "ex": "2022", "st": 0}, {"L": 2, "q": "Kolik máme zákonodárců v ČR?", "a": ["200 poslanců (Poslanecká sněmovna)", "81 senátorů (Senát)", "celkem 281"], "ex": "2022", "st": 0}, {"L": 2, "q": "Kdo zastupuje v ČR legislativní (zákonodárnou) moc?", "a": ["Parlament ČR – dvoukomorový", "Poslanecká sněmovna (200 poslanců)", "Senát (81 senátorů)", "v části i územně samosprávné celky"], "ex": "2024", "st": 0}, {"L": 3, "q": "Jaké jsou náležitosti (platnosti) právního jednání?", "a": ["náležitost subjektu (způsobilost k jednání)", "náležitost vůle (skutečná, svobodná, vážně míněná, prostá omylu)", "náležitost projevu vůle (určitost, srozumitelnost)", "náležitost shody vůle a projevu", "náležitost předmětu (možnost, dovolenost)"], "ex": "2022", "st": 0}, {"L": 3, "q": "Jmenuj dva právní tituly dědění.", "a": ["pořízení pro případ smrti (závěť, dědická smlouva)", "zákonná posloupnost"], "ex": "2024", "st": 0}, {"L": 4, "q": "Jmenuj tři způsoby, jakými se dá uzavřít/nabýt (vzniknout) závazek.", "a": ["z právního jednání (typicky smlouva)", "z protiprávního jednání (náhrada škody)", "z právních skutečností (např. bezdůvodné obohacení)"], "ex": "2024", "st": 0}, {"L": 4, "q": "Jaké jsou změny závazků?", "a": ["změny v subjektu: postoupení pohledávky", "převzetí závazku", "postoupení smlouvy", "změny v obsahu: narovnání", "princip „splátkového kalendáře“"], "ex": "2022", "st": 0}, {"L": 5, "q": "Jaké jsou druhy živností?", "a": ["ohlašovací: vázané", "ohlašovací: řemeslné", "ohlašovací: volné", "koncesované (povolovací princip, vyšší riziko/odpovědnost)"], "ex": "2024", "st": 0}, {"L": 5, "q": "Jaké jsou osobní obchodní společnosti?", "a": ["veřejná obchodní společnost (v.o.s.)", "komanditní společnost (k.s.)"], "ex": "2022", "st": 0}, {"L": 6, "q": "Jaké jsou podmínky uzavření manželství?", "a": ["věk (výjimka – souhlas soudu)", "svéprávnost", "neexistence příbuzenství (i osvojeného)", "neexistence jiného manželství či partnerství"], "ex": "2024", "st": 0}, {"L": 6, "q": "Jaké jsou 3 základní náležitosti pracovní smlouvy?", "a": ["druh práce", "místo výkonu práce", "den nástupu"], "ex": "2022", "st": 0}, {"L": 7, "q": "Napiš definici trestného činu.", "a": ["protiprávní čin, který trestní zákon označuje za trestný", "a který vykazuje znaky uvedené v zákoně", "(není-li stanoveno jinak, musí být úmyslný)"], "ex": "2024", "st": 0}, {"L": 7, "q": "Rozdělení trestní odpovědnosti podle zavinění.", "a": ["úmysl přímý – pachatel chce způsobit škodlivý následek", "úmysl nepřímý – pachatel je se vznikem následku srozuměn", "nedbalost vědomá – bez přiměřeného důvodu spoléhal, že následek nezpůsobí", "nedbalost nevědomá – nevěděl, že může následek způsobit, ale vědět to měl a mohl"], "ex": "2022", "st": 0}, {"L": 8, "q": "Jmenuj tři skutkové podstaty hospodářských trestných činů.", "a": ["padělání a pozměnění peněz", "neoprávněné opatření, padělání a pozměnění platebního prostředku", "zkrácení daně, poplatku a podobné povinné platby", "neodvedení daně, pojistného…", "neoprávněné podnikání", "porušení předpisů o pravidlech hospodářské soutěže", "zneužití informace v obchodním styku", "neoprávněné provozování hazardní hry", "pletichy při zadání veřejné zakázky", "porušení autorského práva, práv k databázi", "porušení práv k ochranné známce", "poškozování spotřebitele"], "ex": "2024", "st": 0}, {"L": 8, "q": "Jaké znáte nejčastější typy trestných činů týkající se IT?", "a": ["neoprávněný přístup k počítačovému systému a neoprávněný zásah do počítačového systému nebo nosiče informací", "opatření a přechovávání přístupového zařízení a hesla k počítačovému systému", "porušení autorského práva, práv souvisejících a práv k databázi", "neoprávněné nakládání s osobními údaji", "porušení tajemství dopravovaných zpráv", "(další: podvod, navazování nedovolených kontaktů s dítětem, šíření pornografie)"], "ex": "2022", "st": 0}, {"L": 9, "q": "Jaké jsou tresty za přestupky?", "a": ["napomenutí", "pokuta", "zákaz činnosti", "propadnutí věci nebo náhradní hodnoty", "zveřejnění rozhodnutí o přestupku"], "ex": "2022", "st": 0}, {"L": 9, "q": "Jmenuj tři příklady přestupků (skupiny dle zákona o některých přestupcích).", "a": ["proti veřejnému pořádku", "proti občanskému soužití", "proti majetku", "křivého vysvětlení", "na úseku podnikání", "na úseku zdravotnictví", "proti pořádku ve státní správě / územní samosprávě", "porušení mlčenlivosti v souvislosti s trestním řízením", "na úseku porušování práv k obchodní firmě"], "ex": "2024", "st": 0}, {"L": 10, "q": "Jaké jsou v ČR nepřímé daně?", "a": ["daň z přidané hodnoty (DPH)", "spotřební daň"], "ex": "2022+2024", "st": 0}, {"L": 11, "q": "Jmenuj způsoby užití autorského díla.", "a": ["rozmnožení díla", "rozšiřování díla", "pronájem díla", "půjčování díla", "vystavování díla", "sdělování díla veřejnosti"], "ex": "2022", "st": 0}, {"L": 11, "q": "Uveď příklady volného užití / zákonných licencí autorského díla.", "a": ["pro vlastní potřebu bez zisku, nepodstatné užití", "citace", "propagace výstavy či prodeje", "dílo umístěné ve veřejném prostoru, užité umění, architektura", "úřední a zpravodajská licence", "v rámci akcí (školní, náboženské)", "knihovny", "zdravotně postižení a sociální zařízení"], "ex": "2024", "st": 0}, {"L": 12, "q": "Druhy důkazních prostředků v občanskoprávním řízení.", "a": ["svědecká výpověď", "účastnická výpověď", "listina", "znalecký posudek", "ohledání na místě"], "ex": "2022", "st": 0}, {"L": 12, "q": "Uveď způsoby výkonu rozhodnutí v občanskoprávním řízení.", "a": ["výkon = realizace dobrovolně nesplněné povinnosti z pravomocného rozhodnutí", "peněžité plnění: srážky ze mzdy či jiného příjmu", "přikázání pohledávky", "prodej movitých či nemovitých věcí", "nepeněžité plnění: ukládání pokut"], "ex": "2024", "st": 0}, {"L": 1, "q": "Uveďte po 3 příkladech odvětví soukromého a veřejného práva.", "a": ["soukromé: občanské, obchodní, rodinné (i pracovní)", "veřejné: ústavní, trestní, správní (i finanční)"], "ex": "2026", "st": 1}, {"L": 2, "q": "Vyjmenujte reprezentanty zákonodárné moci v ČR.", "a": ["Parlament ČR – dvoukomorový", "Poslanecká sněmovna – 200 poslanců, 4 roky", "Senát – 81 senátorů, 6 let", "částečně územní samospráva – zastupitelstva obcí a krajů (vyhlášky)"], "ex": "2026", "st": 1}, {"L": 3, "q": "Vysvětlete pojem konkludentního právního jednání.", "a": ["vůle není projevena výslovně (slovy), ale jiným chováním", "z chování nevzniká pochybnost o tom, co jednající chtěl projevit", "např. vhození mince do automatu, položení zboží na pokladnu a zaplacení, kývnutí", "samotné mlčení se za souhlas nepovažuje"], "ex": "2026", "st": 1}, {"L": 4, "q": "Uveďte alespoň 3 způsoby zániku závazků.", "a": ["splnění", "započtení", "odstoupení od smlouvy, výpověď", "nemožnost plnění", "prominutí dluhu"], "ex": "2026", "st": 1}, {"L": 5, "q": "Definujte pojem podnikání.", "a": ["soustavná samostatná výdělečná činnost", "vykonávaná vlastním jménem a na vlastní odpovědnost", "živnostenským nebo obdobným způsobem", "za účelem dosažení zisku"], "ex": "2026", "st": 1}, {"L": 6, "q": "Vyjmenujte základní způsoby určení otcovství.", "a": ["domněnka otcovství manžela matky (narození v manželství nebo do 300 dnů od jeho zániku)", "souhlasné prohlášení matky a muže", "určení otcovství soudem", "(souhlas muže s umělým oplodněním)"], "ex": "2026", "st": 1}, {"L": 7, "q": "Vysvětlete zásadu teritoriality v trestním právu.", "a": ["trestní zákoník ČR se použije na každý čin spáchaný na území ČR", "bez ohledu na státní příslušnost pachatele", "stačí, když zde nastalo aspoň jednání nebo následek"], "ex": "2026", "st": 1}, {"L": 8, "q": "Uveďte názvy alespoň 2 trestných činů typických pro odvětví IT.", "a": ["neoprávněný přístup k počítačovému systému a nosiči informací", "opatření a přechovávání přístupového zařízení a hesla k počítačovému systému", "porušení autorského práva, práv souvisejících a práv k databázi", "neoprávněné nakládání s osobními údaji", "porušení tajemství dopravovaných zpráv"], "ex": "2026", "st": 1}, {"L": 10, "q": "Vyjmenujte funkce peněz.", "a": ["prostředek směny (platidlo)", "účetní jednotka – míra hodnoty (cen)", "uchovatel hodnoty"], "ex": "2026", "st": 1}, {"L": 11, "q": "Uveďte alespoň 3 příklady majetkových autorských práv.", "a": ["právo dílo užít: rozmnožování, rozšiřování, pronájem, půjčování, vystavování, sdělování veřejnosti", "právo na odměnu při opětném prodeji originálu", "právo na odměnu za rozmnožování pro osobní potřebu"], "ex": "2026", "st": 1}, {"L": 2, "q": "Znázorněte graficky soudní soustavu v ČR.", "a": ["Ústavní soud – stojí mimo soustavu obecných soudů", "Nejvyšší soud a Nejvyšší správní soud (Brno)", "vrchní soudy (Praha, Olomouc)", "krajské soudy (vč. Městského soudu v Praze)", "okresní soudy (obvodní soudy v Praze, Městský soud v Brně)"], "ex": "2026", "st": 1}, {"L": 1, "q": "Nakreslete graficky systém právních norem ČR dle právní síly.", "a": ["Ústava a ústavní zákony (vč. Listiny základních práv a svobod)", "mezinárodní smlouvy (ratifikované a vyhlášené)", "zákony a zákonná opatření Senátu", "podzákonné předpisy: nařízení vlády, vyhlášky ministerstev", "obecně závazné vyhlášky obcí a krajů"], "ex": "2026", "st": 1}, {"L": 2, "q": "Uveďte alespoň 3 příklady hospodářských, kulturních a sociálních lidských práv.", "a": ["právo na svobodnou volbu povolání a podnikání", "právo sdružovat se v odborech, právo na stávku", "právo na spravedlivou odměnu za práci", "právo na ochranu zdraví", "ochrana rodiny a dětí", "právo na vzdělání", "právo na příznivé životní prostředí"], "ex": "2026", "st": 1}, {"L": 3, "q": "Vyjmenujte náležitosti právního jednání.", "a": ["subjekt (způsobilý)", "vůle (svobodná, vážná, prostá omylu)", "projev vůle (určitý, srozumitelný)", "shoda vůle a projevu", "předmět (možný a dovolený)"], "ex": "2026", "st": 1}, {"L": 4, "q": "Uveďte základní předpoklady vzniku náhrady škody.", "a": ["protiprávní jednání (porušení povinnosti)", "vznik škody", "příčinná souvislost mezi jednáním a škodou", "zavinění (u subjektivní odpovědnosti; u objektivní se nevyžaduje)"], "ex": "2026", "st": 1}, {"L": 5, "q": "Vyjmenujte kapitálové obchodní společnosti dle českého práva.", "a": ["společnost s ručením omezeným (s.r.o.) – základní kapitál min. 1 Kč", "akciová společnost (a.s.) – základní kapitál min. 2 mil. Kč"], "ex": "2026", "st": 1}, {"L": 6, "q": "Uveďte základní náležitosti pracovní smlouvy.", "a": ["druh práce", "místo výkonu práce", "den nástupu do práce", "(písemná forma)"], "ex": "2026", "st": 1}, {"L": 9, "q": "Uveďte alespoň tři způsoby kontroly veřejné správy.", "a": ["kontrola uvnitř veřejné správy (nadřízené orgány)", "kontrola parlamentem", "soudní kontrola (správní soudnictví)", "Nejvyšší kontrolní úřad", "veřejný ochránce práv (ombudsman)", "kontrola veřejností – právo na informace (zákon 106/1999)"], "ex": "2026", "st": 1}, {"L": 10, "q": "Vyjmenujte majetkové daně v českém daňovém systému.", "a": ["daň z nemovitých věcí (z pozemků a ze staveb a jednotek)", "daň silniční", "(daň dědická a darovací zrušeny 2014, daň z nabytí nemovitých věcí zrušena 2020)"], "ex": "2026", "st": 1}, {"L": 11, "q": "Uveďte rozdělení nástrojů AI dle AI Act.", "a": ["nepřijatelné riziko – zakázáno (manipulativní nástroje, biometrika…)", "vysoké riziko – nutný lidský dohled a řízení rizik (kritická infrastruktura, vzdělávání…)", "omezené riziko – pravidla transparentnosti (chatboty, obsah od AI)", "minimální riziko – doporučené etické kodexy (spam filtry, kontrola gramatiky)"], "ex": "2026", "st": 1}, {"L": 12, "q": "Vyjmenujte vrcholné soudní instituce v ČR.", "a": ["Ústavní soud (Brno)", "Nejvyšší soud (Brno)", "Nejvyšší správní soud (Brno)"], "ex": "2026", "st": 1}, {"L": 1, "q": "Definujte pojem právo.", "a": ["soubor pravidel chování", "obecně závazná", "státem garantovaná a vynutitelná", "ve formě právních norem"], "ex": "", "st": 1}, {"L": 1, "q": "Vysvětlete pojem právní norma a uveďte její strukturu.", "a": ["obecně závazné pravidlo chování stanovené nebo uznané státem", "hypotéza – za jakých podmínek pravidlo platí", "dispozice – jak se má subjekt chovat", "sankce – následek porušení"], "ex": "", "st": 1}, {"L": 1, "q": "Vysvětlete rozdíl mezi objektivním a subjektivním právem.", "a": ["objektivní právo = soubor právních norem platných na určitém území v určité době (právní řád)", "subjektivní právo = konkrétní oprávnění určité osoby vyplývající z objektivního práva"], "ex": "", "st": 1}, {"L": 1, "q": "Vysvětlete rozdíl mezi absolutním a relativním právem.", "a": ["absolutní právo působí vůči všem (neurčitému okruhu osob), např. vlastnictví", "relativní právo působí jen vůči určité osobě, např. pohledávka ze smlouvy"], "ex": "", "st": 1}, {"L": 1, "q": "Vyjmenujte formy pramenů práva.", "a": ["zákon (vč. ústavních zákonů a mezinárodních smluv)", "podzákonné právní předpisy", "individuální právní akty", "soudní rozhodnutí (precedent)", "právní obyčej"], "ex": "", "st": 1}, {"L": 1, "q": "Uveďte, kdo má v ČR právo zákonodárné iniciativy.", "a": ["poslanec", "skupina poslanců", "Senát", "vláda", "zastupitelstvo kraje"], "ex": "", "st": 1}, {"L": 1, "q": "Znázorněte graficky průběh legislativního procesu v ČR.", "a": ["návrh zákona (předkladatel) → předseda Poslanecké sněmovny", "vláda se vyjádří (stanovisko)", "Poslanecká sněmovna – 3 čtení", "Senát – schválí / zamítne / vrátí s pozměňovacími návrhy", "prezident – podpis nebo veto", "vyhlášení ve Sbírce zákonů"], "ex": "", "st": 1}, {"L": 1, "q": "Vysvětlete rozdíl mezi platností a účinností právního předpisu.", "a": ["platnost – předpis je součástí právního řádu, nastává vyhlášením ve Sbírce zákonů", "účinnost – od kdy se musí předpis dodržovat, zpravidla 15. dnem po vyhlášení, nestanoví-li předpis jinak"], "ex": "", "st": 1}, {"L": 1, "q": "Znázorněte graficky členění práva na soukromé a veřejné s příklady odvětví.", "a": ["soukromé (subjekty v rovném postavení): občanské, obchodní, rodinné, pracovní", "veřejné (stát v nadřazeném postavení): ústavní, správní, trestní, finanční"], "ex": "", "st": 1}, {"L": 2, "q": "Vyjmenujte reprezentanty výkonné moci v ČR.", "a": ["prezident republiky", "vláda (předseda, místopředsedové, ministři)", "ministerstva a jiné ústřední správní úřady", "státní zastupitelství"], "ex": "", "st": 1}, {"L": 2, "q": "Vyjmenujte reprezentanty soudní moci v ČR.", "a": ["Ústavní soud", "Nejvyšší soud a Nejvyšší správní soud", "vrchní soudy", "krajské soudy", "okresní soudy"], "ex": "", "st": 1}, {"L": 2, "q": "Vysvětlete princip dělby moci.", "a": ["státní moc je rozdělena na zákonodárnou, výkonnou a soudní", "jednotlivé moci se vzájemně kontrolují a vyvažují (brzdy a protiváhy)", "brání soustředění moci v rukou jednoho orgánu"], "ex": "", "st": 1}, {"L": 2, "q": "Vyjmenujte základní zásady Ústavy ČR.", "a": ["svrchovaný, jednotný a demokratický právní stát", "úcta k právům a svobodám člověka a občana", "zdrojem státní moci je lid", "dělba moci", "každý může činit, co zákon nezakazuje", "státní moc lze uplatňovat jen v mezích zákona"], "ex": "", "st": 1}, {"L": 2, "q": "Uveďte alespoň 3 příklady základních lidských práv a svobod.", "a": ["právo na život", "nedotknutelnost osoby a jejího soukromí", "zákaz mučení", "osobní svoboda", "právo vlastnit majetek", "nedotknutelnost obydlí", "svoboda myšlení, svědomí a náboženského vyznání"], "ex": "", "st": 1}, {"L": 2, "q": "Uveďte alespoň 3 příklady politických práv.", "a": ["svoboda projevu a právo na informace", "petiční právo", "shromažďovací právo", "sdružovací právo", "volební právo", "právo na odpor"], "ex": "", "st": 1}, {"L": 2, "q": "Uveďte alespoň 3 příklady práv na soudní a jinou právní ochranu.", "a": ["právo obrátit se na nezávislý soud", "právo na zákonného soudce", "právo na náhradu škody způsobené státem", "právo odepřít výpověď", "presumpce neviny", "právo na obhajobu"], "ex": "", "st": 1}, {"L": 2, "q": "Vyjmenujte součásti ústavního pořádku ČR.", "a": ["Ústava ČR (č. 1/1993 Sb.)", "Listina základních práv a svobod (č. 2/1993 Sb.)", "ústavní zákony – např. o vytvoření krajů, o bezpečnosti ČR, o přistoupení k EU"], "ex": "", "st": 1}, {"L": 2, "q": "Uveďte složení a funkční období komor Parlamentu ČR.", "a": ["Poslanecká sněmovna – 200 poslanců, 4 roky, poměrný volební systém", "Senát – 81 senátorů, 6 let, většinový systém, každé 2 roky se volí třetina", "celkem 281 zákonodárců"], "ex": "", "st": 1}, {"L": 3, "q": "Vysvětlete rozdíl mezi právní osobností a svéprávností.", "a": ["právní osobnost = způsobilost mít práva a povinnosti (od narození do smrti)", "svéprávnost = způsobilost vlastním jednáním nabývat práva a zavazovat se (plně od 18 let)"], "ex": "", "st": 1}, {"L": 3, "q": "Vyjmenujte druhy právnických osob.", "a": ["korporace (spolek, obchodní korporace)", "fundace (nadace, nadační fond)", "ústav"], "ex": "", "st": 1}, {"L": 3, "q": "Uveďte alespoň 3 kritéria dělení věcí v právním smyslu.", "a": ["movité × nemovité", "hmotné × nehmotné", "zuživatelné × nezuživatelné", "určené individuálně × druhově"], "ex": "", "st": 1}, {"L": 3, "q": "Uveďte alespoň 3 kritéria dělení právních jednání.", "a": ["jednostranné × vícestranné", "výslovné × konkludentní", "formální × neformální", "mezi živými × pro případ smrti", "úplatné × bezúplatné"], "ex": "", "st": 1}, {"L": 3, "q": "Vysvětlete obsah vlastnického práva.", "a": ["právo věc držet", "právo věc užívat a požívat (brát z ní plody a užitky)", "právo s věcí nakládat (prodat, darovat, zatížit) i ji zničit", "vlastnictví zavazuje (nesmí se zasahovat do práv sousedů)"], "ex": "", "st": 1}, {"L": 3, "q": "Uveďte způsoby nabytí vlastnického práva.", "a": ["originární (nové vlastnictví): vydržení, přírůstek, zpracování, vytvoření věci", "derivativní (od předchozího vlastníka): smlouva, dědění, rozhodnutí orgánu"], "ex": "", "st": 1}, {"L": 3, "q": "Vyjmenujte věcná práva k věci cizí.", "a": ["právo stavby", "věcná břemena (služebnosti, reálná břemena)", "zástavní právo", "zadržovací právo"], "ex": "", "st": 1}, {"L": 3, "q": "Vyjmenujte formy závěti.", "a": ["holografní – celá vlastní rukou zůstavitele", "alografní – jinou formou, podepsaná zůstavitelem a dvěma svědky", "ve formě veřejné listiny (notářský zápis)"], "ex": "", "st": 1}, {"L": 3, "q": "Vysvětlete rozdíl mezi vyděděním a dědickou nezpůsobilostí.", "a": ["vydědění = projev vůle zůstavitele, kterým odejme nepominutelnému dědici (dítěti) povinný díl, ze zákonných důvodů", "dědická nezpůsobilost = ze zákona nedědí ten, kdo se dopustil činu proti zůstaviteli"], "ex": "", "st": 1}, {"L": 4, "q": "Vysvětlete pojem závazek.", "a": ["právní vztah mezi věřitelem a dlužníkem", "věřitel má právo na plnění, dlužník má povinnost plnit"], "ex": "", "st": 1}, {"L": 4, "q": "Popište, jak vzniká smlouva.", "a": ["nabídka (oferta)", "přijetí nabídky (akceptace) – i konkludentně, ne pouhým mlčením", "smlouva vzniká dosažením shody stran"], "ex": "", "st": 1}, {"L": 4, "q": "Uveďte alespoň 3 způsoby zajištění závazku.", "a": ["jistota", "ručení", "zajišťovací převod práva", "smluvní pokuta", "uznání dluhu"], "ex": "", "st": 1}, {"L": 4, "q": "Uveďte alespoň 3 smlouvy, kterými se převádí vlastnictví.", "a": ["kupní smlouva", "darovací smlouva", "směnná smlouva"], "ex": "", "st": 1}, {"L": 4, "q": "Uveďte alespoň 3 smlouvy o užívání cizí věci.", "a": ["výprosa", "výpůjčka", "nájem", "pacht", "zápůjčka", "úvěr", "licence"], "ex": "", "st": 1}, {"L": 4, "q": "Uveďte alespoň 3 smlouvy o poskytování služeb.", "a": ["příkaz", "zprostředkování", "zájezd", "zasílatelství", "smlouva o dílo", "úschova"], "ex": "", "st": 1}, {"L": 4, "q": "Vysvětlete pojem bezdůvodné obohacení.", "a": ["majetkový prospěch získaný bez spravedlivého důvodu na úkor jiného", "obohacený musí ochuzenému vydat, oč se obohatil"], "ex": "", "st": 1}, {"L": 4, "q": "Uveďte způsoby náhrady škody.", "a": ["uvedení do předešlého stavu (naturální restituce)", "náhrada v penězích"], "ex": "", "st": 1}, {"L": 4, "q": "Vysvětlete zvláštní ochranu spotřebitele.", "a": ["informační povinnost podnikatele", "zákaz zneužívajících (zakázaných) ujednání", "právo odstoupit od smlouvy uzavřené distančně (14 dní)"], "ex": "", "st": 1}, {"L": 5, "q": "Vysvětlete rozdíl mezi osobními a kapitálovými obchodními společnostmi.", "a": ["osobní (v.o.s., k.s.): důraz na osobní účast, společníci ručí celým majetkem", "kapitálové (s.r.o., a.s.): důraz na vklad, společníci ručí omezeně nebo neručí"], "ex": "", "st": 1}, {"L": 5, "q": "Vyjmenujte orgány akciové společnosti.", "a": ["valná hromada", "dualistický systém: představenstvo + dozorčí rada", "monistický systém: správní rada (+ statutární ředitel)"], "ex": "", "st": 1}, {"L": 5, "q": "Vyjmenujte orgány společnosti s ručením omezeným.", "a": ["valná hromada", "jednatel (jednatelé)", "dozorčí rada (nepovinná)"], "ex": "", "st": 1}, {"L": 5, "q": "Vysvětlete ručení společníků komanditní společnosti.", "a": ["komplementáři ručí neomezeně celým majetkem", "komanditisté ručí jen do výše nesplaceného vkladu"], "ex": "", "st": 1}, {"L": 5, "q": "Vyjmenujte druhy ohlašovacích živností.", "a": ["řemeslné", "vázané", "volné"], "ex": "", "st": 1}, {"L": 5, "q": "Uveďte všeobecné podmínky provozování živnosti.", "a": ["plná svéprávnost", "bezúhonnost", "u některých živností navíc zvláštní podmínky – odborná způsobilost"], "ex": "", "st": 1}, {"L": 5, "q": "Uveďte alespoň 3 skutkové podstaty nekalé soutěže.", "a": ["klamavá reklama", "klamavé označení zboží a služeb", "vyvolání nebezpečí záměny", "parazitování na pověsti", "podplácení", "zlehčování", "porušení obchodního tajemství", "dotěrné obtěžování"], "ex": "", "st": 1}, {"L": 5, "q": "Uveďte příklady činností, které nejsou živností.", "a": ["lékař, advokát, notář", "užití výsledků duševní tvůrčí činnosti autorem", "banky a pojišťovny (zvláštní zákony)"], "ex": "", "st": 1}, {"L": 6, "q": "Uveďte způsoby zániku manželství.", "a": ["smrt manžela", "prohlášení manžela za mrtvého", "rozvod (hluboký, trvalý a nenapravitelný rozvrat)"], "ex": "", "st": 1}, {"L": 6, "q": "Vysvětlete pojem společné jmění manželů a jeho režimy.", "a": ["majetek nabytý za trvání manželství (až na výjimky) patří oběma", "zákonný režim", "smluvený režim (smlouva – notářský zápis)", "režim založený rozhodnutím soudu"], "ex": "", "st": 1}, {"L": 6, "q": "Uveďte formy náhradní rodinné péče.", "a": ["osvojení (adopce)", "pěstounství", "poručenství"], "ex": "", "st": 1}, {"L": 6, "q": "Vysvětlete pojem rodičovská odpovědnost.", "a": ["souhrn práv a povinností rodičů vůči dítěti", "péče o zdraví, výchova a vzdělání", "zastupování dítěte a správa jeho jmění", "náleží oběma rodičům stejně"], "ex": "", "st": 1}, {"L": 6, "q": "Uveďte formy péče o dítě po rozvodu rodičů.", "a": ["výlučná péče jednoho z rodičů", "střídavá péče", "společná péče"], "ex": "", "st": 1}, {"L": 6, "q": "Uveďte způsoby skončení pracovního poměru.", "a": ["dohoda", "výpověď (zaměstnanec bez udání důvodu, zaměstnavatel jen ze zákonných důvodů)", "okamžité zrušení", "zrušení ve zkušební době", "uplynutí sjednané doby"], "ex": "", "st": 1}, {"L": 6, "q": "Vyjmenujte dohody o pracích konaných mimo pracovní poměr.", "a": ["dohoda o provedení práce (DPP) – max. 300 hodin ročně", "dohoda o pracovní činnosti (DPČ) – max. polovina týdenní pracovní doby"], "ex": "", "st": 1}, {"L": 7, "q": "Vysvětlete zásadu personality v trestním právu.", "a": ["trestní zákoník ČR se použije i na čin spáchaný v cizině občanem ČR (nebo osobou bez státní příslušnosti s trvalým pobytem v ČR)"], "ex": "", "st": 1}, {"L": 7, "q": "Vysvětlete zásadu registrace v trestním právu.", "a": ["čin spáchaný na palubě lodi nebo letadla registrovaného v ČR se posuzuje podle českého práva, i když je mimo území ČR"], "ex": "", "st": 1}, {"L": 7, "q": "Vysvětlete zásady ochrany a univerzality v trestním právu.", "a": ["ochrana – některé činy proti zájmům ČR (např. vlastizrada) se trestají, i když je spáchá cizinec v cizině", "univerzalita – nejzávažnější činy (např. padělání peněz, genocida) lze stíhat bez ohledu na místo spáchání a pachatele"], "ex": "", "st": 1}, {"L": 7, "q": "Vysvětlete zákaz retroaktivity v trestním právu.", "a": ["trestnost činu se posuzuje podle zákona účinného v době spáchání", "pozdější zákon se použije jen tehdy, je-li pro pachatele příznivější"], "ex": "", "st": 1}, {"L": 7, "q": "Vysvětlete zásadu subsidiarity trestní represe.", "a": ["trestní právo je krajní prostředek (ultima ratio)", "použije se jen u společensky škodlivých případů, kde nestačí jiné právní prostředky"], "ex": "", "st": 1}, {"L": 7, "q": "Vyjmenujte znaky skutkové podstaty trestného činu.", "a": ["objekt – chráněný zájem", "objektivní stránka – jednání, následek, příčinná souvislost", "subjekt – pachatel", "subjektivní stránka – zavinění"], "ex": "", "st": 1}, {"L": 7, "q": "Vysvětlete rozdíl mezi úmyslem přímým a nepřímým.", "a": ["přímý úmysl – pachatel chtěl způsobit následek", "nepřímý úmysl – věděl, že může následek způsobit, a pro ten případ byl s tím srozuměn"], "ex": "", "st": 1}, {"L": 7, "q": "Vysvětlete rozdíl mezi nedbalostí vědomou a nevědomou.", "a": ["vědomá – věděl, že může následek způsobit, ale bez přiměřených důvodů spoléhal, že nenastane", "nevědomá – nevěděl, ačkoli o tom vzhledem k okolnostem vědět měl a mohl"], "ex": "", "st": 1}, {"L": 7, "q": "Vyjmenujte vývojová stadia trestného činu.", "a": ["příprava – trestná jen u zvlášť závažných zločinů", "pokus – trestný vždy", "dokonání"], "ex": "", "st": 1}, {"L": 7, "q": "Uveďte alespoň 3 okolnosti vylučující protiprávnost činu.", "a": ["krajní nouze", "nutná obrana", "svolení poškozeného", "přípustné riziko", "oprávněné použití zbraně"], "ex": "", "st": 1}, {"L": 7, "q": "Uveďte alespoň 3 druhy trestů dle trestního zákoníku.", "a": ["odnětí svobody (i podmíněné)", "domácí vězení", "obecně prospěšné práce", "peněžitý trest", "propadnutí majetku / věci", "zákaz činnosti", "zákaz pobytu", "vyhoštění"], "ex": "", "st": 1}, {"L": 7, "q": "Vyjmenujte ochranná opatření v trestním právu.", "a": ["ochranné léčení", "zabezpečovací detence", "zabrání věci", "ochranná výchova"], "ex": "", "st": 1}, {"L": 7, "q": "Vysvětlete rozdíl mezi přečinem a zločinem.", "a": ["přečin – všechny nedbalostní trestné činy a úmyslné s horní hranicí trestu odnětí svobody do 5 let", "zločin – ostatní trestné činy", "zvlášť závažný zločin – úmyslný s horní hranicí nejméně 10 let"], "ex": "", "st": 1}, {"L": 8, "q": "Uveďte alespoň 3 trestné činy proti životu a zdraví.", "a": ["vražda", "zabití", "usmrcení z nedbalosti", "těžké ublížení na zdraví", "neposkytnutí pomoci", "rvačka"], "ex": "", "st": 1}, {"L": 8, "q": "Uveďte alespoň 3 trestné činy proti majetku.", "a": ["krádež", "zpronevěra", "podvod", "lichva", "poškození cizí věci"], "ex": "", "st": 1}, {"L": 8, "q": "Vysvětlete rozdíl mezi krádeží, zpronevěrou a podvodem.", "a": ["krádež – pachatel si cizí věc přisvojí tím, že se jí zmocní", "zpronevěra – přisvojí si cizí věc, která mu byla svěřena", "podvod – uvede někoho v omyl a ten mu sám plní (dá věc / peníze)"], "ex": "", "st": 1}, {"L": 8, "q": "Uveďte alespoň 3 trestné činy proti pořádku ve věcech veřejných.", "a": ["přijetí úplatku, podplácení", "zneužití pravomoci úřední osoby", "výtržnictví", "nebezpečné vyhrožování", "nebezpečné pronásledování"], "ex": "", "st": 1}, {"L": 8, "q": "Uveďte alespoň 2 trestné činy proti České republice.", "a": ["vlastizrada", "teroristický útok", "sabotáž", "vyzvědačství"], "ex": "", "st": 1}, {"L": 8, "q": "Podle čeho je členěna zvláštní část trestního zákoníku?", "a": ["do hlav podle chráněného zájmu (objektu)", "např. proti životu a zdraví, proti majetku, hospodářské, proti pořádku ve věcech veřejných"], "ex": "", "st": 1}, {"L": 9, "q": "Vysvětlete pojem veřejná správa a uveďte její členění.", "a": ["správa veřejných záležitostí ve veřejném zájmu", "státní správa (vykonává stát svými orgány)", "samospráva – územní (obce, kraje) a zájmová (komory)"], "ex": "", "st": 1}, {"L": 9, "q": "Vysvětlete rozdíl mezi samostatnou a přenesenou působností obce.", "a": ["samostatná – obec spravuje své vlastní záležitosti (rozpočet, vyhlášky)", "přenesená – obec vykonává státní správu, kterou na ni stát přenesl zákonem"], "ex": "", "st": 1}, {"L": 9, "q": "Uveďte alespoň 3 zásady správního řízení.", "a": ["zákonnost", "ochrana dobré víry a oprávněných zájmů", "materiální pravda", "veřejná správa jako služba veřejnosti", "rychlost a hospodárnost", "rovnost a nestrannost"], "ex": "", "st": 1}, {"L": 9, "q": "Uveďte alespoň 3 principy dobré správy.", "a": ["zákonnost", "nestrannost", "včasnost", "předvídatelnost", "přesvědčivost", "přiměřenost", "efektivnost", "odpovědnost", "otevřenost", "vstřícnost"], "ex": "", "st": 1}, {"L": 9, "q": "Definujte pojem přestupek.", "a": ["společensky škodlivý protiprávní čin", "který je v zákoně výslovně označen za přestupek a vykazuje znaky stanovené zákonem", "pokud nejde o trestný čin"], "ex": "", "st": 1}, {"L": 9, "q": "Vyjmenujte druhy správních trestů za přestupky.", "a": ["napomenutí", "pokuta", "zákaz činnosti", "propadnutí věci nebo náhradní hodnoty", "zveřejnění rozhodnutí o přestupku"], "ex": "", "st": 1}, {"L": 9, "q": "Popište průběh správního řízení.", "a": ["zahájení – na žádost nebo z moci úřední", "shromáždění podkladů a dokazování", "seznámení účastníků s podklady", "rozhodnutí (výrok, odůvodnění, poučení)", "odvolání (u ministerstva rozklad)"], "ex": "", "st": 1}, {"L": 9, "q": "Uveďte promlčecí lhůty přestupků.", "a": ["1 rok", "3 roky u přestupků, za které lze uložit pokutu s horní hranicí alespoň 100 000 Kč"], "ex": "", "st": 1}, {"L": 10, "q": "Vyjmenujte přímé daně v ČR.", "a": ["daň z příjmů fyzických osob", "daň z příjmů právnických osob", "daň z nemovitých věcí", "daň silniční"], "ex": "", "st": 1}, {"L": 10, "q": "Vyjmenujte nepřímé daně v ČR.", "a": ["daň z přidané hodnoty (DPH)", "spotřební daně (z minerálních olejů, z tabáku, z lihu, z piva, z vína)"], "ex": "", "st": 1}, {"L": 10, "q": "Vysvětlete rozdíl mezi daní a poplatkem.", "a": ["daň – povinná, zákonem stanovená, nenávratná platba bez přímé protihodnoty", "poplatek – platba za konkrétní úkon nebo službu veřejné správy"], "ex": "", "st": 1}, {"L": 10, "q": "Vyjmenujte konstrukční prvky daně.", "a": ["subjekt (poplatník, plátce)", "předmět daně", "základ daně", "sazba daně", "splatnost"], "ex": "", "st": 1}, {"L": 10, "q": "Vyjmenujte funkce centrální banky.", "a": ["emisní funkce", "banka bank", "měnová politika", "banka státu", "devizová politika"], "ex": "", "st": 1}, {"L": 10, "q": "Vysvětlete pojmy inflace a likvidita.", "a": ["inflace = růst cenové hladiny, znehodnocování peněz (problém zhruba nad 5 %)", "likvidita = jak rychle a snadno lze aktivum přeměnit na peníze"], "ex": "", "st": 1}, {"L": 10, "q": "Uveďte motivy poptávky po penězích.", "a": ["transakční", "opatrnostní", "spekulační"], "ex": "", "st": 1}, {"L": 11, "q": "Uveďte alespoň 3 osobnostní autorská práva.", "a": ["právo rozhodnout o zveřejnění díla", "právo osobovat si autorství (uvedení autora)", "právo na nedotknutelnost díla", "právo na autorský dohled"], "ex": "", "st": 1}, {"L": 11, "q": "Vysvětlete pojem autorské dílo.", "a": ["výsledek tvůrčí činnosti autora", "v objektivně vnímatelné podobě (i elektronické)", "nepodléhá registraci", "nechráněno: dílo úřední, lidová tvorba"], "ex": "", "st": 1}, {"L": 11, "q": "Uveďte alespoň 3 nároky autora při neoprávněném zásahu do jeho práv.", "a": ["určení autorství", "zdržení se zásahu", "sdělení údajů o neoprávněném užití", "odstranění následků zásahu", "přiměřené zadostiučinění"], "ex": "", "st": 1}, {"L": 11, "q": "Vysvětlete pojem licenční smlouva a uveďte druhy licence.", "a": ["autor poskytuje jinému oprávnění dílo užít", "výhradní × nevýhradní licence", "odměna je pojmovým znakem (jinak odměna obvyklá)", "možnost podlicence"], "ex": "", "st": 1}, {"L": 11, "q": "Uveďte alespoň 3 předměty průmyslového vlastnictví.", "a": ["vynálezy (patenty)", "užitné vzory", "průmyslové vzory", "ochranné známky", "označení původu a zeměpisná označení", "topografie polovodičových výrobků"], "ex": "", "st": 1}, {"L": 11, "q": "Vysvětlete pojem zaměstnanecké dílo.", "a": ["dílo vytvořené zaměstnancem ke splnění povinností z pracovního poměru", "majetková práva vykonává zaměstnavatel", "autorem zůstává zaměstnanec"], "ex": "", "st": 1}, {"L": 11, "q": "Vysvětlete pojem osobní údaj.", "a": ["jakýkoli údaj, podle kterého lze identifikovat fyzickou osobu", "zpracování jen se souhlasem nebo na základě zákona (GDPR, zákon 110/2019)"], "ex": "", "st": 1}, {"L": 11, "q": "Uveďte náležitosti souhlasu se zpracováním osobních údajů.", "a": ["název správce", "popis údajů", "účel zpracování", "doba zpracování", "možnost a způsob odvolání souhlasu"], "ex": "", "st": 1}, {"L": 11, "q": "Uveďte druhy ochranných známek a dobu jejich platnosti.", "a": ["slovní, obrazové, barevné, zvukové, multimediální", "platí 10 let, lze opakovaně prodloužit"], "ex": "", "st": 1}, {"L": 11, "q": "Vysvětlete pojem kolektivní správa práv.", "a": ["výkon práv za autory kolektivním správcem (povinně u některých užití)", "licenční poplatky se platí kolektivnímu správci", "oprávnění od Ministerstva kultury – např. OSA, DILIA"], "ex": "", "st": 1}, {"L": 12, "q": "Vyjmenujte druhy soudnictví v ČR.", "a": ["občanskoprávní", "trestní", "správní", "(ústavní)"], "ex": "", "st": 1}, {"L": 12, "q": "Uveďte alespoň 3 zásady občanskoprávního řízení.", "a": ["dispoziční", "projednací", "volného hodnocení důkazů", "jednotnosti řízení", "rovnosti účastníků", "ústnosti a veřejnosti"], "ex": "", "st": 1}, {"L": 12, "q": "Vyjmenujte fáze trestního řízení.", "a": ["prověřování", "přípravné řízení", "řízení před soudem (hlavní líčení)", "odvolací řízení", "řízení o mimořádných opravných prostředcích", "výkon rozhodnutí (trestu)"], "ex": "", "st": 1}, {"L": 12, "q": "Uveďte orgány činné v trestním řízení.", "a": ["soud", "státní zástupce", "policejní orgán"], "ex": "", "st": 1}, {"L": 12, "q": "Vysvětlete pojem správní soudnictví.", "a": ["soudní přezkum pravomocných rozhodnutí správních orgánů", "i ochrana proti nečinnosti a volební věci", "krajské soudy (zpravidla bez jednání), proti rozhodnutí kasační stížnost k NSS"], "ex": "", "st": 1}, {"L": 12, "q": "Uveďte alespoň 3 právní profese a jejich činnost.", "a": ["advokát – poskytuje právní služby, výhradně obhajoba v trestních věcech", "notář – ověřování, notářské zápisy, soudní komisař v dědictví", "soudní exekutor – vymáhání exekučních titulů", "soudce, státní zástupce"], "ex": "", "st": 1}, {"L": 12, "q": "Vysvětlete pojmy právní moc a vykonatelnost rozhodnutí.", "a": ["právní moc – rozhodnutí už nelze napadnout řádným opravným prostředkem a je závazné", "vykonatelnost – povinnost z rozhodnutí lze vymáhat (uplynula lhůta k plnění)"], "ex": "", "st": 1}]</script>
 <script>
 {
-const lines=document.getElementById('src').textContent.split('\n').filter(l=>l.trim());
-const root={t:'Právo',kids:[],tags:[]},stack=[{lv:-1,n:root}];
-for(const l of lines){const lv=(l.match(/^ */)[0].length)/2;let t=l.trim();
-  const tags=[...t.matchAll(/#(P\d+)/g)].map(m=>m[1]);t=t.replace(/\s*#P\d+/g,'');
-  const ex=t.startsWith('★');if(ex)t=t.slice(1);
-  while(stack.at(-1).lv>=lv)stack.pop();const par=stack.at(-1).n;
-  const n={t,ex,tags,kids:[],par};par.kids.push(n);stack.push({lv,n});}
-const lec=n=>{while(n){if(n.tags.length)return n.tags;n=n.par}return[]};
-const path=n=>{const p=[];n=n.par;while(n&&n.par){p.unshift(n.t.replace(/:.*$/,''));n=n.par}return p};
-const DONE=['P1','P2','P3','P4','P6','P10','P11'];
-const cards=[];
-function walk(n){
-  if(n.kids.length&&n.par){
-    cards.push({q:n.t.replace(/:\s*$/,''),a:n.kids.map(k=>k.t),ex:n.ex||n.kids.some(k=>k.ex),path:path(n),L:lec(n)});
-  }
-  for(const k of n.kids){
-    if(!k.kids.length){const m=k.t.match(/^([^:]{3,70}):\s(.+)$/);
-      if(m){const it=m[2].split(/,\s|;\s/).filter(Boolean);
-        if(it.length>=3)cards.push({q:m[1],a:it,ex:k.ex,path:path(k).concat(n.par?[n.t.replace(/:.*$/,'')]:[]),L:lec(n),sub:1});}}
-    walk(k);}
-}
-walk(root);
-cards.forEach((c,i)=>{c.id=c.q+'|'+c.path.join('>');c.pri=c.ex?0:(c.L.some(x=>!DONE.includes(x))?1:2);c.ord=i});
+const RAW=JSON.parse(document.getElementById('src').textContent);
+const LN={1:'Pojem a členění práva',2:'Ústava a tři moci',3:'Občanské právo – obecná část',4:'Závazky a smlouvy',5:'Obchodní právo',6:'Rodinné a pracovní právo',7:'Trestní právo – obecná část',8:'Trestní právo – zvláštní část',9:'Správní právo',10:'Finanční právo',11:'Duševní vlastnictví',12:'Soudnictví'};
+const DONE=[];
+const cards=RAW.map(r=>({q:r.q,a:r.a,ex:!!r.ex,yr:r.ex,path:['P'+r.L+' · '+LN[r.L]],L:['P'+r.L],Ln:r.L}));
+cards.forEach((c,i)=>{c.id='s|'+c.q;c.pri=c.yr==='2026'?0:(c.ex?1:2);c.ord=c.Ln*1000+i});
 const ST='pv119uc_';const ld=(k,d)=>{try{return JSON.parse(localStorage.getItem(ST+k))??d}catch(e){return d}};
 const sv=(k,v)=>{try{localStorage.setItem(ST+k,JSON.stringify(v))}catch(e){}};
-let S=ld('s',{}),step=ld('step',0),flt=ld('f','pri');
-const F={pri:['Priorita',c=>true],ex:['★ ze zkoušek',c=>c.ex],new:['Neprobrané P5 P7 P8 P9 P12',c=>c.L.some(x=>!DONE.includes(x))],all:['Vše po pořadí',c=>true]};
+let S=ld('s2',{}),step=ld('step2',0),flt=ld('f2','pri');
+const F={pri:['Priorita',c=>true],y26:['Zkouška 2026',c=>c.yr==='2026'],ex:['★ všechny skutečné',c=>c.ex],all:['Po přednáškách',c=>true]};
+if(!F[flt])flt='pri';
 const deck=()=>cards.filter(F[flt][1]).sort((a,b)=>flt==='all'?a.ord-b.ord:(a.pri-b.pri)||(a.ord-b.ord));
 const st=c=>S[c.id]||(S[c.id]={b:0,d:0});
 let cur=null,mode=null,shown=0;
@@ -340,8 +93,8 @@ function render(){
   const c=cur;
   let h=`<div class="card"><div class="mode ${mode}">${mode==='l'?'NAUČ SE':'ZKOUŠKA – vybav si a pak odkryj'}</div>`;
   h+=`<div class="path">${c.path.map(esc).join(' › ')}</div>`;
-  h+=c.ex?'<span class="ex">★ bylo na zkoušce</span>':'';
-  h+=`<div class="q">${esc(c.q)}<span class="tag">${c.L.join(' ')}</span></div>`;
+  h+=c.ex?'<span class="ex">★ zkouška '+c.yr+'</span>':'<span class="ex" style="background:#fff3d9;color:#9a6a00">ve stylu zkoušky</span>';
+  h+=`<div class="q">${esc(c.q)}</div>`;
   if(mode==='l'||shown===2){h+='<ol>'+c.a.map(x=>`<li>${esc(x)}</li>`).join('')+'</ol>';
     if(mode==='l')h+=`<div class="say">Přečti si to nahlas a zkus si zapamatovat počet: <b>${c.a.length}</b>. Za pár karet se tě na to zeptám.</div>`;}
   else if(shown===1)h+=`<div class="hint">${hintTxt(c)}</div>`;
@@ -359,10 +112,10 @@ bt.addEventListener('click',e=>{const a=e.target.closest('button')?.dataset.a;if
   else if(a==='yes'){s.b++;s.d=step+(s.b===2?7:0);step++;}
   else if(a==='no'){s.b=1;s.d=step+2;step++;}
   else if(a==='reset'){deck().forEach(c=>delete S[c.id]);}
-  sv('s',S);sv('step',step);next();});
+  sv('s2',S);sv('step2',step);next();});
 const ch=document.getElementById('chips');
 ch.innerHTML=Object.entries(F).map(([k,v])=>`<button data-f="${k}" aria-pressed="${k===flt}">${v[0]}</button>`).join('');
-ch.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;flt=b.dataset.f;sv('f',flt);
+ch.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;flt=b.dataset.f;sv('f2',flt);
   ch.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));next();});
 next();
 }
